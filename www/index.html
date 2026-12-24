@@ -206,6 +206,39 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .wcost{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;padding:12px 16px;border-radius:var(--r);background:var(--ink);color:var(--card);font-variant-numeric:tabular-nums}
 .wcost b{font-size:19px}
 #wallRes>p{margin:8px 2px 14px}
+/* 도면 스캔 */
+#scanBtn{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin:0 0 14px;padding:10px 16px;text-align:left}
+#scanBtn svg{width:26px;height:26px}
+#scanBtn small{display:block;font-weight:400;font-size:13.5px;color:var(--mut)}
+#scanBtn i,.scTag{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--y);color:var(--yk);margin-left:4px;white-space:nowrap}
+#fBody.k-scan{overflow:hidden}
+.sc{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,46fr) minmax(0,54fr)}
+.sc #zoom{position:relative;inset:auto;border-bottom:1px solid var(--line);background:light-dark(#d9d9d4,#2a2a28);grid-area:1/1}
+.sc.nofile{grid-template-rows:0 1fr}.sc.nofile #zoom,.sc.nofile .scz{display:none}
+.scz{grid-area:1/1;align-self:end;justify-self:end;display:flex;gap:6px;padding:8px;z-index:1}
+.scz button{min-width:44px;padding:0 10px}
+#scPanel{overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 20px;grid-area:2/1}
+@media(min-width:900px),(orientation:landscape) and (min-width:600px){.sc{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(280px,min(400px,44%))}.sc #zoom{border:0;border-right:1px solid var(--line)}#scPanel{grid-area:1/2}.sc.nofile{grid-template:1fr/1fr}.sc.nofile #scPanel{grid-area:1/1}}
+.scIn{max-width:640px;margin:0 auto}
+#scPanel h3{font-size:16px;margin:0 0 6px}#scPanel p{margin:0 0 10px}
+#scPanel ol{margin:0 0 14px;padding-left:20px;font-size:15px}#scPanel li{margin:5px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 12px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.steps button{border:0;background:none;padding:0 4px;font-size:14.5px;color:var(--mut)}.steps button[aria-current]{background:var(--ink);color:var(--card)}.steps button:disabled{opacity:.45}
+.scRow{display:flex;gap:8px;align-items:end;margin:0 0 10px}.scRow>div{flex:1}
+.warn{padding:10px 12px;border-radius:10px;border:1px solid var(--y);background:color-mix(in srgb,var(--y) 18%,var(--card));font-size:14px}
+.scCard{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin:0 0 10px}
+.scCard.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.scHd{display:flex;align-items:center;gap:8px;margin-bottom:8px}.scHd b{flex:1;overflow-wrap:anywhere}.scHd button{padding:0 12px;font-weight:500}
+.sw{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}
+.scCard .g{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.scCard p{font-size:13.5px;color:var(--mut);margin:8px 0 0!important}
+.scTools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.scTools button{padding:0 12px;font-size:15px}.scTools button[aria-pressed=true]{background:var(--y);color:var(--yk);border-color:var(--y)}
+.scGo{position:sticky;bottom:-20px;margin:12px -16px -20px;padding:10px 16px 14px;background:var(--bg);border-top:1px solid var(--line)}.scGo button{width:100%;min-height:50px}
+#scOv .wl{fill:none;stroke:#1546ff;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#scOv .wl.on{stroke:#e0230f;stroke-width:6}#scOv .dr{fill:none;stroke:#e0230f;stroke-width:3;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}#scOv .dr.ok{stroke:#0a8a4a}
+#scOv .cal{stroke:#e0230f;stroke-width:2;vector-effect:non-scaling-stroke}
+#scOv .lb{transform:scale(calc(1/var(--k,1)))}#scOv .lb text{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}#scOv .lb circle{fill:#1546ff;stroke:#fff;stroke-width:1.5}#scOv .on .lb circle,#scOv .lb.pt circle{fill:#e0230f}
+#scOv .lb path{stroke:#e0230f;stroke-width:1.5;fill:none}
 /* 전체 화면 패널 */
 #full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
 #full[open]{display:flex;flex-direction:column;animation:fade .16s ease-out}
@@ -260,6 +293,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 <symbol id="i-prices" viewBox="0 0 24 24"><path d="M4 6l3 12 5-12 5 12 3-12M3 11h18"/></symbol>
 <symbol id="i-table" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></symbol>
 <symbol id="i-sites" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6h8"/></symbol>
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
 <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -299,6 +333,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
       <button id="clear">전체 비우기</button>
     </div>
   </div>
+  <button id="scanBtn"><svg><use href="#i-scan"/></svg><span><b>도면 스캔으로 넣기 <i>시험 기능</i></b><small>형광펜으로 칠한 도면에서 벽 길이를 읽습니다.</small></span></button>
   <p class="muted" id="sampleNote" hidden>지금 보이는 벽체는 예시로 넣은 샘플 값입니다.</p>
   <div id="cards"></div>
 </div></section>
@@ -372,9 +407,11 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 <dialog id="dlg"></dialog>
 <div id="toast" popover="manual" role="status"></div>
 <input type="file" id="bkFile" hidden>
+<input type="file" id="scFile" accept="application/pdf,image/*" hidden>
 
 <script src="firebase-config.js"></script>
 <script src="bridge.js"></script>
+<script src="scan-core.js"></script>
 <script>
 {
 const TYPES=['C-50','C-65','C-75','C-90','C-100'];
@@ -619,7 +656,7 @@ function renderSite(){const s=SITES.get(CUR);$('siteName').textContent=s?s.name:
 async function removeSite(id){
   const s=SITES.get(id);if(!s)return;
   SITES.delete(id);
-  try{const h=await DB.hist(s.key);await DB.del('hist',h.map(x=>x.id));await DB.del('sites',[s.key])}catch(e){storeFail(e)}
+  try{const h=await DB.hist(s.key);await DB.del('hist',h.map(x=>x.id));await DB.del('sites',[s.key]);await DB.del('kv',['scan:'+s.key])}catch(e){storeFail(e)}
   if(id===CUR)fallback();
   sync();
 }
@@ -799,7 +836,7 @@ function adopt(remote,acc){
       ords(s);const r=cleanRow(Object.assign({},x.r,{id})),i=s.rows.findIndex(y=>y.id===id);
       s.rows=s.rows.slice();if(i<0)s.rows.push(r);else s.rows[i]=r;s.ord[id]=x.ord;hit.add(s.id)}});
   hit.forEach(id=>{const s=SITES.get(id);if(!s)return;const o=s.ord||{};s.rows.sort((a,b)=>(o[a.id]??1e9)-(o[b.id]??1e9)||(a.id<b.id?-1:1));putSite(s)});
-  gone.forEach(async s=>{try{await DB.del('hist',(await DB.hist(s.key)).map(h=>h.id));await DB.del('sites',[s.key])}catch(e){}});
+  gone.forEach(async s=>{try{await DB.del('hist',(await DB.hist(s.key)).map(h=>h.id));await DB.del('sites',[s.key]);await DB.del('kv',['scan:'+s.key])}catch(e){}});
   const had=SITES.has(CUR);if(hit.size)dropDemo(true);
   if(!SITES.has(CUR)){fallback();if(!had)toast('보고 있던 현장이 다른 기기에서 삭제되었습니다.')}
   else if(hit.has(CUR)){
@@ -1212,6 +1249,7 @@ const FULL={
     return ['요약',`<div class="huge">${L.map(([l,n,u,h])=>`<div class="${h||''}" style="--n:${n.length+1}"><span>${l}</span><b>${n}<i>${u}</i></b></div>`).join('')}</div>`]},
   fig(){const r=S.rows[S.sel];return [r?r.name:'입면도',`<div id="zoom"><svg role="img" aria-label="입면도 확대"><g></g></svg></div><div class="zb"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div>`]},
   table(){return ['벽체별 산출표',`<div class="scroll ft"><table>${tableHTML(group())}</table></div>`]},
+  scan(){return ['도면 스캔',`<div class="sc"><div id="zoom"><svg role="img" aria-label="스캔 도면"><g><image/><g id="scOv"></g></g></svg></div><div class="scz"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div><div id="scPanel"></div></div>`]},
   prices(){const P=k=>num(S.price[k])?f(S.price[k],num(S.price[k])%1?2:0):'–',T=(h,b)=>`<div class="tw scroll"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((x,j)=>`<td${j?'':' class="name"'}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,B=Object.keys(BOARDS);
     return ['단가표',`<div class="fp"><p class="muted">${esc(SITES.get(CUR)?.name||'')} · 부가세 별도 · 수정은 단가 탭에서 합니다.</p><h3>스터드 · 런너 (원/m)</h3>${T(['규격','스터드','런너'],TYPES.map(t=>[t,P('s_'+t),P('r_'+t)]))}<h3>석고보드 (원/매)</h3>${T(['두께',...B],THK.map(h=>[h,...B.map(b=>P(`b_${h} ${b}`))]))}<h3>부자재 · 노무비</h3>${T(['항목','단가'],PR.filter(([k])=>!/^[srb]_/.test(k)).map(([k,l])=>[l,P(k)]))}</div>`]}
 };
@@ -1221,6 +1259,7 @@ async function openFull(k){
   await lift(full);$('fBody').scrollTop=0;
   if(k==='table')orient('free');
   if(k==='fig')zoomSetup();
+  if(k==='scan')scanOpen();
 }
 let turned=false;
 const orient=m=>{if(window.LGS&&window.LGS.orient)window.LGS.orient(m)};
@@ -1238,12 +1277,13 @@ function zoomSetup(){
   s.firstElementChild.innerHTML=g.html;Z={W,H,h:g.h,k:1,x:0,y:Math.max(0,(H-g.h)/2),p:new Map(),tap:0};zoomDraw();
 }
 function zoomDraw(){
-  const z=Z;z.k=Math.min(10,Math.max(1,z.k));
+  const z=Z;z.k=Math.min(z.max||10,Math.max(1,z.k));
   z.x=Math.min(0,Math.max(z.W-z.W*z.k,z.x));
   const free=z.H-z.h*z.k;z.y=free>=0?free/2:Math.min(0,Math.max(free,z.y));
   $('zoom').querySelector('g').setAttribute('transform',`translate(${z.x} ${z.y}) scale(${z.k})`);
+  if(z.max)$('zoom').style.setProperty('--k',z.k);
 }
-function zoomAt(q,cx,cy){const z=Z,k=Math.min(10,Math.max(1,z.k*q)),m=k/z.k;z.x=cx-(cx-z.x)*m;z.y=cy-(cy-z.y)*m;z.k=k;zoomDraw()}
+function zoomAt(q,cx,cy){const z=Z,k=Math.min(z.max||10,Math.max(1,z.k*q)),m=k/z.k;z.x=cx-(cx-z.x)*m;z.y=cy-(cy-z.y)*m;z.k=k;zoomDraw()}
 {
   const b=$('fBody'),on=(t,fn)=>b.addEventListener(t,fn,{passive:false}),at=e=>{const r=$('zoom').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
   const mid=()=>{const [a,c]=[...Z.p.values()];return [(a[0]+c[0])/2,(a[1]+c[1])/2,Math.hypot(a[0]-c[0],a[1]-c[1])]};
@@ -1253,11 +1293,223 @@ function zoomAt(q,cx,cy){const z=Z,k=Math.min(10,Math.max(1,z.k*q)),m=k/z.k;z.x=
     else if(Z.p.size===2){const a=mid();Z.p.set(e.pointerId,n);const c=mid();Z.x+=c[0]-a[0];Z.y+=c[1]-a[1];if(a[2]>0)zoomAt(c[2]/a[2],c[0],c[1])}
     else Z.p.set(e.pointerId,n)});
   const up=e=>{if(!Z||!Z.p.delete(e.pointerId)||e.type!=='pointerup')return;
-    if(!Z.p.size&&!Z.moved){const t=Date.now(),p=at(e);if(t-Z.tap<320){zoomAt(Z.k>1.05?1/Z.k:2.5,p[0],p[1]);Z.tap=0}else Z.tap=t}};
+    if(!Z.p.size&&!Z.moved&&Z.onTap){const p=at(e);Z.onTap([(p[0]-Z.x)/Z.k,(p[1]-Z.y)/Z.k])}
+    else if(!Z.p.size&&!Z.moved){const t=Date.now(),p=at(e);if(t-Z.tap<320){zoomAt(Z.k>1.05?1/Z.k:2.5,p[0],p[1]);Z.tap=0}else Z.tap=t}};
   on('pointerup',up);on('pointercancel',up);
   on('wheel',e=>{if(!Z)return;e.preventDefault();const p=at(e);zoomAt(Math.exp(-e.deltaY*.0015),p[0],p[1])});
-  b.addEventListener('click',e=>{const i=e.target.id;if(!Z||!/^z(In|Out|Fit)$/.test(i))return;if(i==='zFit')zoomSetup();else zoomAt(i==='zIn'?1.5:1/1.5,Z.W/2,Z.H/2)});
-  addEventListener('resize',()=>{if(full.open&&fullKind==='fig')zoomSetup()});
+  b.addEventListener('click',e=>{const i=e.target.id;if(!Z||!/^z(In|Out|Fit)$/.test(i))return;if(i==='zFit'&&Z.max){Z.k=1;Z.x=Z.y=0;zoomDraw()}else if(i==='zFit')zoomSetup();else zoomAt(i==='zIn'?1.5:1/1.5,Z.W/2,Z.H/2)});
+  addEventListener('resize',()=>{if(full.open&&fullKind==='fig')zoomSetup();if(full.open&&fullKind==='scan')scanView()});
+}
+
+
+/* ---- 도면 스캔: 형광펜으로 칠한 벽을 읽어 벽체로 등록한다. 판독은 scan-core.js ---- */
+const SCMAX=3000,SCF=['name','H','t','s','sd','ly','th','b','h','ins'];
+let SC=null,scTool='',scPts=[],scSel=-1,scBusy='',scUrl='',scLink=null,scT=null,scKey='',scW=null;
+const scSite=()=>'scan:'+SITES.get(CUR).key;
+function scSave(){clearTimeout(scT);const k=scKey,v=SC;scT=setTimeout(()=>{if(v&&k)DB.put('kv',{key:k,v}).catch(storeFail)},300)}
+const scSay=m=>{scBusy=m;scPanel()};
+// 판독은 화면이 멈추지 않도록 별도 스레드에서 한다
+function scRun(fn,...args){
+  return scPixels().then(img=>new Promise((ok,no)=>{
+    try{if(scW)scW.terminate();scW=new Worker('scan-core.js')}catch(e){no(e);return}
+    scW.onmessage=e=>{scW.terminate();scW=null;e.data.e?no(new Error(e.data.e)):ok(e.data.r)};
+    scW.onerror=e=>{no(new Error(e.message||'판독 실패'));scW=null};
+    scW.postMessage({fn,img,args},[img.data.buffer])}));
+}
+async function scPixels(){
+  const b=await createImageBitmap(SC.blob),c=document.createElement('canvas');c.width=SC.w;c.height=SC.h;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,SC.w,SC.h);b.close();const d=x.getImageData(0,0,SC.w,SC.h).data;c.width=c.height=0;return {data:d,w:SC.w,h:SC.h};
+}
+async function scanOpen(){
+  const k=scSite();scTool='';scPts=[];scSel=-1;
+  if(k!==scKey){scBusy='';scKey=k;SC=null;scLink=null;let v=null;try{v=await DB.get('kv',k)}catch(e){}if(k!==scKey||fullKind!=='scan')return;SC=v&&v.v&&v.v.blob?v.v:null}
+  scShow();
+}
+function scShow(){
+  if(fullKind!=='scan')return;
+  document.querySelector('.sc').classList.toggle('nofile',!SC);
+  if(SC){if(scUrl)URL.revokeObjectURL(scUrl);scUrl=URL.createObjectURL(SC.blob);scRelink();scanView()}
+  scPanel();
+}
+// 이미지 좌표 ↔ 화면 좌표
+let scM={s:1,x:0,y:0};
+const scTo=p=>[p[0]*scM.s+scM.x,p[1]*scM.s+scM.y],scFrom=p=>[(p[0]-scM.x)/scM.s,(p[1]-scM.y)/scM.s];
+function scanView(){
+  const box=$('zoom');if(!SC||!box)return;const W=box.clientWidth,H=box.clientHeight,s=box.querySelector('svg');if(!W||!H)return;
+  const q=Math.min(W/SC.w,H/SC.h);scM={s:q,x:(W-SC.w*q)/2,y:(H-SC.h*q)/2};
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('width',W);s.setAttribute('height',H);
+  const im=box.querySelector('image');im.setAttribute('href',scUrl);[['x',scM.x],['y',scM.y],['width',SC.w*q],['height',SC.h*q]].forEach(([a,v])=>im.setAttribute(a,v));
+  Z={W,H,h:H,k:1,x:0,y:0,p:new Map(),tap:0,max:24,onTap:scTap};zoomDraw();scOver();
+}
+const scLen=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const scM1=()=>SC.pts.length===2&&num(SC.mm)>0?num(SC.mm)/scLen(...SC.pts):0;
+const scSeg=()=>SC.segs||[];
+function scRelink(){
+  const mm=scM1();scLink=SC.segs&&mm?window.LGSScan.link(SC.segs,mm,SC.doors):null;
+}
+function scOver(){
+  const o=$('scOv');if(!o||!SC)return;let h='';const L=(p,c,t)=>{const [x,y]=scTo(p);return `<g transform="translate(${x} ${y})"><g class="lb ${c}">${t}</g></g>`};
+  const cross='<path d="M-14 0H14M0 -14V14"/><circle r="4"/>',ln=(a,b,c)=>{const [p,q]=[scTo(a),scTo(b)];return `<path class="${c}" d="M${p}L${q}"/>`};
+  if(SC.step===3&&scLink){
+    scLink.gaps.forEach(g=>{if(SC.doors[g.id]!==false)h+=ln(g.pa,g.pb,'dr'+(SC.doors[g.id]?' ok':''))});
+    scLink.walls.forEach((w,i)=>{const on=i===scSel?' on':'';h+=`<g class="${on}">`+w.runs.map(r=>ln(r.a,r.b,'wl'+on)).join('')+L([(w.runs[0].a[0]+w.runs[0].b[0])/2,(w.runs[0].a[1]+w.runs[0].b[1])/2],'',`<circle r="11"/><text>${i+1}</text>`)+'</g>'});
+  }
+  if(SC.step===1&&!scTool.startsWith('chk')){if(SC.pts.length===2)h+=ln(...SC.pts,'cal');SC.pts.forEach(p=>h+=L(p,'pt',cross))}
+  if(scPts.length===2)h+=ln(...scPts,'cal');scPts.forEach(p=>h+=L(p,'pt',cross));
+  o.innerHTML=h;
+}
+const scSelBox=(k,v,o,c)=>`<select data-scc="${c}" data-scf="${k}">${o.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+const scRgb=c=>`rgb(${c.rgb.map(v=>v|0).join()})`;
+function scPanel(){
+  const e=$('scPanel');if(!e)return;const top=e.scrollTop;let h='';
+  if(scBusy)h=`<p class="warn" role="status">${esc(scBusy)}</p>`;
+  else if(!SC)h=`<h3>형광펜으로 칠한 도면을 불러오세요 <span class="scTag">시험 기능</span></h3>
+    <ol><li>평면도를 <b>흑백으로 출력</b>하고 경량벽체만 형광펜으로 칠합니다.</li><li>문이 있는 곳은 칠하지 말고 <b>비워 둡니다</b>.</li><li>벽 종류가 다르면 색을 바꿔 칠합니다(노랑·분홍·초록, 최대 4색).</li><li><b>컬러, 300dpi</b>로 스캔해 PDF나 JPG로 저장합니다.</li></ol>
+    <button class="pri" data-sca="file">도면 파일 선택</button>
+    <p class="muted" style="margin-top:14px">실제 스캔 도면으로 정확도를 확인하기 전입니다. 견적에 쓰기 전에 벽 길이를 도면 치수와 꼭 대조하세요. 도면 파일은 이 기기에만 저장되고 동기화와 백업에 들어가지 않습니다.</p>`;
+  else{
+    const mm=scM1();h=`<div class="steps">${['축척','색·규격','확인'].map((t,i)=>`<button data-sca="step" data-n="${i+1}"${SC.step===i+1?' aria-current="step"':''}${i&&!mm||i===2&&!SC.segs?' disabled':''}>${i+1} ${t}</button>`).join('')}</div>`;
+    h+=SC.step===1?scStep1(mm):SC.step===2?scStep2():scStep3();
+  }
+  e.innerHTML=`<div class="scIn">${h}</div>`;e.scrollTop=top;
+}
+function scStep1(mm){
+  const n=SC.pts.length,chk=scTool==='chk';
+  let h=`<h3>치수를 아는 두 점 찍기</h3><p class="muted">도면에서 치수가 적힌 두 지점을 확대해서 차례로 누르고 실제 길이를 넣으세요. <b>긴 치수일수록 정확합니다.</b></p>`;
+  if(SC.low)h+=`<p class="warn">스캔 해상도가 낮습니다(긴 변 ${SC.low}px). 300dpi로 다시 스캔하면 더 정확합니다.</p>`;
+  h+=n<2?`<p><b>${n?'두 번째':'첫 번째'} 점을 누르세요.</b></p>`:`<div class="scRow"><div><label for="scMm">두 점 사이 실제 길이 (mm)</label><input id="scMm" data-scmm type="number" inputmode="numeric" min="1" value="${esc(SC.mm)}"></div><button data-sca="repts">다시 찍기</button></div>`;
+  if(n===2&&scLen(...SC.pts)<Math.max(SC.w,SC.h)*.12)h+=`<p class="warn">두 점이 가깝습니다. 조금만 빗나가도 모든 길이가 같은 비율로 틀어집니다. 더 긴 치수로 찍는 것이 좋습니다.</p>`;
+  if(mm){h+=`<div class="scCard"><b>검산 (권장)</b><p>다른 치수의 두 점을 찍어 적힌 숫자와 같은지 보세요. 1% 넘게 다르면 축척을 다시 맞추세요.</p><div class="scRow" style="margin:10px 0 0"><button data-sca="chk" aria-pressed="${chk}">${chk&&scPts.length<2?`${scPts.length?'두 번째':'첫 번째'} 점을 누르세요`:'두 점 재기'}</button>${chk&&scPts.length===2?`<b id="scChk">${f(scLen(...scPts)*mm)} mm</b>`:''}</div></div>
+    <button class="pri" data-sca="step" data-n="2">다음: 색과 규격</button>`}
+  return h+` <button data-sca="file">다른 도면</button>`;
+}
+function scStep2(){
+  let h=`<h3>색마다 벽 규격 정하기</h3><p class="muted">찾은 색이 빠졌으면 “색 추가”를 누르고 도면의 칠한 곳을 누르세요. 벽 높이는 도면에서 읽을 수 없으니 꼭 확인하세요.</p>`;
+  if(!SC.colors.length)h+='<p class="warn">칠한 색을 찾지 못했습니다. 흑백으로 스캔했는지 확인하고, 색이 보이면 “색 추가”로 직접 지정하세요.</p>';
+  SC.colors.forEach((c,i)=>{const s=c.spec,I=(k,lab,x='')=>`<div><label for="sc${i}${k}">${lab}</label><input id="sc${i}${k}" data-scc="${i}" data-scf="${k}" ${k==='name'?'':'type="number" inputmode="decimal" step="any" min="0"'} value="${esc(s[k])}"${x}></div>`,B=(k,lab,o)=>`<div><label>${lab}</label>${scSelBox(k,s[k],o,i)}</div>`;
+    h+=`<div class="scCard"><div class="scHd"><span class="sw" style="background:${scRgb(c)}"></span><b>색 ${i+1}</b><button data-sca="delColor" data-n="${i}">빼기</button></div><div class="g">${I('name','벽 이름')}${I('H','높이 (m)')}${B('t','스터드 규격',TYPES.map(t=>[t,t]))}${B('s','간격',SP.map(x=>[x,'@'+x]))}${B('sd','마감 면수',[[1,'단면'],[2,'양면']])}${B('ly','면당 겹수',[[1,'1겹'],[2,'2겹'],[3,'3겹']])}${B('th','보드 두께',THK.map(t=>[t,t]))}${B('b','보드 규격',Object.keys(BOARDS).map(t=>[t,t]))}${I('h','문 높이 (m)')}<div class="chk"><input type="checkbox" id="sc${i}ins" data-scc="${i}" data-scf="ins"${s.ins?' checked':''}><label for="sc${i}ins">단열재</label></div></div></div>`});
+  h+=`<div class="scTools">${SC.colors.length<4?`<button data-sca="pick" aria-pressed="${scTool==='pick'}">${scTool==='pick'?'도면의 칠한 곳을 누르세요':'색 추가'}</button>`:''}</div>`;
+  return h+(SC.colors.length?`<div class="scGo"><button class="pri" data-sca="find">${SC.segs?'벽 다시 찾기':'벽 찾기'}</button></div>`:'');
+}
+function scRow(w,i){
+  const s=SC.colors[w.c].spec,rs=w.runs,doors=rs.flatMap(r=>r.doors),o={name:`${oneLine(s.name)||'벽체'} ${i+1}`,shape:w.shape,tj:rs.reduce((a,r)=>a+r.tj,0),n:doors.length,w:doors.length?+(doors.reduce((a,b)=>a+b,0)/doors.length).toFixed(2):.9};
+  for(const k of ['H','t','s','sd','ly','th','b','h','ins'])o[k]=s[k];
+  if(w.shape==='I')o.L=rs[0].m;else{o.sg=[3,3,3,3];rs.forEach((r,j)=>o.sg[j]=r.m);if(w.shape==='O'){o.sg=rs.map(r=>r.m)}}
+  return newRow(o);
+}
+function scStep3(){
+  if(!scLink)return '';const {walls,gaps,lost}=scLink,open=gaps.filter(g=>SC.doors[g.id]==null),sum=walls.reduce((a,w)=>a+w.runs.reduce((x,r)=>x+r.m,0),0);
+  const T=(k,t)=>`<button data-sca="tool" data-k="${k}" aria-pressed="${scTool===k}">${t}</button>`;
+  let h=`<h3>벽 ${walls.length}개 · 총 ${f(sum,2)}m</h3><p class="muted">파란 선이 칠한 벽과 맞는지, 길이가 도면 치수와 같은지 확인하세요. 길이는 벽 중심선 기준입니다.</p>
+  <div class="scTools">${T('add','벽 추가')}${T('join','합치기')}<button data-sca="find">다시 찾기</button></div>`;
+  if(scTool==='add')h+=`<div class="warn" style="margin-bottom:10px">벽의 ${scPts.length?'끝':'시작'} 점을 누르세요. ${SC.colors.length>1?`<div class="scTools" style="margin:8px 0 0">${SC.colors.map((c,i)=>`<button data-sca="addColor" data-n="${i}" aria-pressed="${(SC.addC||0)===i}"><span class="sw" style="display:inline-block;vertical-align:-6px;background:${scRgb(c)}"></span> 색 ${i+1}</button>`).join('')}</div>`:''}</div>`;
+  if(scTool==='join')h+=`<p class="warn">일직선으로 이어질 두 벽을 차례로 누르세요.${scSel>=0?` 첫 벽: ${scSel+1}번`:''}</p>`;
+  if(gaps.length){h+=`<div class="scCard"><div class="scHd"><b>끊긴 곳 ${gaps.length}개${open.length?` · 확인 필요 ${open.length}개`:''}</b>${open.length>1?'<button data-sca="allDoors">모두 문</button>':''}</div>${gaps.map(g=>{const d=SC.doors[g.id];return `<div class="scRow"><div><b>${f(g.m,2)}m</b> 끊김</div><button data-sca="door" data-g="${esc(g.id)}" data-v="1" aria-pressed="${d===true}" ${d===true?'class="pri"':''}>문</button><button data-sca="door" data-g="${esc(g.id)}" data-v="0" ${d===false?'class="pri"':''} aria-pressed="${d===false}">벽 없음</button></div>`}).join('')}<p>“문”이면 두 벽을 하나로 잇고 개구부로 뺍니다.</p></div>`}
+  if(lost)h+=`<p class="warn">4구간 이상 이어진 벽은 나눠서 등록합니다. 나뉜 모서리 ${lost}곳의 코너 보강과 코너비드는 빠지니 직접 더하세요.</p>`;
+  walls.forEach((w,i)=>{const n=w.runs.length,t=w.runs.reduce((a,r)=>a+r.tj,0),d=w.runs.reduce((a,r)=>a+r.doors.length,0),vague=w.runs.some(r=>r.ends.includes('p'));
+    h+=`<div class="scCard${i===scSel?' on':''}" data-w="${i}"><div class="scHd"><span class="sw" style="background:${scRgb(SC.colors[w.c])}"></span><b>${i+1}. ${esc(oneLine(SC.colors[w.c].spec.name)||'벽체')} · ${SHAPES[w.shape][0]}</b><button data-sca="delWall" data-n="${i}">삭제</button></div>
+    <div class="g">${w.runs.map((r,j)=>`<div><label for="scl${i}_${j}">${n>1?`구간 ${'ABCD'[j]}`:'길이'} (m)</label><input id="scl${i}_${j}" data-scl="${esc(r.segs[0])}" data-all="${esc(r.segs.join(' '))}" type="number" inputmode="decimal" step="any" min="0" value="${r.m}"></div>`).join('')}</div>
+    ${t||d||vague?`<p>${[t?`T자 ${t}개소`:'',d?`문 ${d}개`:'',vague?'벽선 끝을 찾지 못해 칠한 끝까지 잰 길이입니다. 치수를 확인하세요.':''].filter(Boolean).join(' · ')}</p>`:''}${n>1?`<div class="scTools" style="margin:8px 0 0"><button data-sca="split" data-n="${i}">구간별로 나누기</button></div>`:''}</div>`});
+  if(!walls.length)h+='<p class="warn">벽을 찾지 못했습니다. 색을 다시 지정하거나 “벽 추가”로 직접 그으세요.</p>';
+  else h+=`<div class="scGo"><button class="pri" data-sca="save"${open.length?' disabled':''}>${open.length?`끊긴 곳 ${open.length}개를 먼저 확인하세요`:`벽체 ${walls.length}개 등록`}</button></div>`;
+  return h;
+}
+const scDraw=()=>{scRelink();scOver();scPanel();scSave()};
+async function scFind(){
+  if(SC.edited&&!await ask({title:'벽을 다시 찾을까요?',text:'확인 단계에서 고친 길이, 추가·삭제한 벽, 문 표시가 사라집니다.',ok:'다시 찾기'}))return;
+  const k=scKey;scTool='';scPts=[];scSel=-1;scSay('칠한 벽을 찾는 중입니다…');
+  try{const g=await scRun('detect',SC.colors.map(c=>c.rgb));if(k!==scKey)return;SC.segs=g.map((s,i)=>Object.assign(s,{id:'s'+i}));SC.doors={};SC.edited=false;SC.step=3;scBusy='';scDraw();if($('scPanel'))$('scPanel').scrollTop=0}
+  catch(e){console.error(e);if(k!==scKey)return;scBusy='';scPanel();toast('벽을 찾지 못했습니다. 다시 시도하세요.')}
+}
+const scSpec=i=>{const l=!S.sample&&S.rows[S.rows.length-1]||newRow(),o={name:i?`벽체 ${'ABCD'[i]}`:'벽체'};SCF.slice(1).forEach(k=>o[k]=l[k]);o.h=2.1;return o};
+function scTap(q){
+  if(scBusy||!SC)return;const p=scFrom(q),in_=p[0]>=0&&p[1]>=0&&p[0]<=SC.w&&p[1]<=SC.h;if(!in_)return;
+  if(SC.step===1){
+    if(scTool==='chk'){if(scPts.length===2)scPts=[];scPts.push(p)}
+    else if(SC.pts.length<2)SC.pts=[...SC.pts,p];else return;
+    scDraw();if(SC.pts.length===2&&!SC.mm)$('scMm')?.focus();return}
+  if(SC.step===2){if(scTool==='pick'){scTool='';scRunPick(p)}return}
+  const near=()=>{let b=-1,d=26/Z.k/scM.s;scLink.walls.forEach((w,i)=>w.runs.forEach(r=>{const t=Math.max(0,Math.min(r.px,(p[0]-r.a[0])*r.u[0]+(p[1]-r.a[1])*r.u[1])),e=scLen(p,[r.a[0]+r.u[0]*t,r.a[1]+r.u[1]*t]);if(e<d){d=e;b=i}}));return b};
+  if(scTool==='add'){
+    // 다른 벽의 끝이나 중심선 가까이 누르면 그 위치에 붙인다
+    let b=p,d=16/Z.k/scM.s,hit=false;scSeg().forEach(s=>[s.a,s.b].forEach(e=>{const l=scLen(p,e);if(l<d){d=l;b=e;hit=true}}));
+    if(!hit){d=16/Z.k/scM.s;scSeg().forEach(s=>{const L=scLen(s.a,s.b)||1,u=[(s.b[0]-s.a[0])/L,(s.b[1]-s.a[1])/L],t=(p[0]-s.a[0])*u[0]+(p[1]-s.a[1])*u[1];if(t<0||t>L)return;const x=[s.a[0]+u[0]*t,s.a[1]+u[1]*t],l=scLen(p,x);if(l<d){d=l;b=x}})}
+    scPts.push([...b]);
+    if(scPts.length===2){let [a,c]=scPts;scPts=[];if(scLen(a,c)>5){SC.segs=[...SC.segs,{id:'m'+rid(),c:Math.min(SC.addC||0,SC.colors.length-1),a,b:c,ka:'m',kb:'m',w:SC.segs[0]?.w||20}];SC.edited=true}}
+    scDraw();return}
+  const i=near();
+  if(scTool==='join'){
+    if(i<0)return;if(scSel<0||scSel===i){scSel=i;scDraw();return}
+    const [A,B]=[scSel,i].map(n=>scLink.walls[n]);let best=null;
+    for(const a of A.runs)for(const b of B.runs){if(a.c!==b.c)continue;const an=Math.abs(a.u[0]*b.u[0]+a.u[1]*b.u[1]);if(an<.985)continue;const o=Math.abs(-(b.a[0]-a.a[0])*a.u[1]+(b.a[1]-a.a[1])*a.u[0]);if(o>a.w*1.2)continue;const g=Math.min(scLen(a.a,b.a),scLen(a.a,b.b),scLen(a.b,b.a),scLen(a.b,b.b));if(!best||g<best.g)best={a,b,g}}
+    if(!best){toast('색이 같고 일직선인 벽만 합칠 수 있습니다.');scSel=i;scDraw();return}
+    const {a,b}=best,pts=[a.a,a.b,b.a,b.b].sort((m,n)=>(m[0]-n[0])*a.u[0]+(m[1]-n[1])*a.u[1]),del=new Set([...a.segs,...b.segs]);
+    SC.segs=SC.segs.filter(s=>!del.has(s.id)).concat({id:'m'+rid(),c:a.c,a:pts[0],b:pts[3],ka:'m',kb:'m',w:a.w});SC.edited=true;scSel=-1;scTool='';scDraw();return}
+  scSel=i;scDraw();if(i>=0)document.querySelector(`#scPanel [data-w="${i}"]`)?.scrollIntoView({block:'nearest'});
+}
+async function scRunPick(p){
+  const k=scKey;scSay('색을 읽는 중입니다…');let c=null;try{c=await scRun('pick',p[0],p[1])}catch(e){console.error(e)}
+  if(k!==scKey)return;scBusy='';if(c){SC.colors.push({rgb:c,spec:scSpec(SC.colors.length)});scSave()}else toast('이 위치에서 형광펜 색을 읽지 못했습니다. 확대해서 칠한 곳 가운데를 누르세요.');scPanel();
+}
+const SCA={
+  file:()=>$('scFile').click(),
+  step:b=>{scTool='';scPts=[];scSel=-1;SC.step=+b.dataset.n;scDraw();$('scPanel').scrollTop=0},
+  repts(){SC.pts=[];scTool='';scPts=[];scDraw()},
+  chk(){scTool=scTool==='chk'&&scPts.length<2?'':'chk';scPts=[];scDraw()},
+  pick(){scTool=scTool==='pick'?'':'pick';scPanel()},
+  async delColor(b){const i=+b.dataset.n;if(SC.segs&&SC.segs.some(s=>s.c===i)&&!await ask({title:'이 색을 뺄까요?',text:'이 색으로 찾은 벽도 확인 목록에서 빠집니다.',ok:'빼기'}))return;SC.colors.splice(i,1);if(SC.segs)SC.segs=SC.segs.filter(s=>s.c!==i).map(s=>s.c>i?Object.assign(s,{c:s.c-1}):s);SC.addC=0;scDraw()},
+  find:scFind,
+  tool(b){const k=b.dataset.k;scTool=scTool===k?'':k;scPts=[];if(scTool)scSel=-1;scDraw()},
+  addColor(b){SC.addC=+b.dataset.n;scDraw()},
+  door(b){SC.doors[b.dataset.g]=b.dataset.v==='1';SC.edited=true;scSel=-1;scDraw()},
+  allDoors(){scLink.gaps.forEach(g=>{if(SC.doors[g.id]==null)SC.doors[g.id]=true});SC.edited=true;scSel=-1;scDraw()},
+  delWall(b){const d=new Set(scLink.walls[+b.dataset.n].runs.flatMap(r=>r.segs));SC.segs=SC.segs.filter(s=>!d.has(s.id));SC.edited=true;scSel=-1;scDraw()},
+  split(b){const d=new Set(scLink.walls[+b.dataset.n].runs.flatMap(r=>r.segs));SC.segs.forEach(s=>{if(d.has(s.id))s.sep=true});SC.edited=true;scSel=-1;scDraw()},
+  async save(){
+    if(!scLink||scLink.gaps.some(g=>SC.doors[g.id]==null))return;
+    const bad=scLink.walls.some(w=>!num(SC.colors[w.c].spec.H));if(bad){toast('색·규격 단계에서 벽 높이를 넣으세요.');return}
+    const had=new Set(S.rows.map(r=>r.id)),old=(SC.done||[]).filter(id=>had.has(id)),n=scLink.walls.length;
+    if(!await ask({title:`벽체 ${n}개를 등록할까요?`,text:`현장: ${SITES.get(CUR).name}`+(old.length?` · 이 도면으로 먼저 등록한 벽체 ${old.length}개는 지우고 새로 넣습니다. 그 벽체에서 고친 내용도 사라집니다.`:'')+(S.sample?' · 샘플 벽체는 지웁니다.':'')+' 등록 전 상태는 수정 이력에 남습니다.',ok:'등록'}))return;
+    if(scSite()!==scKey)return;
+    await checkpoint('도면 스캔 등록 전');const rows=scLink.walls.map(scRow),del=new Set(old);
+    S.rows=(S.sample?[]:S.rows.filter(r=>!del.has(r.id))).concat(rows);S.sample=false;S.sel=0;SC.done=rows.map(r=>r.id);
+    clearTimeout(scT);await DB.put('kv',{key:scKey,v:SC}).catch(storeFail);
+    renderCards();renderTotals();nav('walls');toast(`벽체 ${n}개를 등록했습니다. 길이와 높이를 도면과 대조하세요.`);
+  }
+};
+full.addEventListener('click',e=>{const b=e.target.closest('[data-sca]');if(b&&!b.disabled)SCA[b.dataset.sca](b)});
+full.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!SC)return;
+  if('scmm' in d){const had=scM1()>0;SC.mm=t.value;scSave();scRelink();if((scM1()>0)!==had){scPanel();const m=$('scMm');m.focus();m.type='text';m.setSelectionRange(m.value.length,m.value.length);m.type='number'}}
+  else if(d.scc!=null){const s=SC.colors[+d.scc].spec,k=d.scf;s[k]=k==='ins'?t.checked:['s','sd','ly'].includes(k)?+t.value:t.value;scSave()}
+  else if(d.scl!=null){const ids=d.all.split(' ');SC.segs.forEach(s=>{if(ids.includes(s.id))delete s.len;if(s.id===d.scl&&num(t.value))s.len=num(t.value)});SC.edited=true;scRelink();scSave()}});
+full.addEventListener('change',e=>{if(e.target.dataset.scl!=null)scPanel()});
+$('scanBtn').onclick=()=>openFull('scan');
+$('scFile').onchange=async()=>{
+  const file=$('scFile').files[0];$('scFile').value='';if(!file)return;
+  if(SC&&SC.segs&&!await ask({title:'도면을 바꿀까요?',text:'지금 도면의 축척과 확인 내용은 지워집니다. 이미 등록한 벽체는 그대로 남습니다.',ok:'바꾸기'}))return;
+  const k=scKey;scSay('도면을 여는 중입니다…');
+  try{
+    const o=await scLoad(file);if(k!==scKey)return;if(!o){scBusy='';scPanel();return}
+    SC=Object.assign({name:file.name,step:1,pts:[],mm:'',colors:[],segs:null,doors:{},edited:false,done:[]},o);scTool='';scPts=[];scSel=-1;scShow();scSay('칠한 색을 찾는 중입니다…');
+    const cs=await scRun('suggest');if(k!==scKey)return;SC.colors=cs.map((rgb,i)=>({rgb,spec:scSpec(i)}));scBusy='';scShow();scSave();
+  }catch(e){console.error(e);if(k!==scKey)return;scBusy='';scShow();toast(e.user||'도면을 열지 못했습니다. PDF나 JPG·PNG 파일인지 확인하세요.')}
+};
+async function scLoad(file){
+  const pdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name),c=document.createElement('canvas'),x=c.getContext('2d');let long;
+  const size=(w,h)=>{const s=SCMAX/Math.max(w,h);c.width=Math.round(w*Math.min(1,s));c.height=Math.round(h*Math.min(1,s));x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)};
+  if(pdf){
+    let L;try{L=await import('./pdf/pdf.js')}catch(e){throw Object.assign(e,{user:'이 기기에서는 PDF를 열 수 없습니다. JPG로 스캔해서 넣어 주세요.'})}
+    const base=new URL('pdf/',document.baseURI).href;L.GlobalWorkerOptions.workerSrc=base+'pdf.worker.js';
+    const task=L.getDocument({data:new Uint8Array(await file.arrayBuffer()),wasmUrl:base+'wasm/',cMapUrl:base+'cmaps/',cMapPacked:true,standardFontDataUrl:base+'standard_fonts/',enableScripting:false});
+    task.onPassword=()=>{task.destroy()};
+    try{
+      const d=await task.promise.catch(e=>{throw Object.assign(e,{user:/password|destroyed/i.test(e.name+e.message)?'암호가 걸린 PDF는 열 수 없습니다.':'PDF가 손상되어 열 수 없습니다.'})});let n=1;
+      if(d.numPages>1){const a=await ask({title:'몇 쪽을 읽을까요?',fields:[{label:`쪽 번호 (1~${d.numPages})`,value:'1'}],ok:'열기',check:v=>{const p=+v[0];return Number.isInteger(p)&&p>=1&&p<=d.numPages?'':`1부터 ${d.numPages} 사이로 넣으세요.`}});if(!a)return null;n=+a[0]}
+      const p=await d.getPage(n),v=p.getViewport({scale:1}),s=SCMAX/Math.max(v.width,v.height),vp=p.getViewport({scale:s});
+      c.width=Math.round(vp.width);c.height=Math.round(vp.height);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvas:c,canvasContext:x,viewport:vp}).promise;long=SCMAX;
+    }finally{task.destroy()}
+  }else{const b=await createImageBitmap(file);long=Math.max(b.width,b.height);size(b.width,b.height);x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close()}
+  const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92)),o={blob,w:c.width,h:c.height,low:long<2000?long:0};c.width=c.height=0;return o;
 }
 
 start().catch(e=>{console.error(e);toast('시작하지 못했습니다: '+e.message)});
