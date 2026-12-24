@@ -349,7 +349,7 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync()}
+function save(){ords();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync()}
 
 /* ---- 계정 동기화 (폰 ↔ PC) · Firebase: users/{uid}/data/cfg, users/{uid}/data/w{벽체id} ---- */
 const FB=window.LGS&&window.LGS.fb,MKEY='lgs-calc-sync-v1';
@@ -362,7 +362,15 @@ const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){r
 const putJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // 마지막으로 서버와 일치한 상태. 앱을 껐다 켜도 남겨 두어야 오프라인에서 고친 내용을 구분할 수 있다
 const saveMeta=()=>{if(UID&&ready)putJ(MKEY,{uid:UID,sent})};
-function desired(){const m={cfg:{kind:'cfg',set:clone(S.set),price:clone(S.price||{})}};S.rows.forEach((r,i)=>{m['w'+r.id]={kind:'wall',ord:i,r:clone(r)}});return m}
+// 벽체별 고정 순서값. 목록 위치를 그대로 쓰면 하나만 지워도 나머지가 모두 '수정됨'이 되어 다른 기기의 삭제와 충돌한다
+function ords(){
+  const o=S.ord||{},n={};let prev=null;
+  S.rows.forEach((r,i)=>{let v=o[r.id];
+    if(v==null){const x=S.rows.slice(i+1).find(y=>o[y.id]!=null),hi=x?o[x.id]:null;v=prev==null?(hi==null?0:hi-1):hi==null?prev+1:hi>prev?(prev+hi)/2:prev}
+    n[r.id]=prev=v});
+  return S.ord=n;
+}
+function desired(){const o=ords();const m={cfg:{kind:'cfg',set:clone(S.set),price:clone(S.price||{})}};S.rows.forEach(r=>{m['w'+r.id]={kind:'wall',ord:o[r.id],r:clone(r)}});return m}
 function dirty(k,d){d=d||desired();return inflight.has(k)||(k in d?canon(d[k])!==sent[k]:k in sent)}
 function sync(ms){if(!ready)return;clearTimeout(timer);timer=setTimeout(flush,ms||700)}
 function idle(){
@@ -393,9 +401,10 @@ function reconcile(){
 function adopt(remote,acc){
   const sig=()=>S.rows.map(r=>r.id+r.shape).join(),before=sig(),selId=S.rows[S.sel]?.id;
   if(remote.cfg&&acc.has('cfg')){S.set=Object.assign({},S.set,remote.cfg.set||{});S.price=Object.assign({},remote.cfg.price||{})}
-  const walls={};S.rows.forEach((r,i)=>walls['w'+r.id]={ord:i,r});
+  const walls={},o=ords();S.rows.forEach(r=>walls['w'+r.id]={ord:o[r.id],r});
   acc.forEach(k=>{if(k==='cfg')return;if(remote[k]&&remote[k].kind==='wall')walls[k]={ord:remote[k].ord,r:clone(remote[k].r)};else delete walls[k]});
   S.rows=Object.keys(walls).sort((a,b)=>walls[a].ord-walls[b].ord||(a<b?-1:1)).map(k=>walls[k].r);
+  S.ord={};for(const k in walls)S.ord[walls[k].r.id]=walls[k].ord;
   load(null);const at=S.rows.findIndex(r=>r.id===selId);
   S.sel=at>=0?at:Math.max(0,Math.min(S.sel,S.rows.length-1));
   if(sig()!==before){const a=document.activeElement?.id;renderCards();if(a)$(a)?.focus()}else patchInputs();
@@ -424,7 +433,7 @@ function onUser(u){
   const m=getJ(MKEY);
   if(m&&m.uid!==u.uid){ // 다른 계정의 벽체가 섞이지 않게 계정별로 보관
     putJ(KEY+':'+m.uid,{S,m});const b=getJ(KEY+':'+u.uid);
-    S.rows=[];S.price={};SETS.forEach(([k,,v])=>S.set[k]=v);S.sel=0;S.sample=false;
+    S.rows=[];S.ord={};S.price={};SETS.forEach(([k,,v])=>S.set[k]=v);S.sel=0;S.sample=false;
     if(b){load(b.S);putJ(MKEY,b.m)}else localStorage.removeItem(MKEY);
     renderSettings();renderPrices();renderCards();renderTotals();
   }

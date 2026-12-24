@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "279608134946",
+    "project_id": "lgs-calc",
+    "storage_bucket": "lgs-calc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:279608134946:android:6d720160a33294a7e6697b",
+        "android_client_info": {
+          "package_name": "com.seonyoung.lgscalc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "279608134946-is107aq3bmpq79912a64felv39flvdpu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.seonyoung.lgscalc",
+            "certificate_hash": "f4b1edb1afcbcd1ed44eaf3be54cc92ef0e0561d"
+          }
+        },
+        {
+          "client_id": "279608134946-8dauv91au641jm18vnob8eoh3pu4r5nc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwy8pTEGitfl2fSXpHIy0jZuYP9b7A8lE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "279608134946-8dauv91au641jm18vnob8eoh3pu4r5nc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
