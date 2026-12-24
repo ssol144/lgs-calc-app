@@ -122,3 +122,7 @@ npm run release
 | `www/index.html` | 화면, 계산, 동기화 로직 |
 | `src/bridge.js` | 복사·뒤로가기·Firebase 연결. 고친 뒤 `npm run build` |
 | `www/firebase-config.js` | 웹 Firebase 설정값 |
+
+## 다운로드 링크의 APK 교체
+
+새 릴리스 APK를 `download/lgs-calc.apk`로 덮어쓰고 커밋·푸시하면 같은 링크로 새 버전이 받아집니다. 디버그 서명에서 릴리스 서명으로 처음 바꿀 때는 기존 앱을 삭제하고 설치해야 합니다.
