@@ -111,6 +111,61 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--field)}
 /* 상태바·노치·내비게이션 바 영역 */
 header{padding-top:env(safe-area-inset-top,0px)}
 body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+/* 현장 표시줄 */
+.sitebar{display:flex;gap:8px;flex:1 1 100%}
+.sitebar button{white-space:nowrap}
+#siteBtn{flex:1;display:flex;align-items:center;gap:8px;text-align:left}
+#siteBtn span{color:var(--mut);font-weight:500;font-size:14px}
+#siteBtn b{overflow:hidden;text-overflow:ellipsis}
+#siteBtn::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-2px) rotate(45deg)}
+@media(max-width:480px){.sitebar button{padding:0 12px}#siteBtn span{display:none}}
+/* 하단 시트 · 대화상자 */
+dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);padding:0}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+#sheet{width:min(760px,100%);max-width:none;height:calc(100dvh - 32px - env(safe-area-inset-top,0px));max-height:none;margin:auto auto 0;border-radius:18px 18px 0 0;border-bottom:0;background:var(--bg)}
+#sheet[open]{display:flex;flex-direction:column;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.shHd{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.shHd h2{flex:1}
+#shBack{margin-left:-8px}
+#shBody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+#shBody h3{font-size:15px;margin:20px 0 8px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.row2 button{padding:0 8px}
+#siteList{margin-top:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;padding:14px 16px}
+.item.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.item .open{display:block;width:100%;text-align:left;border:0;padding:0;background:none;font-weight:400;border-radius:6px}
+.item .open>b,.item .hd>b{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.item .hd>b{font-size:15px;font-variant-numeric:tabular-nums}
+.chip{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--y);color:var(--yk);font-size:12.5px;font-weight:600;white-space:nowrap}
+.star{color:light-dark(#a87b00,#ffd83d)}
+.memo{display:block;font-size:14px;overflow-wrap:anywhere}
+.nums{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.nums b{color:var(--ink)}
+.nums.big{gap:6px 18px;font-size:15px}
+.date{display:block;margin-top:4px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts button{padding:0 6px;font-size:15px;font-weight:500}
+.chg{margin:8px 0 0;padding-left:18px;font-size:14px;overflow-wrap:anywhere}
+.chg li{margin:2px 0}
+.bk{margin-top:24px;padding-top:4px;border-top:1px solid var(--line)}
+.bk p{margin:0 0 12px}
+.ro{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--y);color:var(--yk);font-size:14px;font-weight:600}
+#shBody .row2:last-child{margin-top:20px}
+.cmp small,.cmp .name small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.cmp td.name{min-width:92px;word-break:keep-all}.cmp td{padding:10px}
+.cmp .up b{color:light-dark(#b3261e,#ff9a8f)}.cmp .dn b{color:light-dark(#1259b8,#8fbfff)}
+.fld{margin-bottom:12px}
+#dlg{width:min(420px,calc(100% - 32px));border-radius:var(--r);max-height:calc(100dvh - 32px);overflow-y:auto}
+#dlg form{padding:20px}
+#dlg h2{margin-bottom:8px}
+#dlg p{margin:0 0 14px;overflow-wrap:anywhere}
+#dlg .err{color:light-dark(#b3261e,#ff9a8f);font-size:14px}#dlg .err:empty{display:none}
+#dlg .end{display:flex;justify-content:flex-end;gap:8px}
+button.bad{background:#b3261e;border-color:#b3261e;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+#toast{position:fixed;inset:auto 16px calc(20px + env(safe-area-inset-bottom,0px));margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:12px 16px;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-size:15px}
 .sync.act{cursor:pointer}.sync.act:hover{border-color:var(--mut)}
 </style>
 </head>
@@ -119,6 +174,7 @@ body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) en
 <header><div class="wrap">
   <h1>경량벽체 물량 산출</h1>
   <span class="sync" id="sync" aria-live="polite">이 기기에 저장</span>
+  <div class="sitebar"><button id="siteBtn" aria-haspopup="dialog"><span>현장</span><b id="siteName">-</b></button><button id="histBtn" aria-haspopup="dialog">이력</button><button id="verBtn">버전 저장</button></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -159,6 +215,7 @@ body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) en
 <section class="price"><div class="wrap">
   <details class="panel"><summary><h2>단가 입력</h2><span class="muted">자재 · 노무 단가 → 실행금액</span></summary><div class="in">
   <p class="muted" style="margin:0 0 4px">거래처 견적 단가를 넣으면 벽체별 실행금액과 m²당 실행단가가 계산됩니다. 비워 두면 0원으로 계산합니다. 부가세 별도 기준으로 넣으세요.</p>
+  <button id="priceBtn" style="margin:8px 0 14px">다른 현장 단가 불러오기</button>
   <div id="prices"></div>
   </div></details>
 </div></section>
@@ -184,6 +241,11 @@ body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) en
   </ul>
 </div></section>
 
+<dialog id="sheet" aria-labelledby="shTitle"><div class="shHd"><button id="shBack">뒤로</button><h2 id="shTitle"></h2><button id="shClose">닫기</button></div><div id="shBody"></div></dialog>
+<dialog id="dlg"></dialog>
+<div id="toast" popover="manual" role="status"></div>
+<input type="file" id="bkFile" hidden>
+
 <script src="firebase-config.js"></script>
 <script src="bridge.js"></script>
 <script>
@@ -194,7 +256,7 @@ const THK=['9.5T','12.5T','15T'];
 const SP=[300,406,450,600];
 const SETS=[['rl','런너 정척 길이 (m)',3],['ls','스터드 할증 (%)',5],['lr','런너 할증 (%)',5],['lb','석고보드 할증 (%)',5],['sc','피스 (개/m²·겹)',18],['an','타정 간격 (mm)',600],['ce','코너당 추가 스터드 (본)',1],['te','T자 접합부당 추가 스터드 (본)',2]];
 const SHAPES={I:['일자',1,0],L:['ㄱ자',2,1],U:['ㄷ자',3,2],O:['ㅁ자 (폐합)',4,4]};
-const KEY='lgs-calc-v1';
+const KEY='lgs-calc-v1',MKEY='lgs-calc-sync-v1'; // 이전 버전의 localStorage 키. 읽기만 하고 지우지 않는다
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const newRow=o=>Object.assign({id:rid(),name:'벽체',shape:'I',L:5,sg:[3,3,3,3],tj:0,H:2.7,t:'C-65',s:450,sd:2,ly:1,b:'900×1800',th:'9.5T',n:0,w:0.9,h:2.1,ins:false},o||{});
 const SAMPLE=()=>[
@@ -282,6 +344,13 @@ function group(){
 }
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 
+function tableHTML(g){
+  const H=['벽체','형태','규격','간격','길이','높이','코너/T','면×겹','순면적 m²','스터드 본','스터드 m','런너 m','런너 본','보드','보드 매','피스','타정','코너비드 m','자재비','노무비','실행금액','m²당 단가'];
+  const rows=S.rows.map(r=>{const c=calc(r),p=cost(r,c);return [r.name,(SHAPES[r.shape]||SHAPES.I)[0],r.t,'@'+r.s,f(c.L,2),f(c.H,2),`${c.co}/${c.tj}`,`${r.sd}×${r.ly}`,f(c.A,2),f(c.studs),f(c.studM,1),f(c.runM,1),f(c.runB),`${r.th} ${r.b}`,f(c.bd),f(c.sc),f(c.an),f(c.cb,1),f(p.mat),f(p.lab),f(p.tot),f(p.per)]});
+  const ft=['합계','','','','','','','',f(g.A,2),f(sum(g.st)),'','',f(sum(g.ru)),'',f(sum(g.bo)),f(g.sc),f(g.an),f(g.cb,1),f(g.mat),f(g.lab),f(g.tot),f(g.per)];
+  return `<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,j)=>`<td${j?'':' class="name"'}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>`+
+    (rows.length?`<tfoot><tr>${ft.map((v,j)=>`<td${j?'':' class="name"'}>${v}</td>`).join('')}</tr></tfoot>`:'');
+}
 function renderTotals(){
   const g=group();
   $('totTitle').textContent=`전체 합계 · 벽체 ${S.rows.length}개`;
@@ -292,11 +361,7 @@ function renderTotals(){
   const li=(o,u)=>Object.entries(o).map(([k,v])=>`<li>${esc(k)}: <b>${f(v)}</b>${u}</li>`).join('');
   $('subTot').innerHTML=S.rows.length?`<div><b>스터드</b><ul>${li(g.st,'본')}</ul></div><div><b>런너</b><ul>${li(g.ru,'본')}</ul></div><div><b>석고보드</b><ul>${li(g.bo,'매')}</ul></div>
     <p class="muted" style="grid-column:1/-1;margin:0">타정 ${f(g.an)}개 · 벽 순면적 ${f(g.A,2)}m² · 보드 시공면적 ${f(g.work,2)}m²${g.cb?` · 코너비드 ${f(g.cb,1)}m`:''}${g.ins?` · 단열재 ${f(g.ins,2)}m²`:''}</p>`:'';
-  const H=['벽체','형태','규격','간격','길이','높이','코너/T','면×겹','순면적 m²','스터드 본','스터드 m','런너 m','런너 본','보드','보드 매','피스','타정','코너비드 m','자재비','노무비','실행금액','m²당 단가'];
-  const rows=S.rows.map(r=>{const c=calc(r),p=cost(r,c);return [r.name,(SHAPES[r.shape]||SHAPES.I)[0],r.t,'@'+r.s,f(c.L,2),f(c.H,2),`${c.co}/${c.tj}`,`${r.sd}×${r.ly}`,f(c.A,2),f(c.studs),f(c.studM,1),f(c.runM,1),f(c.runB),`${r.th} ${r.b}`,f(c.bd),f(c.sc),f(c.an),f(c.cb,1),f(p.mat),f(p.lab),f(p.tot),f(p.per)]});
-  const ft=['합계','','','','','','','',f(g.A,2),f(sum(g.st)),'','',f(sum(g.ru)),'',f(sum(g.bo)),f(g.sc),f(g.an),f(g.cb,1),f(g.mat),f(g.lab),f(g.tot),f(g.per)];
-  $('tbl').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,j)=>`<td${j?'':' class="name"'}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>`+
-    (rows.length?`<tfoot><tr>${ft.map((v,j)=>`<td${j?'':' class="name"'}>${v}</td>`).join('')}</tr></tfoot>`:'');
+  $('tbl').innerHTML=tableHTML(g);
   S.rows.forEach((r,i)=>{const e=$('r'+i);if(e)e.innerHTML=resLine(calc(r))});
   draw();save();
 }
@@ -349,29 +414,225 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
-function save(){ords();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync()}
+/* ==== 저장: 현장(sites) · 이력(hist) · 기타(kv)를 IndexedDB에 보관 ==== */
+const clone=o=>JSON.parse(JSON.stringify(o));
+// 키 순서와 무관하게 내용만 비교하기 위한 문자열 (Firestore는 필드 순서를 보존하지 않는다)
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(y=>[y,x[y]])):x);
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const DB=(()=>{
+  let db=null;const mem={sites:new Map(),hist:new Map(),kv:new Map()};
+  const open=()=>new Promise(ok=>{
+    try{const q=indexedDB.open('lgs-calc',1);
+      q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('sites',{keyPath:'key'});d.createObjectStore('hist',{keyPath:'id'}).createIndex('site','site');d.createObjectStore('kv',{keyPath:'key'})};
+      q.onsuccess=()=>{db=q.result;db.onversionchange=()=>db.close();ok(true)};q.onerror=()=>ok(false);
+    }catch(e){ok(false)}});
+  const run=(st,mode,fn)=>new Promise((ok,no)=>{const t=db.transaction(st,mode);let q;t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error);q=fn(t.objectStore(st))});
+  return {open,ok:()=>!!db,
+    all:st=>db?run(st,'readonly',s=>s.getAll()):Promise.resolve([...mem[st].values()].map(clone)),
+    get:(st,k)=>db?run(st,'readonly',s=>s.get(k)):Promise.resolve(mem[st].get(k)),
+    hist:site=>db?run('hist','readonly',s=>s.index('site').getAll(site)):Promise.resolve([...mem.hist.values()].filter(h=>h.site===site).map(clone)),
+    put:(st,v)=>db?run(st,'readwrite',s=>{(Array.isArray(v)?v:[v]).forEach(x=>s.put(x))}):Promise.resolve((Array.isArray(v)?v:[v]).forEach(x=>mem[st].set(x.key||x.id,clone(x)))),
+    del:(st,ks)=>db?run(st,'readwrite',s=>{ks.forEach(k=>s.delete(k))}):Promise.resolve(ks.forEach(k=>mem[st].delete(k)))};
+})();
+const storeFail=e=>{console.error(e);toast('저장하지 못했습니다. 기기 저장 공간을 확인하고 백업을 내보내세요.')};
 
-/* ---- 계정 동기화 (폰 ↔ PC) · Firebase: users/{uid}/data/cfg, users/{uid}/data/w{벽체id} ---- */
-const FB=window.LGS&&window.LGS.fb,MKEY='lgs-calc-sync-v1';
+/* ---- 현장 ---- */
+const LEGACY='legacy',LEGACY_NAME='기존 데이터',AUTO_MS=60000,AUTO_MAX=50;
+const DEF=Object.assign({},S.set);
+let SITES=new Map(),CUR=null,OWN='',seen='',lastRows=null,quiet=false;
+const siteKey=id=>OWN+'/'+id;
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const prim=(v,d)=>['string','number','boolean'].includes(typeof v)?v:d;
+const flat=o=>Object.fromEntries(Object.entries(obj(o)).filter(([,v])=>['string','number'].includes(typeof v)));
+const goodId=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x);
+// 저장본·백업·서버에서 온 벽체를 현재 구조에 맞춘다. 값 자체는 바꾸지 않는다
+function cleanRow(x){
+  x=obj(x);const d=newRow(),o={};
+  for(const k in d)o[k]=k==='sg'?(Array.isArray(x.sg)?d.sg.map((v,j)=>prim(x.sg[j],v)):[num(x.L)||3,3,3,3]):prim(x[k],d[k]);
+  if(!goodId(o.id))o.id=rid();
+  if(!SHAPES[o.shape])o.shape='I';if(!TYPES.includes(o.t))o.t=d.t;if(!BOARDS[o.b])o.b=d.b;if(!THK.includes(o.th))o.th=d.th;
+  o.name=String(o.name);o.ins=!!o.ins;return o;
+}
+const cleanRows=a=>(Array.isArray(a)?a:[]).map(cleanRow);
+const cleanSet=s=>{s=flat(s);return Object.fromEntries(Object.keys(DEF).map(k=>[k,s[k]??DEF[k]]))};
+const oneLine=s=>String(s??'').replace(/\s+/g,' ').trim();
+function makeSite(o){
+  const t=Date.now(),s=Object.assign({id:rid(),name:'새 현장',memo:'',created:t,updated:t,set:clone(DEF),price:{},rows:[],ord:{},demo:false},o);
+  s.own=OWN;s.key=siteKey(s.id);return s;
+}
+const putSite=s=>DB.put('sites',s).catch(storeFail);
+function addSite(s){SITES.set(s.id,s);putSite(s);return s}
+function uniqueName(n){const has=x=>[...SITES.values()].some(s=>s.name===x);if(!has(n))return n;let i=2;while(has(`${n} (${i})`))i++;return `${n} (${i})`}
+const recent=()=>[...SITES.values()].sort((a,b)=>b.updated-a.updated);
+const content=()=>canon([S.set,S.price,S.rows]);
+// 벽체별 고정 순서값. 목록 위치를 그대로 쓰면 하나만 지워도 나머지가 모두 '수정됨'이 되어 다른 기기의 삭제와 충돌한다
+function ords(s){
+  const o=s.ord||{},n={};let prev=null;
+  s.rows.forEach((r,i)=>{let v=o[r.id];
+    if(v==null){const x=s.rows.slice(i+1).find(y=>o[y.id]!=null),hi=x?o[x.id]:null;v=prev==null?(hi==null?0:hi-1):hi==null?prev+1:hi>prev?(prev+hi)/2:prev}
+    n[r.id]=prev=v});
+  return s.ord=n;
+}
+// 화면 상태(S)를 현재 현장에 반영하고 저장한다. 내용이 실제로 바뀐 경우에만 최종 수정일과 이력 타이머가 움직인다
+function save(){
+  const s=SITES.get(CUR);if(!s)return;
+  const now=content();
+  s.set=S.set;s.price=S.price;s.rows=S.rows;ords(s);
+  if(now!==seen){
+    seen=now;
+    if(!quiet){if(S.rows===lastRows)S.sample=false;s.demo=false;s.updated=Date.now();armAuto();$('sampleNote').hidden=!S.sample}
+    lastRows=S.rows;s.sample=S.sample;putSite(s);
+  }
+  if(!quiet)sync();
+}
+function show(id){
+  const s=SITES.get(id);CUR=id;clearTimeout(autoT);
+  S.set=s.set;S.price=s.price;S.rows=s.rows;S.sample=!!s.sample;S.sel=0;
+  seen=content();lastRows=S.rows;
+  quiet=true;try{renderSettings();renderPrices();renderCards();renderTotals()}finally{quiet=false}
+  renderSite();DB.put('kv',{key:'cur:'+OWN,v:id}).catch(()=>{});
+}
+async function openSite(id){
+  if(id===CUR||!SITES.has(id))return;
+  await checkpoint();show(id);await baseline();
+}
+function renderSite(){const s=SITES.get(CUR);$('siteName').textContent=s?s.name:'-';document.title=(s?s.name+' · ':'')+'경량벽체 물량 산출'}
+async function removeSite(id){
+  const s=SITES.get(id);if(!s)return;
+  SITES.delete(id);
+  try{const h=await DB.hist(s.key);await DB.del('hist',h.map(x=>x.id));await DB.del('sites',[s.key])}catch(e){storeFail(e)}
+  if(id===CUR)fallback();
+  sync();
+}
+// 실제 현장이 생기면 손대지 않은 샘플·빈 현장을 치운다
+function dropDemo(onlyBlank){
+  const l=[...SITES.values()],d=l.filter(s=>s.demo&&(!onlyBlank||!s.rows.length));
+  if(!d.length||l.every(s=>s.demo))return;
+  d.forEach(s=>{SITES.delete(s.id);DB.del('sites',[s.key]).catch(()=>{})});
+}
+// 남은 현장이 없으면 빈 현장을 띄운다. demo인 동안(내용을 입력하기 전)은 서버에 올리지 않는다
+function fallback(){const n=recent()[0]||addSite(makeSite({name:'새 현장',demo:true}));show(n.id);baseline()}
+// 임시로 다른 데이터에 대해 기존 calc·cost·group을 그대로 실행한다
+function withData(d,fn){const o=S;S=Object.assign({},o,{set:Object.assign({},DEF,d.set),price:d.price||{},rows:d.rows||[]});try{return fn()}finally{S=o}}
+const totals=d=>withData(d,()=>{const g=group();return {walls:S.rows.length,stud:sum(g.st),run:sum(g.ru),bd:sum(g.bo),sc:g.sc,cost:g.tot}});
+
+/* ---- 수정 이력 ---- */
+let autoT=null,hq=Promise.resolve();
+const snapNow=()=>clone({set:S.set,price:S.price,rows:S.rows});
+const nv=x=>f(num(x),2).replace(/\.?0+$/,'')||'0';
+const FIELDS=[['shape','형태',v=>(SHAPES[v]||SHAPES.I)[0]],['L','길이',nv],['H','높이',nv],['tj','T자 접합부',nv],['t','스터드 규격',String],['s','스터드 간격',v=>'@'+v],['sd','마감 면수',v=>v==2?'양면':'단면'],['ly','면당 겹수',v=>v+'겹'],['th','보드 두께',String],['b','보드 규격',String],['n','개구부 수',nv],['w','개구부 폭',nv],['h','개구부 높이',nv],['ins','단열재',v=>v?'포함':'없음']];
+const priceName=k=>{const l=(PR.find(p=>p[0]===k)||[k,k])[1].replace(/ \(원.*$/,'');return /노무비$/.test(l)?l:l+' 단가'};
+// 두 시점의 차이를 사람이 읽는 문장 목록으로 만든다
+function diff(a,b){
+  const out=[],A=new Map(a.rows.map(r=>[r.id,r])),B=new Map(b.rows.map(r=>[r.id,r]));
+  b.rows.forEach(r=>{if(!A.has(r.id))out.push('벽체 추가: '+r.name)});
+  a.rows.forEach(r=>{if(!B.has(r.id))out.push('벽체 삭제: '+r.name)});
+  b.rows.forEach(r=>{const p=A.get(r.id);if(!p)return;
+    if(p.name!==r.name)out.push(`벽체 이름 ${p.name} → ${r.name}`);
+    FIELDS.forEach(([k,lab,fm])=>{
+      if(k==='L'&&(p.shape!=='I'||r.shape!=='I'))return;
+      const x=fm(p[k]),y=fm(r[k]);if(x!==y)out.push(`${r.name} ${lab} ${x} → ${y}`)});
+    if(r.shape!=='I'){const x=segs(p),y=segs(r);if(p.shape==='I')out.push(`${r.name} 구간 ${y.map(nv).join('+')}`);else y.forEach((v,j)=>{const u=x[j];if(u==null)out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(v)}`);else if(nv(u)!==nv(v))out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(u)} → ${nv(v)}`)})}
+    else if(p.shape!=='I')out.push(`${r.name} 길이 ${nv(r.L)}`);
+  });
+  SETS.forEach(([k,lab])=>{const x=nv(a.set[k]),y=nv(b.set[k]);if(x!==y)out.push(`${lab.replace(/ \([^)]*\)$/,'')} ${x} → ${y}`)});
+  PR.forEach(([k])=>{const x=nv(a.price[k]),y=nv(b.price[k]);if(x!==y)out.push(`${priceName(k)} ${x} → ${y}`)});
+  return out;
+}
+const histOf=async s=>(await DB.hist(s.key)).sort((a,b)=>b.t-a.t);
+// 이력 1건 추가. force가 아니면 직전 이력과 같을 때 건너뛴다
+function addHist(s,snap,{star=false,memo='',force=false}={}){
+  const job=async()=>{
+    const list=await histOf(s),last=list[0],d=last?diff(last.snap,snap):null;
+    if(!force&&last&&!d.length)return null;
+    const h={id:rid(),site:s.key,t:Math.max(Date.now(),last?last.t+1:0),star,memo:oneLine(memo),sum:d?(d.length?d:['변경 없음']):[`첫 기록 · 벽체 ${snap.rows.length}개`],tot:totals(snap),snap};
+    await DB.put('hist',h);
+    const old=[h,...list].filter(x=>!x.star).slice(AUTO_MAX);
+    if(old.length)await DB.del('hist',old.map(x=>x.id));
+    return h;
+  };
+  return hq=hq.then(job).catch(e=>{storeFail(e);return null});
+}
+function armAuto(){clearTimeout(autoT);autoT=setTimeout(checkpoint,AUTO_MS)}
+// 저장되지 않은 변경이 있으면 자동 이력으로 남긴다
+function checkpoint(memo){
+  clearTimeout(autoT);const s=SITES.get(CUR);
+  if(!s||s.demo)return Promise.resolve(null);
+  return addHist(s,snapNow(),{memo:typeof memo==='string'?memo:''});
+}
+// 이력이 하나도 없는 현장은 고치기 전 상태를 첫 기록으로 남겨 둔다
+async function baseline(){const s=SITES.get(CUR);if(!s||s.demo||!s.rows.length)return;const snap=snapNow();if(!(await DB.hist(s.key)).length)await addHist(s,snap)}
+async function restore(h){
+  const s=SITES.get(CUR);if(!s||h.site!==s.key)return;
+  await addHist(s,snapNow(),{memo:'복원 전 자동 저장',force:true});
+  S.set=cleanSet(h.snap.set);S.price=flat(h.snap.price);S.rows=cleanRows(h.snap.rows);S.sample=false;S.sel=0;
+  renderSettings();renderPrices();renderCards();renderTotals();
+  clearTimeout(autoT);
+  await addHist(s,snapNow(),{memo:`${when(h.t)} 버전으로 복원`,force:true});
+}
+
+/* ---- 백업 ---- */
+const BK_VER=1;
+async function makeBackup(){
+  await checkpoint();
+  const sites=[];
+  for(const s of SITES.values()){if(s.demo)continue;
+    sites.push({id:s.id,name:s.name,memo:s.memo,created:s.created,updated:s.updated,set:s.set,price:s.price,rows:s.rows,history:(await histOf(s)).map(({t,star,memo,sum,snap})=>({t,star,memo,sum,snap}))})}
+  return {app:'lgs-calc',version:BK_VER,exportedAt:new Date().toISOString(),sites};
+}
+// 구조가 바뀌면 BK_VER를 올리고 여기에 {이전버전: 다음 버전으로 바꾸는 함수}를 추가한다
+const BK_UP={};
+function readBackup(text){
+  let d;try{d=JSON.parse(text)}catch(e){throw new Error('JSON 파일이 아니거나 내용이 손상되었습니다.')}
+  if(!d||d.app!=='lgs-calc'||!Array.isArray(d.sites)||!Number.isInteger(d.version)||d.version<1)throw new Error('이 앱에서 만든 백업 파일이 아닙니다.');
+  if(d.version>BK_VER)throw new Error(`더 새로운 버전의 앱에서 만든 백업입니다(백업 버전 ${d.version}). 앱을 업데이트한 뒤 가져오세요.`);
+  while(d.version<BK_VER)d=BK_UP[d.version](d);
+  const time=x=>Number.isFinite(x)&&x>0&&x<8e15?x:Date.now();
+  const data=x=>({set:cleanSet(obj(x).set),price:flat(obj(x).price),rows:cleanRows(obj(x).rows)});
+  return d.sites.map(obj).map(x=>Object.assign(data(x),{id:x.id,name:oneLine(x.name)||'이름 없는 현장',memo:oneLine(x.memo),created:time(x.created),updated:time(x.updated),
+    history:(Array.isArray(x.history)?x.history:[]).map(obj).map(h=>({t:time(h.t),star:!!h.star,memo:oneLine(h.memo),sum:(Array.isArray(h.sum)?h.sum:[]).map(String),snap:data(h.snap)}))}));
+}
+// mode: 같은 이름의 현장이 있을 때 'over'(덮어쓰기) 또는 'copy'(사본으로 추가)
+async function importSites(list,modeOf){
+  await checkpoint();let first=null;const orig=new Set(SITES.keys());
+  for(let i=0;i<list.length;i++){const x=list[i];
+    const same=[...SITES.values()].find(s=>s.name===x.name&&!s.demo),over=same&&orig.delete(same.id)&&modeOf(i)==='over';
+    // 벽체 id는 전체에서 하나뿐이어야 한다. 다른 현장이 쓰고 있으면 이력까지 함께 새 id로 바꾼다
+    const used=new Set([...SITES.values()].filter(s=>!over||s!==same).flatMap(s=>s.rows.map(r=>r.id))),map={};
+    const re=rows=>{const dup=new Set();return rows.map(r=>{let id=map[r.id]||(map[r.id]=used.has(r.id)?rid():r.id);if(dup.has(id))id=rid();dup.add(id);return Object.assign({},r,{id})})};
+    const rows=re(x.rows);let s;
+    if(over){
+      s=same;await addHist(s,clone({set:s.set,price:s.price,rows:s.rows}),{memo:'백업으로 덮어쓰기 전 자동 저장',force:true});
+      Object.assign(s,{memo:x.memo,set:x.set,price:x.price,rows,ord:{},updated:Date.now(),sample:false});
+    }else s=makeSite({id:goodId(x.id)&&!SITES.has(x.id)?x.id:rid(),name:same?uniqueName(x.name+' (사본)'):x.name,memo:x.memo,created:x.created,updated:x.updated,set:x.set,price:x.price,rows});
+    addSite(s);first=first||s;
+    const have=new Set(over?(await histOf(s)).map(h=>h.t+h.memo):[]);
+    let hs=x.history.map(h=>({id:rid(),site:s.key,t:h.t,star:h.star,memo:h.memo,sum:h.sum,snap:Object.assign({},h.snap,{rows:re(h.snap.rows)})})).filter(h=>!have.has(h.t+h.memo));
+    hs.forEach(h=>h.tot=totals(h.snap));
+    await DB.put('hist',hs);
+    const autos=(await histOf(s)).filter(h=>!h.star);if(autos.length>AUTO_MAX)await DB.del('hist',autos.slice(AUTO_MAX).map(h=>h.id));
+    if(over)await addHist(s,clone({set:s.set,price:s.price,rows:s.rows}),{memo:'백업으로 덮어씀'});
+  }
+  dropDemo();
+  if(first)show(first.id);
+  sync();
+}
+
+/* ---- 계정 동기화 (폰 ↔ PC) · Firebase: users/{uid}/v2/ 아래에 p{현장id} 현장정보·단가·산출기준, u{현장id} 최종 수정일, w{벽체id} 벽체. 이력은 동기화하지 않는다 ---- */
+const FB=window.LGS&&window.LGS.fb;
 let UID=null,EMAIL='',unsub=null,ready=false,remoteNow={},sent={},inflight=new Set(),timer=null,failed=false;
 const stat=(t,c)=>{const e=$('sync');e.textContent=t;e.className='sync '+(FB?'act ':'')+(c||'')};
-const clone=o=>JSON.parse(JSON.stringify(o));
-// Firestore는 필드 순서를 보존하지 않으므로 키를 정렬해 비교한다
-const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(y=>[y,x[y]])):x);
-const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-const putJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // 마지막으로 서버와 일치한 상태. 앱을 껐다 켜도 남겨 두어야 오프라인에서 고친 내용을 구분할 수 있다
-const saveMeta=()=>{if(UID&&ready)putJ(MKEY,{uid:UID,sent})};
-// 벽체별 고정 순서값. 목록 위치를 그대로 쓰면 하나만 지워도 나머지가 모두 '수정됨'이 되어 다른 기기의 삭제와 충돌한다
-function ords(){
-  const o=S.ord||{},n={};let prev=null;
-  S.rows.forEach((r,i)=>{let v=o[r.id];
-    if(v==null){const x=S.rows.slice(i+1).find(y=>o[y.id]!=null),hi=x?o[x.id]:null;v=prev==null?(hi==null?0:hi-1):hi==null?prev+1:hi>prev?(prev+hi)/2:prev}
-    n[r.id]=prev=v});
-  return S.ord=n;
+const saveMeta=()=>{if(UID&&ready)DB.put('kv',{key:'sync:'+UID,v:Object.assign({},sent)}).catch(()=>{})};
+const siteDoc=s=>({kind:'site',name:s.name,memo:s.memo,created:s.created,set:clone(s.set),price:clone(s.price)});
+function desired(){
+  const m={};
+  for(const s of SITES.values()){if(s.demo)continue;
+    const o=ords(s);m['p'+s.id]=siteDoc(s);m['u'+s.id]={kind:'touch',pid:s.id,t:s.updated};
+    s.rows.forEach(r=>{m['w'+r.id]={kind:'wall',pid:s.id,ord:o[r.id],r:clone(r)}})}
+  return m;
 }
-function desired(){const o=ords();const m={cfg:{kind:'cfg',set:clone(S.set),price:clone(S.price||{})}};S.rows.forEach(r=>{m['w'+r.id]={kind:'wall',ord:o[r.id],r:clone(r)}});return m}
-function dirty(k,d){d=d||desired();return inflight.has(k)||(k in d?canon(d[k])!==sent[k]:k in sent)}
+function dirty(k,d){return inflight.has(k)||(k in d?canon(d[k])!==sent[k]:k in sent)}
 function sync(ms){if(!ready)return;clearTimeout(timer);timer=setTimeout(flush,ms||700)}
 function idle(){
   if(!ready||inflight.size)return;
@@ -383,7 +644,7 @@ function flush(){
   if(!ready)return;
   const d=desired(),uid=UID;let n=0;failed=false;
   const run=(k,p,ok)=>{n++;inflight.add(k);
-    p.then(()=>{if(uid===UID){ok();saveMeta()}}).catch(()=>{if(uid===UID){failed=true;stat('저장 실패 · 이 기기에만 저장됨','bad')}})
+    p.then(()=>{if(uid===UID)ok()}).catch(()=>{if(uid===UID){failed=true;stat('저장 실패 · 이 기기에만 저장됨','bad')}})
      .finally(()=>{if(uid!==UID)return;inflight.delete(k);if(!inflight.size){reconcile();idle()}})};
   for(const k in d){const j=canon(d[k]);if(sent[k]!==j&&!inflight.has(k))run(k,FB.set(uid,k,d[k]),()=>{sent[k]=j})}
   for(const k in sent)if(!(k in d)&&!inflight.has(k))run(k,FB.del(uid,k),()=>{delete sent[k]});
@@ -391,24 +652,45 @@ function flush(){
 }
 // 이 기기에서 고치지 않은 문서만 서버 값으로 바꾼다
 function reconcile(){
-  const remote=remoteNow,d=desired(),acc=new Set();
-  for(const k in remote)if(sent[k]!==canon(remote[k])&&!dirty(k,d))acc.add(k);
+  const d=desired(),acc=new Set(),remote={};
+  // 현장 정보가 아직 도착하지 않은 벽체는 도착할 때까지 없는 것으로 본다
+  for(const k in remoteNow){const x=remoteNow[k];if(x.kind==='site'||('p'+x.pid) in remoteNow)remote[k]=x}
+  // 다른 기기가 지운 현장을 이 기기에서 고친 상태라면 현장 전체를 살려 다시 올린다
+  for(const s of SITES.values()){const p='p'+s.id;if(p in remote||!(p in sent))continue;
+    const ks=[p,'u'+s.id,...s.rows.map(r=>'w'+r.id)];if(ks.some(k=>dirty(k,d)))ks.forEach(k=>delete sent[k])}
+  for(const k in remote){const j=canon(remote[k]);if(sent[k]===j)continue;if(k in d&&canon(d[k])===j)sent[k]=j;else if(!dirty(k,d))acc.add(k)}
   for(const k in sent)if(!(k in remote)&&!dirty(k,d))acc.add(k);
   acc.forEach(k=>{if(k in remote)sent[k]=canon(remote[k]);else delete sent[k]});
   if(acc.size)adopt(remote,acc);
   saveMeta();
 }
 function adopt(remote,acc){
-  const sig=()=>S.rows.map(r=>r.id+r.shape).join(),before=sig(),selId=S.rows[S.sel]?.id;
-  if(remote.cfg&&acc.has('cfg')){S.set=Object.assign({},S.set,remote.cfg.set||{});S.price=Object.assign({},remote.cfg.price||{})}
-  const walls={},o=ords();S.rows.forEach(r=>walls['w'+r.id]={ord:o[r.id],r});
-  acc.forEach(k=>{if(k==='cfg')return;if(remote[k]&&remote[k].kind==='wall')walls[k]={ord:remote[k].ord,r:clone(remote[k].r)};else delete walls[k]});
-  S.rows=Object.keys(walls).sort((a,b)=>walls[a].ord-walls[b].ord||(a<b?-1:1)).map(k=>walls[k].r);
-  S.ord={};for(const k in walls)S.ord[walls[k].r.id]=walls[k].ord;
-  load(null);const at=S.rows.findIndex(r=>r.id===selId);
-  S.sel=at>=0?at:Math.max(0,Math.min(S.sel,S.rows.length-1));
-  if(sig()!==before){const a=document.activeElement?.id;renderCards();if(a)$(a)?.focus()}else patchInputs();
-  patchSettings();renderTotals();
+  const hit=new Set(),gone=[],byWall=new Map();
+  for(const s of SITES.values())s.rows.forEach(r=>byWall.set('w'+r.id,s));
+  acc.forEach(k=>{if(k[0]!=='p')return;const id=k.slice(1),x=remote[k];
+    if(!x){const s=SITES.get(id);if(s){SITES.delete(id);gone.push(s);hit.delete(id)}return}
+    let s=SITES.get(id);if(!s){s=makeSite({id,updated:x.created});SITES.set(id,s)}
+    s.name=oneLine(x.name)||'이름 없는 현장';s.memo=oneLine(x.memo);s.created=x.created;s.set=cleanSet(x.set);s.price=flat(x.price);hit.add(id)});
+  acc.forEach(k=>{const x=remote[k];
+    if(k[0]==='u'){const s=x&&SITES.get(x.pid);if(s){s.updated=x.t;hit.add(s.id)}}
+    if(k[0]==='w'){const was=byWall.get(k),id=k.slice(1);
+      if(was&&SITES.has(was.id)&&(!x||x.pid!==was.id)){was.rows=was.rows.filter(r=>r.id!==id);hit.add(was.id)}
+      const s=x&&SITES.get(x.pid);if(!s)return;
+      ords(s);const r=cleanRow(Object.assign({},x.r,{id})),i=s.rows.findIndex(y=>y.id===id);
+      s.rows=s.rows.slice();if(i<0)s.rows.push(r);else s.rows[i]=r;s.ord[id]=x.ord;hit.add(s.id)}});
+  hit.forEach(id=>{const s=SITES.get(id);if(!s)return;const o=s.ord||{};s.rows.sort((a,b)=>(o[a.id]??1e9)-(o[b.id]??1e9)||(a.id<b.id?-1:1));putSite(s)});
+  gone.forEach(async s=>{try{await DB.del('hist',(await DB.hist(s.key)).map(h=>h.id));await DB.del('sites',[s.key])}catch(e){}});
+  const had=SITES.has(CUR);if(hit.size)dropDemo(true);
+  if(!SITES.has(CUR)){fallback();if(!had)toast('보고 있던 현장이 다른 기기에서 삭제되었습니다.')}
+  else if(hit.has(CUR)){
+    const s=SITES.get(CUR),sig=()=>S.rows.map(r=>r.id+r.shape).join(),before=sig(),selId=S.rows[S.sel]?.id;
+    S.set=s.set;S.price=s.price;S.rows=s.rows;seen=content();lastRows=S.rows;
+    const at=S.rows.findIndex(r=>r.id===selId);S.sel=at>=0?at:Math.max(0,Math.min(S.sel,S.rows.length-1));
+    quiet=true;try{
+      if(sig()!==before){const a=document.activeElement?.id;renderCards();if(a)$(a)?.focus()}else patchInputs();
+      patchSettings();renderTotals();renderSite();
+    }finally{quiet=false}
+  }
 }
 function patchInputs(){
   document.querySelectorAll('#cards [data-k]').forEach(e=>{if(e===document.activeElement)return;const r=S.rows[+e.dataset.i];if(!r)return;const k=e.dataset.k;
@@ -418,40 +700,69 @@ function patchSettings(){
   document.querySelectorAll('[data-s],[data-p]').forEach(e=>{if(e===document.activeElement)return;const v=e.dataset.s?S.set[e.dataset.s]:S.price[e.dataset.p];if(String(e.value)!==String(v??''))e.value=v??''});
 }
 function detach(){if(unsub)unsub();unsub=null;clearTimeout(timer);ready=false;sent={};remoteNow={};inflight=new Set();failed=false;UID=null;EMAIL=''}
-function firstSnapshot(remote){
-  const m=getJ(MKEY),known=m&&m.uid===UID&&Object.keys(remote).length;
-  if(S.sample){S.rows=[];S.sel=0;S.sample=false;renderCards()}
-  sent=known?m.sent||{}:{};
-  // 이 기기에서 처음 연결하는 문서가 서버에도 있으면 서버 값을 따른다. 서버에 없는 벽체는 올린다
-  const d=desired();for(const k in remote)if(!(k in sent)&&k in d)sent[k]=canon(d[k]);
-  ready=true;
+// v1.1 이전 구조(cfg 1개 + 벽체)를 "기존 데이터" 현장의 문서로 바꾼다
+function fromV1(docs){
+  const m={},l=SITES.get(LEGACY),any=Object.keys(docs).length;
+  if(any)m['p'+LEGACY]={kind:'site',name:l?l.name:LEGACY_NAME,memo:l?l.memo:'',created:l?l.created:Date.now(),set:cleanSet(docs.cfg&&docs.cfg.set),price:flat(docs.cfg&&docs.cfg.price)};
+  for(const k in docs)if(docs[k].kind==='wall')m[k]={kind:'wall',pid:LEGACY,ord:docs[k].ord,r:docs[k].r};
+  return m;
 }
-function onUser(u){
+async function firstSnapshot(remote,uid){
+  const meta=await DB.get('kv','sync:'+uid),n=Object.keys(remote).length;
+  const old=n&&meta?null:lsGet(MKEY),oldSent=old&&old.uid===uid?fromV1(Object.fromEntries(Object.entries(obj(old.sent)).map(([k,j])=>[k,JSON.parse(j)]))):{};
+  let base=n&&meta?meta.v:Object.fromEntries(Object.entries(oldSent).map(([k,x])=>[k,canon(x)]));
+  const first=!n&&!meta?fromV1(await FB.legacy(uid)):null; // 새 구조가 비어 있으면 예전 서버 데이터를 한 번 가져온다
+  if(uid!==UID)return;
+  const src=first||remote;
+  if(first&&!Object.keys(first).length)base={};
+  sent=Object.assign({},base);
+  // 이 기기에서 처음 연결하는 문서가 서버에도 있으면 서버 값을 따른다. 서버에 없는 것은 올린다
+  const d=desired();for(const k in src)if(!(k in sent)&&k in d)sent[k]=canon(d[k]);
+  ready=true;
+  if(first){remoteNow=first;reconcile();sent={};remoteNow=remote}else{remoteNow=remote;reconcile()}
+  dropDemo();if(!SITES.has(CUR))fallback();
+  baseline();idle();
+}
+// 계정별로 현장을 분리한다. 로그인 전에 만든 현장은 처음 로그인한 계정의 것이 된다
+async function enter(uid){
+  if(OWN===uid)return;
+  await checkpoint();
+  if(OWN===''){
+    const mine=[...SITES.values()],oldKeys=mine.map(s=>s.key),hs=[];
+    for(const s of mine)(await DB.hist(s.key)).forEach(h=>hs.push(Object.assign(h,{site:uid+'/'+s.id})));
+    OWN=uid;mine.forEach(s=>{s.own=uid;s.key=siteKey(s.id)});
+    await DB.put('hist',hs);await DB.put('sites',mine);await DB.del('sites',oldKeys);
+    await DB.put('kv',[{key:'own',v:uid},{key:'cur:'+uid,v:CUR}]);
+  }else{
+    OWN=uid;await DB.put('kv',{key:'own',v:uid});await loadSites();
+    if(!SITES.size)importV1(lsGet(KEY+':'+uid)&&lsGet(KEY+':'+uid).S);
+    if(!SITES.size)addSite(makeSite({name:'새 현장',demo:true}));
+    const c=await DB.get('kv','cur:'+uid);show(c&&SITES.has(c.v)?c.v:recent()[0].id);
+  }
+}
+async function onUser(u){
   if(u&&u.uid===UID)return;
   detach();
   if(!u){stat('로그인하면 폰 · PC 동기화');return}
-  const m=getJ(MKEY);
-  if(m&&m.uid!==u.uid){ // 다른 계정의 벽체가 섞이지 않게 계정별로 보관
-    putJ(KEY+':'+m.uid,{S,m});const b=getJ(KEY+':'+u.uid);
-    S.rows=[];S.ord={};S.price={};SETS.forEach(([k,,v])=>S.set[k]=v);S.sel=0;S.sample=false;
-    if(b){load(b.S);putJ(MKEY,b.m)}else localStorage.removeItem(MKEY);
-    renderSettings();renderPrices();renderCards();renderTotals();
-  }
   UID=u.uid;EMAIL=u.email;stat('연결 중…','wait');
-  const slow=setTimeout(()=>{if(!ready&&UID===u.uid)stat('연결 지연 · 이 기기에만 저장 중','bad')},10000);
-  unsub=FB.watch(u.uid,(remote,fromCache)=>{
-    if(!ready&&fromCache)return;
-    remoteNow=remote;
-    if(!ready){clearTimeout(slow);firstSnapshot(remote)}
-    reconcile();
+  const uid=u.uid,mine=()=>UID===uid;let starting=false,latest=null;
+  const bad=()=>{if(mine())stat('동기화 오류 · 이 기기에만 저장 중','bad')};
+  await enter(uid);if(!mine())return;
+  const slow=setTimeout(()=>{if(!ready&&mine())stat('연결 지연 · 이 기기에만 저장 중','bad')},10000);
+  unsub=FB.watch(uid,(remote,fromCache)=>{
+    if(!mine()||(!ready&&fromCache))return;
+    latest=remote;
+    if(!ready){if(starting)return;starting=true;clearTimeout(slow);
+      firstSnapshot(remote,uid).then(()=>{if(mine()&&ready&&latest!==remote){remoteNow=latest;reconcile();idle()}}).catch(e=>{console.error(e);starting=false;bad()});return}
+    remoteNow=remote;reconcile();
     if(!inflight.size)idle();
-  },()=>{clearTimeout(slow);stat('동기화 오류 · 이 기기에만 저장 중','bad')});
+  },()=>{clearTimeout(slow);bad()});
 }
 function connect(){
   if(!FB)return;
   const e=$('sync');e.setAttribute('role','button');e.tabIndex=0;stat('연결 중…','wait');
   e.onclick=async()=>{
-    if(UID){if(confirm(EMAIL+' 계정에서 로그아웃할까요?\n이 기기에 저장된 내용은 그대로 남습니다.'))FB.logout();return}
+    if(UID){if(await ask({title:'로그아웃할까요?',text:EMAIL+' 계정입니다. 이 기기에 저장된 내용은 그대로 남습니다.',ok:'로그아웃'}))FB.logout();return}
     stat('로그인 중…','wait');
     try{await FB.login()}catch(x){console.error(x);stat('로그인 안 됨 · 눌러서 다시 시도','bad')}
   };
@@ -460,11 +771,31 @@ function connect(){
   addEventListener('offline',()=>{if(UID)stat('오프라인 · 연결되면 동기화','wait')});
   FB.onUser(onUser);
 }
-function load(d){
-  const def=S.set;
-  if(d&&Array.isArray(d.rows)){S=Object.assign(S,d);S.set=Object.assign({},def,d.set||{});S.price=Object.assign({},d.price||{})}
-  S.price=S.price||{};
-  S.rows.forEach(r=>{r.shape=r.shape||'I';r.sg=r.sg||[num(r.L)||3,3,3,3];r.tj=r.tj??0});
+
+/* ---- 시작 ---- */
+async function loadSites(){SITES=new Map((await DB.all('sites')).filter(s=>s.own===OWN).map(s=>[s.id,s]))}
+// 이전 버전(localStorage) 데이터를 "기존 데이터" 현장으로 옮긴다. 원본 키는 지우지 않는다
+function importV1(o){
+  if(!o||!Array.isArray(o.rows))return;
+  const rows=cleanRows(o.rows);
+  addSite(makeSite({id:LEGACY,name:LEGACY_NAME,set:cleanSet(o.set),price:flat(o.price),rows,ord:flat(o.ord),sample:!!o.sample,demo:!!o.sample}));
+}
+async function start(){
+  if(!await DB.open())toast('이 브라우저에서는 저장소를 열 수 없어 닫으면 내용이 사라집니다.');
+  try{navigator.storage?.persist?.()}catch(e){}
+  const own=await DB.get('kv','own');
+  if(own)OWN=own.v;
+  else{const m=lsGet(MKEY);OWN=m&&m.uid||'';await DB.put('kv',{key:'own',v:OWN}).catch(storeFail)}
+  await loadSites();
+  if(!SITES.size){
+    if(!await DB.get('kv','v1done'))importV1(lsGet(KEY));
+    if(!SITES.size)addSite(makeSite({name:'샘플 현장',rows:SAMPLE(),sample:true,demo:true}));
+  }
+  await DB.put('kv',{key:'v1done',v:true}).catch(()=>{});
+  const c=await DB.get('kv','cur:'+OWN);
+  show(c&&SITES.has(c.v)?c.v:recent()[0].id);
+  await baseline();armAuto(); // 지난번에 1분이 되기 전에 꺼졌다면 그 변경도 이력에 남긴다
+  connect();
 }
 
 document.addEventListener('input',e=>{
@@ -488,12 +819,12 @@ $('cards').addEventListener('click',e=>{
   if(c&&+c.dataset.c!==S.sel){S.sel=+c.dataset.c;document.querySelectorAll('.card').forEach((x,j)=>x.classList.toggle('sel',j===S.sel));draw();save()}
 });
 $('add').onclick=()=>{S.rows.push(newRow({name:'벽체 '+(S.rows.length+1)}));S.sel=S.rows.length-1;S.sample=false;renderCards();renderTotals();$('f'+S.sel+'name')?.focus()};
-$('sample').onclick=()=>{S.rows=SAMPLE();S.sel=0;S.sample=true;renderCards();renderTotals()};
-$('clear').onclick=()=>{S.rows=[];S.sel=0;S.sample=false;renderCards();renderTotals()};
+$('sample').onclick=async()=>{await checkpoint();S.rows=SAMPLE();S.sel=0;S.sample=true;renderCards();renderTotals()};
+$('clear').onclick=async()=>{await checkpoint();S.rows=[];S.sel=0;S.sample=false;renderCards();renderTotals()};
 $('copy').onclick=async()=>{
   const g=group();
   const H=['벽체','형태','구간(m)','스터드규격','간격(mm)','총길이(m)','높이(m)','코너','T자','면수','겹수','순면적(m2)','보드시공면적(m2)','스터드(본)','스터드(m)','런너(m)','런너(본)','보드','보드(매)','피스(개)','타정(개)','코너비드(m)','단열재(m2)','자재비(원)','노무비(원)','실행금액(원)','m2당 실행단가(원)'];
-  const L=[H.join('\t')];
+  const L=['현장명\t'+SITES.get(CUR).name,'출력 일시\t'+when(Date.now()),'',H.join('\t')];
   S.rows.forEach(r=>{const c=calc(r),p=cost(r,c);L.push([r.name,(SHAPES[r.shape]||SHAPES.I)[0],c.sg.join('+'),r.t,r.s,c.L.toFixed(2),c.H,c.co,c.tj,r.sd,r.ly,c.A.toFixed(2),c.work.toFixed(2),c.studs,c.studM.toFixed(1),c.runM.toFixed(1),c.runB,`${r.th} ${r.b}`,c.bd,c.sc,c.an,c.cb.toFixed(1),c.ins.toFixed(2),Math.round(p.mat),Math.round(p.lab),Math.round(p.tot),Math.round(p.per)].join('\t'))});
   L.push('','[자재별 합계]');
   Object.entries(g.st).forEach(([k,v])=>L.push(['스터드 '+k,v,'본'].join('\t')));
@@ -508,14 +839,162 @@ $('copy').onclick=async()=>{
   catch(e){$('copyMsg').textContent='복사가 막혀 있습니다. 표를 드래그해서 복사하세요.'}
 };
 
-function start(){
-  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  load(saved);
-  if(!S.rows.length&&!saved){S.rows=SAMPLE();S.sample=true}
-  renderSettings();renderPrices();renderCards();renderTotals();
-  connect();
+/* ==== 패널(하단 시트) · 대화상자 ==== */
+const p2=x=>String(x).padStart(2,'0');
+const when=t=>{const d=new Date(t);return `${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+let toastT=null;
+function toast(m){const e=$('toast');e.textContent=m;try{e.hidePopover()}catch(x){}try{e.showPopover()}catch(x){}clearTimeout(toastT);toastT=setTimeout(()=>{try{e.hidePopover()}catch(x){}},4500)}
+// 페이지 안 대화상자. 확인하면 입력값 객체, 취소하면 null
+function ask({title,text='',fields=[],ok='확인',danger=false,check}){
+  const d=$('dlg');
+  d.innerHTML=`<form><h2>${esc(title)}</h2>${text?`<p class="muted">${esc(text)}</p>`:''}${fields.map((x,i)=>`<div class="fld"><label for="q${i}">${esc(x.label)}</label>${x.options?`<select id="q${i}">${x.options.map(([v,t])=>`<option value="${esc(v)}"${v===x.value?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input id="q${i}" type="text" autocomplete="off" maxlength="${x.max||60}" value="${esc(x.value||'')}" placeholder="${esc(x.hint||'')}">`}</div>`).join('')}<p class="err" role="alert"></p><div class="end"><button type="button" data-no>취소</button><button class="${danger?'bad':'pri'}" id="dlgOk">${esc(ok)}</button></div></form>`;
+  return new Promise(done=>{
+    let out=null;
+    d.querySelector('[data-no]').onclick=()=>d.close();
+    d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=fields.map((x,i)=>oneLine($('q'+i).value)),m=check&&check(v);if(m){d.querySelector('.err').textContent=m;return}out=v;d.close()};
+    d.onclose=()=>done(out);
+    d.showModal();const q=$('q0');if(q){q.focus();if(q.select)q.select()}
+  });
 }
-start();
+let views=[];
+const sheet=$('sheet');
+function draw1(){const v=views[views.length-1];if(!v)return Promise.resolve();return v()}
+function go(v,root){if(root)views=[];views.push(v);if(!sheet.open)sheet.showModal();return Promise.resolve(v()).then(()=>{$('shBody').scrollTop=0})}
+function back(){views.pop();if(!views.length){sheet.close();return}draw1()}
+const paint=(title,html)=>{$('shTitle').textContent=title;$('shBack').hidden=views.length<2;$('shBody').innerHTML=html};
+sheet.addEventListener('close',()=>{views=[]});
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+$('shBack').onclick=back;$('shClose').onclick=()=>sheet.close();
+// 안드로이드 뒤로가기: 열린 창이 있으면 앱을 끄는 대신 창을 닫는다
+if(window.LGS)window.LGS.onBack=()=>{if($('dlg').open){$('dlg').close();return true}if(sheet.open){back();return true}return false};
+
+/* ---- 현장 목록 ---- */
+let siteQ='';
+const nameCheck=id=>([n])=>!n?'현장명을 입력하세요.':[...SITES.values()].some(s=>s.id!==id&&s.name===n)?'같은 이름의 현장이 있습니다.':'';
+function siteRows(){
+  const q=siteQ.trim().toLowerCase(),l=recent().filter(s=>s.name.toLowerCase().includes(q));
+  $('siteList').innerHTML=l.map(s=>{const t=totals(s),id=esc(s.id);return `<article class="item${s.id===CUR?' on':''}">
+    <button class="open" data-act="open" data-id="${id}"><b>${esc(s.name)}</b>${s.id===CUR?'<span class="chip">현재 현장</span>':''}${s.memo?`<span class="memo">${esc(s.memo)}</span>`:''}
+      <span class="nums"><span>벽체 <b>${f(t.walls)}</b>개</span><span>석고보드 <b>${f(t.bd)}</b>매</span><span>실행금액 <b>${f(t.cost)}</b>원</span></span>
+      <span class="date">수정 ${when(s.updated)} · 생성 ${when(s.created).slice(0,10)}</span></button>
+    <div class="acts"><button data-act="rename" data-id="${id}">이름 변경</button><button data-act="copySite" data-id="${id}">복제</button><button data-act="delSite" data-id="${id}">삭제</button></div></article>`}).join('')||`<p class="muted">${q?'검색 결과가 없습니다.':'현장이 없습니다.'}</p>`;
+}
+function vSites(){
+  paint('현장 목록',`<div class="row2"><button class="pri" data-act="newSite">+ 새 현장</button><button data-act="getPrice">단가 불러오기</button></div>
+    <label for="siteQ">현장명 검색</label><input id="siteQ" type="search" autocomplete="off" value="${esc(siteQ)}">
+    <div id="siteList"></div>
+    <div class="bk"><h3>백업</h3><p class="muted">앱을 지우면 이 기기의 현장과 이력이 사라집니다. 백업 파일을 카카오톡·메일·드라이브에 보관하세요.</p>
+    <div class="row2"><button data-act="export">전체 백업 내보내기</button><button data-act="import">백업 가져오기</button></div></div>`);
+  siteRows();$('siteQ').oninput=e=>{siteQ=e.target.value;siteRows()};
+}
+async function newSite(){
+  const v=await ask({title:'새 현장',ok:'만들기',fields:[{label:'현장명 (필수)',hint:'예: 101동 인테리어'},{label:'메모',max:200},{label:'시작 방법',value:'blank',options:[['blank','빈 현장'],['price','현재 현장의 단가·산출기준만 복사']]}],check:nameCheck()});
+  if(!v)return;
+  await checkpoint();
+  const c=v[2]==='price'?{set:clone(S.set),price:clone(S.price)}:{};
+  const s=addSite(makeSite(Object.assign({name:v[0],memo:v[1]},c)));show(s.id);sync();sheet.close();toast(`"${s.name}" 현장을 만들었습니다.`);
+}
+async function getPrice(){
+  const l=recent().filter(s=>s.id!==CUR);
+  if(!l.length){toast('단가를 가져올 다른 현장이 없습니다.');return}
+  const v=await ask({title:'단가 불러오기',text:`현재 현장 "${SITES.get(CUR).name}"의 단가가 선택한 현장의 단가로 모두 바뀝니다. 벽체와 산출 기준은 그대로입니다.`,ok:'불러오기',fields:[{label:'가져올 현장',value:l[0].id,options:l.map(s=>[s.id,`${s.name} (단가 ${Object.values(s.price).filter(x=>num(x)).length}개)`])}]});
+  if(!v||!SITES.has(v[0]))return;
+  await checkpoint();const s=SITES.get(v[0]);
+  S.price=clone(s.price);renderPrices();renderTotals();sheet.close();toast(`"${s.name}"의 단가를 불러왔습니다.`);
+}
+
+/* ---- 이력 ---- */
+let HL=[];
+const hname=h=>h?`${when(h.t)}${h.star?' ★':''}${h.memo?' '+h.memo:''}`:'현재 상태';
+async function vHist(){
+  const s=SITES.get(CUR);HL=s?await histOf(s):[];
+  paint('수정 이력',`<p class="muted" style="margin:0 0 12px">${esc(s.name)} · 마지막 입력 후 1분이 지나면 자동 저장됩니다. 자동 이력은 최근 ${AUTO_MAX}건, ★ 직접 저장한 버전은 계속 보관합니다.</p>
+    <div class="row2"><button class="pri" data-act="saveVer">버전 저장</button><button data-act="cmp"${HL.length?'':' disabled'}>비교</button></div>
+    ${HL.map(h=>`<article class="item"><div class="hd"><b>${h.star?'<span class="star" aria-label="직접 저장">★</span> ':''}${when(h.t)}</b>${h.memo?`<span class="memo">${esc(h.memo)}</span>`:''}</div>
+      <ul class="chg">${h.sum.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join('')}${h.sum.length>5?`<li>외 ${h.sum.length-5}건</li>`:''}</ul>
+      <div class="nums"><span>석고보드 <b>${f(h.tot.bd)}</b>매</span><span>실행금액 <b>${f(h.tot.cost)}</b>원</span></div>
+      <div class="acts"><button data-act="view" data-id="${esc(h.id)}">보기</button><button data-act="cmpNow" data-id="${esc(h.id)}">현재와 비교</button><button data-act="restore" data-id="${esc(h.id)}">복원</button></div></article>`).join('')||'<p class="muted">아직 이력이 없습니다.</p>'}`);
+}
+async function saveVer(){
+  const s=SITES.get(CUR);
+  const v=await ask({title:'버전 저장',text:s.name,ok:'저장',fields:[{label:'메모',hint:'예: 1차 견적, 설계변경 반영',max:100}]});
+  if(!v)return;
+  if(s.demo){s.demo=false;putSite(s);sync()}
+  clearTimeout(autoT);const h=await addHist(s,snapNow(),{star:true,memo:v[0],force:true});
+  if(h)toast('버전을 저장했습니다.');if(sheet.open)draw1();
+}
+const findH=id=>HL.find(h=>h.id===id);
+function vView(h){return ()=>{
+  withData(h.snap,()=>{const g=group(),ps=PR.filter(([k])=>num(S.price[k]));
+    paint('이력 보기',`<p class="ro">읽기 전용 · ${esc(hname(h))}</p>
+    <div class="nums big"><span>석고보드 <b>${f(sum(g.bo))}</b>매</span><span>스터드 <b>${f(sum(g.st))}</b>본</span><span>런너 <b>${f(sum(g.ru))}</b>본</span><span>피스 <b>${f(g.sc)}</b>개</span><span>실행금액 <b>${f(g.tot)}</b>원</span><span>m²당 <b>${f(g.per)}</b>원</span></div>
+    <h3>변경 내용</h3><ul class="chg">${h.sum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>벽체별 산출표</h3><div class="tw scroll"><table>${tableHTML(g)}</table></div>
+    <h3>산출 기준</h3><p class="muted">${SETS.map(([k,l])=>`${esc(l)} ${esc(nv(S.set[k]))}`).join(' · ')}</p>
+    <h3>단가</h3><p class="muted">${ps.length?ps.map(([k,l])=>`${esc(l)} ${esc(nv(S.price[k]))}`).join(' · '):'입력된 단가가 없습니다.'}</p>
+    <div class="row2"><button data-act="cmpNow" data-id="${esc(h.id)}">현재와 비교</button><button class="pri" data-act="restore" data-id="${esc(h.id)}">이 버전으로 복원</button></div>`)});
+}}
+const perWall=d=>withData(d,()=>new Map(S.rows.map(r=>{const c=calc(r),p=cost(r,c);return [r.id,{name:r.name,v:[c.bd,p.tot,c.studs,c.runB,c.sc]}]})));
+function cmpTable(a,b){
+  const A=perWall(a),B=perWall(b),Z=[0,0,0,0,0];
+  const cell=(x,y)=>{const n=Math.round(y)-Math.round(x);return `<td class="${n>0?'up':n<0?'dn':''}"><b>${n>0?'+'+f(n):n<0?'−'+f(-n):'0'}</b><small>${f(x)} → ${f(y)}</small></td>`};
+  const ids=[...B.keys(),...[...A.keys()].filter(k=>!B.has(k))],ta=[...Z],tb=[...Z];
+  const rows=ids.map(k=>{const x=A.get(k),y=B.get(k),u=x?x.v:Z,w=y?y.v:Z;u.forEach((q,i)=>{ta[i]+=q;tb[i]+=w[i]});
+    return `<tr><td class="name">${esc((y||x).name)}${!x?'<small>추가</small>':!y?'<small>삭제</small>':''}</td>${u.map((q,i)=>cell(q,w[i])).join('')}</tr>`});
+  return `<thead><tr>${['벽체','보드 매','실행금액','스터드 본','런너 본','피스'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody><tfoot><tr><td class="name">합계</td>${ta.map((q,i)=>cell(q,tb[i])).join('')}</tr></tfoot>`;
+}
+function vCmp(a,b){return ()=>{
+  const opt=v=>`<option value="now"${v==='now'?' selected':''}>현재 상태</option>`+HL.map(h=>`<option value="${esc(h.id)}"${v===h.id?' selected':''}>${esc(hname(h))}</option>`).join('');
+  paint('비교',`<div class="fld"><label for="cmpA">기준 (이전)</label><select id="cmpA">${opt(a)}</select></div><div class="fld"><label for="cmpB">비교 대상 (이후)</label><select id="cmpB">${opt(b)}</select></div><div id="cmpOut"></div>`);
+  const run=()=>{a=$('cmpA').value;b=$('cmpB').value;const g=v=>v==='now'?snapNow():findH(v).snap,x=g(a),y=g(b),d=diff(x,y);
+    $('cmpOut').innerHTML=`<div class="tw scroll"><table class="cmp">${cmpTable(x,y)}</table></div><h3>바뀐 내용</h3><ul class="chg">${(d.length?d:['차이가 없습니다.']).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`};
+  $('cmpA').onchange=$('cmpB').onchange=run;run();
+}}
+
+/* ---- 백업 ---- */
+async function exportBackup(){
+  const d=await makeBackup();
+  if(!d.sites.length){toast('백업할 현장이 없습니다. 샘플은 백업하지 않습니다.');return}
+  const t=new Date(),name=`lgs-backup-${t.getFullYear()}${p2(t.getMonth()+1)}${p2(t.getDate())}-${p2(t.getHours())}${p2(t.getMinutes())}.json`;
+  try{const m=await window.LGS.exportFile(name,JSON.stringify(d));toast(m||`현장 ${d.sites.length}개를 ${name} 파일로 저장했습니다.`)}
+  catch(e){console.error(e);toast('백업 파일을 만들지 못했습니다: '+(e.message||e))}
+}
+async function importFile(file){
+  try{
+    const l=readBackup(await file.text());
+    if(!l.length){toast('백업 파일에 현장이 없습니다.');return}
+    const hit=l.map((x,i)=>i).filter(i=>[...SITES.values()].some(s=>!s.demo&&s.name===l[i].name));
+    const v=await ask({title:'백업 가져오기',text:`현장 ${l.length}개, 이력 ${l.reduce((a,x)=>a+x.history.length,0)}건을 가져옵니다.${hit.length?' 같은 이름의 현장은 처리 방법을 고르세요. 덮어쓰기 전 상태는 이력에 남습니다.':''}`,ok:'가져오기',
+      fields:hit.map(i=>({label:`같은 이름: ${l[i].name}`,value:'copy',options:[['copy','사본으로 추가'],['over','덮어쓰기']]}))});
+    if(!v)return;
+    await importSites(l,i=>v[hit.indexOf(i)]||'copy');
+    if(sheet.open)draw1();toast(`현장 ${l.length}개를 가져왔습니다.`);
+  }catch(e){console.error(e);toast('가져오지 못했습니다. '+(e.message||''))}
+}
+$('bkFile').onchange=e=>{const x=e.target.files[0];e.target.value='';if(x)importFile(x)};
+
+const ACT={
+  open:async id=>{await openSite(id);sheet.close()},
+  newSite,getPrice,saveVer,export:exportBackup,import:()=>$('bkFile').click(),
+  async rename(id){const s=SITES.get(id),v=await ask({title:'이름 변경',ok:'저장',fields:[{label:'현장명 (필수)',value:s.name},{label:'메모',value:s.memo,max:200}],check:nameCheck(id)});
+    if(!v)return;s.name=v[0];s.memo=v[1];s.updated=Date.now();s.demo=false;putSite(s);renderSite();siteRows();sync()},
+  async copySite(id){if(id===CUR)await checkpoint();const s=SITES.get(id),n=addSite(makeSite({name:uniqueName(s.name+' (복사본)'),memo:s.memo,set:clone(s.set),price:clone(s.price),rows:s.rows.map(r=>Object.assign(clone(r),{id:rid()}))}));
+    await addHist(n,clone({set:n.set,price:n.price,rows:n.rows}),{memo:`${s.name}에서 복제`});siteRows();sync();toast(`"${n.name}"을 만들었습니다.`)},
+  async delSite(id){const s=SITES.get(id),h=await DB.hist(s.key);
+    if(!await ask({title:'현장을 삭제할까요?',text:`"${s.name}"의 벽체 ${s.rows.length}개와 이력 ${h.length}건이 삭제되며 되돌릴 수 없습니다.${UID?' 로그인한 다른 기기에서도 삭제됩니다.':''}`,ok:'삭제',danger:true}))return;
+    await removeSite(id);siteRows()},
+  view:id=>go(vView(findH(id))),cmpNow:id=>go(vCmp(id,'now')),
+  cmp:()=>go(HL.length>1?vCmp(HL[1].id,HL[0].id):vCmp(HL[0].id,'now')),
+  async restore(id){const h=findH(id);if(!h||!await ask({title:'이 버전으로 복원할까요?',text:`${hname(h)}. 지금 상태는 이력에 먼저 저장되므로 다시 되돌릴 수 있습니다.`,ok:'복원'}))return;
+    await restore(h);await go(vHist,true);toast('복원했습니다.')}
+};
+sheet.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)Promise.resolve(ACT[b.dataset.act](b.dataset.id)).catch(storeFail)});
+$('siteBtn').onclick=()=>{siteQ='';go(vSites,true)};
+$('histBtn').onclick=()=>go(vHist,true).catch(storeFail);
+$('verBtn').onclick=()=>saveVer().catch(storeFail);
+$('priceBtn').onclick=()=>getPrice().catch(storeFail);
+
+start().catch(e=>{console.error(e);toast('시작하지 못했습니다: '+e.message)});
 }
 </script>
 </body>

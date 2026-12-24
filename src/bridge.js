@@ -4,17 +4,38 @@ import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Clipboard } from '@capacitor/clipboard';
 import { Toast } from '@capacitor/toast';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { initializeApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithCredential, signOut } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, collection, doc, setDoc, deleteDoc, onSnapshot } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator, collection, doc, getDocs, setDoc, deleteDoc, onSnapshot } from 'firebase/firestore';
 
 const native = Capacitor.isNativePlatform();
-const LGS = { native, fb: null, copy: text => Clipboard.write({ string: text }) };
+// 백업 파일 저장. APK: 문서 폴더에 저장하고 공유 창을 연다. 웹: 내려받기
+async function exportFile(name, text) {
+  if (!native) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return '';
+  }
+  const { uri } = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
+  // 안드로이드 10 이하는 저장 권한이 없어 실패할 수 있다. 그때는 공유로만 내보낸다
+  const saved = await Filesystem.writeFile({ path: 'lgs-calc-backup/' + name, data: text, directory: Directory.Documents, encoding: Encoding.UTF8, recursive: true }).then(() => true, () => false);
+  let shared = true;
+  try { await Share.share({ title: name, files: [uri], dialogTitle: '백업 파일 보내기' }); } catch (e) { shared = false; if (!saved && !/cancel/i.test(e.message || '')) throw e; }
+  if (saved) return '문서/lgs-calc-backup 폴더에 저장했습니다: ' + name;
+  return shared ? '백업 파일을 공유했습니다.' : '공유를 취소해 백업 파일이 저장되지 않았습니다.';
+}
+
+const LGS = { native, fb: null, onBack: null, exportFile, copy: text => Clipboard.write({ string: text }) };
 
 if (native) {
   let last = 0;
   App.addListener('backButton', () => {
+    if (LGS.onBack && LGS.onBack()) return;
     const now = Date.now();
     if (now - last < 2000) return App.exitApp();
     last = now;
@@ -33,7 +54,7 @@ if (cfg && (!native || Capacitor.isPluginAvailable('FirebaseAuthentication'))) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
   }
-  const ref = (uid, k) => doc(db, 'users', uid, 'data', k);
+  const ref = (uid, k) => doc(db, 'users', uid, 'v2', k);
   const loginWithIdToken = t => signInWithCredential(auth, GoogleAuthProvider.credential(t));
   LGS.fb = {
     onUser: cb => onAuthStateChanged(auth, u => cb(u && { uid: u.uid, email: u.email || '' })),
@@ -50,7 +71,8 @@ if (cfg && (!native || Capacitor.isPluginAvailable('FirebaseAuthentication'))) {
     },
     set: (uid, k, data) => setDoc(ref(uid, k), data),
     del: (uid, k) => deleteDoc(ref(uid, k)),
-    watch: (uid, cb, err) => onSnapshot(collection(db, 'users', uid, 'data'), s => {
+    legacy: async uid => Object.fromEntries((await getDocs(collection(db, 'users', uid, 'data'))).docs.map(d => [d.id, d.data()])),
+    watch: (uid, cb, err) => onSnapshot(collection(db, 'users', uid, 'v2'), s => {
       const docs = {};
       s.docs.forEach(d => { docs[d.id] = d.data(); });
       cb(docs, s.metadata.fromCache);
