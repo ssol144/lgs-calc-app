@@ -9,7 +9,7 @@ module.exports = {
   appName: '경량벽체 물량계산',
   webDir: 'www',
   android: {
-    includePlugins: ['@capacitor/app', '@capacitor/clipboard', '@capacitor/filesystem', '@capacitor/share', '@capacitor/toast', ...(hasFirebase ? ['@capacitor-firebase/authentication'] : [])],
+    includePlugins: ['@capacitor/app', '@capacitor/clipboard', '@capacitor/filesystem', '@capacitor/screen-orientation', '@capacitor/share', '@capacitor/toast', ...(hasFirebase ? ['@capacitor-firebase/authentication'] : [])],
   },
   plugins: {
     FirebaseAuthentication: { skipNativeAuth: true, providers: ['google.com'] },

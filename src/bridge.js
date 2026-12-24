@@ -5,6 +5,7 @@ import { App } from '@capacitor/app';
 import { Clipboard } from '@capacitor/clipboard';
 import { Toast } from '@capacitor/toast';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { Share } from '@capacitor/share';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { initializeApp } from 'firebase/app';
@@ -30,7 +31,10 @@ async function exportFile(name, text) {
   return shared ? '백업 파일을 공유했습니다.' : '공유를 취소해 백업 파일이 저장되지 않았습니다.';
 }
 
-const LGS = { native, fb: null, onBack: null, exportFile, copy: text => Clipboard.write({ string: text }) };
+// 화면은 세로 고정. 산출표 전체 화면에서만 회전을 허용한다 ('free' | 'landscape' | 'portrait')
+const orient = m => native ? (m === 'free' ? ScreenOrientation.unlock() : ScreenOrientation.lock({ orientation: m })).catch(() => {}) : Promise.resolve();
+
+const LGS = { native, fb: null, onBack: null, orient, exportFile, copy: text => Clipboard.write({ string: text }) };
 
 if (native) {
   let last = 0;

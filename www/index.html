@@ -36,21 +36,13 @@ section{padding:14px 0}
 
 header{background:var(--card);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding-top:20px;padding-bottom:18px}
-header h1{font-size:clamp(24px,3.2vw,32px);font-weight:800}
 .sync{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--mut);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--field)}
 .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
 .sync.ok::before{background:#2fb36b}.sync.wait::before{background:var(--y)}.sync.bad::before{background:#e0533d}
-header .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
-header .tag i{width:10px;height:10px;border-radius:3px;background:var(--y);display:inline-block}
 
-.hero{padding-top:24px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .figcap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:15px}
 .figcap b{font-weight:700}
 #fig{width:100%;display:block}
-#figRes{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums;color:var(--mut)}
-#figRes b{color:var(--ink)}
 .side{display:grid;gap:12px}
 .tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tot>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
@@ -73,23 +65,10 @@ header .tag i{width:10px;height:10px;border-radius:3px;background:var(--y);displ
 #sampleNote{margin:-6px 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .card:hover{border-color:color-mix(in srgb,var(--mut) 60%,var(--line))}
-.card.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.card .top{display:flex;gap:8px;align-items:center;margin-bottom:14px}
-.card .top input{font-weight:700;font-size:17px;background:transparent;border-color:transparent;padding-left:6px}
-.card .top input:hover{border-color:var(--line)}
-.card .top button{flex:none;padding:0 14px;font-weight:500;color:var(--mut)}
-.res{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;font-variant-numeric:tabular-nums}
-.res b{color:var(--ink);font-weight:700}
 .chk{display:flex;align-items:center;gap:8px;min-height:44px;align-self:end}
 .chk input{width:20px;min-height:20px;accent-color:var(--ink)}
 .chk label{margin:0;color:var(--ink);font-size:15px}
 
-details.panel{padding:0}
-details.panel>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:18px 20px;cursor:pointer;min-height:44px}
-details.panel>summary::-webkit-details-marker{display:none}
-details.panel>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
-details.panel[open]>summary::after{transform:rotate(-135deg)}
-details.panel>.in{padding:0 20px 20px}
 .set .g,.price .g{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .price h3{font-size:14px;font-weight:700;margin:18px 0 10px;color:var(--ink)}
 .price h3:first-of-type{margin-top:4px}
@@ -110,20 +89,18 @@ tfoot td{font-weight:700;border-bottom:0;background:var(--field)}
 .notes b{color:var(--ink)}
 /* 상태바·노치·내비게이션 바 영역 */
 header{padding-top:env(safe-area-inset-top,0px)}
-body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 /* 현장 표시줄 */
-.sitebar{display:flex;gap:8px;flex:1 1 100%}
-.sitebar button{white-space:nowrap}
 #siteBtn{flex:1;display:flex;align-items:center;gap:8px;text-align:left}
 #siteBtn span{color:var(--mut);font-weight:500;font-size:14px}
 #siteBtn b{overflow:hidden;text-overflow:ellipsis}
 #siteBtn::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-2px) rotate(45deg)}
-@media(max-width:480px){.sitebar button{padding:0 12px}#siteBtn span{display:none}}
+@media(max-width:480px){#siteBtn span{display:none}}
 /* 하단 시트 · 대화상자 */
 dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);padding:0}
 dialog::backdrop{background:rgb(0 0 0/.5)}
 #sheet{width:min(760px,100%);max-width:none;height:calc(100dvh - 32px - env(safe-area-inset-top,0px));max-height:none;margin:auto auto 0;border-radius:18px 18px 0 0;border-bottom:0;background:var(--bg)}
-#sheet[open]{display:flex;flex-direction:column;animation:up .22s ease-out}
+#sheet[open]{display:flex;flex-direction:column;animation:up .18s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .shHd{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
 .shHd h2{flex:1}
@@ -166,33 +143,154 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 button.bad{background:#b3261e;border-color:#b3261e;color:#fff}
 button:disabled{opacity:.45;cursor:default}
 #toast{position:fixed;inset:auto 16px calc(20px + env(safe-area-inset-bottom,0px));margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:12px 16px;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-size:15px}
+/* 화면 틀: 하단 탭(휴대폰) / 왼쪽 메뉴(900px 이상) */
+:root{--nav:60px;--sb:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+body{padding-bottom:calc(var(--nav) + var(--sb))}
+header{position:sticky;top:0;z-index:4}
+header .wrap{flex-wrap:nowrap;gap:8px;padding-top:8px;padding-bottom:8px}
+.sync{min-height:44px;flex:0 1 auto;max-width:52%;line-height:1.3}
+.sync::before{flex:none}
+#tabs{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
+#tabs h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--nav);color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;line-height:1.2}
+#tabs a svg{padding:2px 14px;width:52px;height:28px;border-radius:14px}
+#tabs a[aria-current]{color:var(--ink);font-weight:700}
+#tabs a[aria-current] svg{background:var(--y);color:var(--yk)}
+#tabs a:focus-visible,.card:focus-visible{outline:3px solid color-mix(in srgb,var(--y) 80%,var(--ink));outline-offset:-3px}
+#tabs svg,button svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button svg{width:20px;height:20px;display:block;pointer-events:none}
+button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
+@media(max-width:899.98px){.kb{padding-bottom:0}.kb #tabs{display:none}}
+.view{padding:18px 0 28px}
+.in{animation:fade .16s ease-out}.inR{animation:fromR .18s ease-out}.inL{animation:fromL .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes fromR{from{opacity:0;transform:translateX(32px)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-32px)}}
+.bar:has(>.ic){flex-wrap:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);max-width:420px}
+.seg button{border:0;background:none;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.price h3{margin-top:18px}
+#copyMsg{margin:-4px 0 12px}#copyMsg:empty{display:none}
+.notes{padding:28px 0 0}
+.scroll .name{position:sticky;inset-inline-start:0;background:var(--card);z-index:1;white-space:normal;min-width:92px;max-width:36vw;word-break:keep-all;overflow-wrap:anywhere}
+.scroll tfoot .name,.scroll th:first-child{background:var(--field)}
+.scroll th:first-child{position:sticky;inset-inline-start:0;z-index:2}
+.bk{max-width:760px}
+/* 벽체 목록 · 상세 */
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+#cards>p{grid-column:1/-1}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:0;min-height:44px;color:inherit;text-decoration:none}
+.card>b{font-size:17px;overflow-wrap:anywhere}
+.card>span{grid-column:1;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.card>strong{grid-column:2;grid-row:1/3;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:right}
+.card>strong i,.wres i,.huge i{font-style:normal;font-weight:500;color:var(--mut);margin-left:3px}
+.card>strong i{font-size:14px}
+.wbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.wbar button{display:inline-flex;align-items:center;gap:4px;padding:0 14px}
+#wBack{padding-left:8px}
+#wPos{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.figp{padding:14px 16px;touch-action:pan-y}
+.figcap{flex-wrap:nowrap;align-items:flex-start}
+.figcap b{font-size:17px;overflow-wrap:anywhere}.figcap .muted{display:block}
+.wnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.wnav button{display:flex;align-items:center;justify-content:center;gap:6px}
+.wres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.wres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wres>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.wres span{display:block;font-size:14px;color:var(--mut)}
+.wres b{font-size:26px;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.wres i{font-size:14px}
+.wres .hl{background:var(--y);border-color:var(--y);color:var(--yk)}.wres .hl span,.wres .hl i{color:#4a4630}
+.wcost{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;padding:12px 16px;border-radius:var(--r);background:var(--ink);color:var(--card);font-variant-numeric:tabular-nums}
+.wcost b{font-size:19px}
+#wallRes>p{margin:8px 2px 14px}
+/* 전체 화면 패널 */
+#full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
+#full[open]{display:flex;flex-direction:column;animation:fade .16s ease-out}
+#full .shHd{padding:6px 8px 6px 20px}
+#full .shHd h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fBody{flex:1;min-height:0;overflow:auto;position:relative}
+#fBody.k-table,#fBody.k-fig{overflow:hidden}
+.ft{height:100%;overflow:auto;background:var(--card)}
+.ft th{position:sticky;top:0;z-index:2}.ft th:first-child{z-index:3}
+.ft tfoot td{position:sticky;bottom:0;z-index:2}.ft tfoot .name{z-index:3}
+.fp{padding:16px 20px 28px;max-width:760px;margin:0 auto}
+.fp h3{font-size:15px;margin:20px 0 8px}.fp td{font-size:16px}
+.tw.scroll{overflow-x:auto}
+#zoom{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;background:var(--card)}
+#zoom svg{display:block;user-select:none;-webkit-user-select:none}
+.zb{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+.zb button{min-width:48px;font-size:17px}
+.huge{--mx:max(34px,min(76px,6dvh))}@media(min-width:900px){.huge{--mx:min(96px,12dvh)}}
+.huge{min-height:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;padding:16px 20px;align-content:center;container-type:inline-size}
+.huge>div{--w:100cqw;padding:8px 20px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.huge span{display:block;font-size:18px;color:var(--mut)}
+.huge b{display:block;font-size:clamp(28px,calc((min(var(--w),560px) - 60px)/var(--n)*1.55),var(--mx));line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.huge i{font-size:.42em}
+.huge .hl{background:var(--y);border-color:var(--y);color:var(--yk);grid-column:1/-1}.huge .hl span,.huge .hl i{color:#4a4630}
+@media(min-width:900px){
+  :root{--nav:0px}
+  body{padding-left:216px}
+  #tabs{inset:0 auto 0 0;width:216px;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border-top:0;border-right:1px solid var(--line)}
+  #tabs h1{position:static;width:auto;height:auto;clip-path:none;font-size:21px;font-weight:800;padding:0 12px 18px}
+  #tabs a{flex-direction:row;justify-content:flex-start;gap:8px;height:48px;padding:0 4px;border-radius:10px;font-size:16px}
+  #tabs a:hover{background:var(--field)}
+  #siteBtn{flex:0 1 420px}header .wrap{justify-content:space-between}
+  #v-summary .side{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  #v-summary .cost{grid-column:1/-1}
+}
+.tot .n{white-space:nowrap}
+@media(max-width:480px){
+  .tot>div{padding:14px}.tot .n{font-size:28px}
+  #v-walls .btns{display:grid;grid-template-columns:repeat(3,auto);width:100%}#v-walls .btns button{padding:0 4px;font-size:14.5px;white-space:nowrap}
+}
+.bk h3{font-size:15px;margin:20px 0 6px}
+.fp .scroll th,.fp .scroll td{padding:10px 8px;min-width:0}.fp th:first-child,.fp td.name{padding-left:12px}
+@media(max-width:899.98px){body:not(.kb) #toast{margin-bottom:calc(var(--nav) + var(--sb) + 16px)}}
 .sync.act{cursor:pointer}.sync.act:hover{border-color:var(--mut)}
 </style>
 </head>
 <body>
 
+<svg hidden><defs>
+<symbol id="i-summary" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></symbol>
+<symbol id="i-walls" viewBox="0 0 24 24"><path d="M3 5h18M3 19h18M5 5v14M10 5v14M15 5v14M19.500 5v14"/></symbol>
+<symbol id="i-prices" viewBox="0 0 24 24"><path d="M4 6l3 12 5-12 5 12 3-12M3 11h18"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></symbol>
+<symbol id="i-sites" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+
 <header><div class="wrap">
-  <h1>경량벽체 물량 산출</h1>
+  <button id="siteBtn"><span>현장</span><b id="siteName">-</b></button>
   <span class="sync" id="sync" aria-live="polite">이 기기에 저장</span>
-  <div class="sitebar"><button id="siteBtn" aria-haspopup="dialog"><span>현장</span><b id="siteName">-</b></button><button id="histBtn" aria-haspopup="dialog">이력</button><button id="verBtn">버전 저장</button></div>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <div class="panel">
-    <div class="figcap"><span>입면 · <b id="figName"></b></span><span class="muted" id="figDim"></span></div>
-    <svg id="fig" role="img" aria-label="선택한 벽체의 입면도"></svg>
-    <p id="figRes"></p>
-    <p class="muted" style="margin:8px 0 0;font-size:13px">벽체 카드를 누르면 해당 벽체가 그려집니다. 노란 칸은 개구부, 노란 점은 코너입니다.</p>
-  </div>
+<nav id="tabs" aria-label="주 메뉴">
+  <h1>경량벽체 물량 산출</h1>
+  <a href="#summary"><svg><use href="#i-summary"/></svg>요약</a>
+  <a href="#walls"><svg><use href="#i-walls"/></svg>벽체</a>
+  <a href="#prices"><svg><use href="#i-prices"/></svg>단가</a>
+  <a href="#table"><svg><use href="#i-table"/></svg>산출표</a>
+  <a href="#sites"><svg><use href="#i-sites"/></svg>현장</a>
+</nav>
+
+<main>
+<section class="view" id="v-summary" hidden><div class="wrap">
+  <div class="bar"><h2 id="totTitle">전체 합계</h2><button class="ic" data-full="summary" aria-label="요약 전체 화면"><svg><use href="#i-full"/></svg></button></div>
   <div class="side">
-    <h2 id="totTitle" style="margin:4px 0 0">전체 합계</h2>
-    <div class="tot" id="tot"></div>
     <div class="cost" id="cost"></div>
+    <div class="tot" id="tot"></div>
     <div class="sub panel" id="subTot"></div>
   </div>
 </div></section>
 
-<section class="walls"><div class="wrap">
+<section class="view" id="v-walls" hidden><div class="wrap">
   <div class="bar">
     <h2>벽체 목록</h2>
     <div class="btns">
@@ -205,30 +303,44 @@ button:disabled{opacity:.45;cursor:default}
   <div id="cards"></div>
 </div></section>
 
-<section class="set"><div class="wrap">
-  <details class="panel"><summary><h2>산출 기준</h2><span class="muted">할증률 · 런너 정척 · 피스 · 코너/T자 보강</span></summary><div class="in">
-  <div class="g" id="settings"></div>
-  <p class="muted" style="margin:12px 0 0">할증률과 피스 수량은 회사 기준이나 적용하는 표준품셈 연도에 맞게 바꿔 쓰세요. 기본값은 실무에서 흔히 쓰는 수준의 가정값이며, 품셈 원문으로 확인한 값은 아닙니다.</p>
-  </div></details>
+<section class="view" id="v-wall" hidden><div class="wrap">
+  <div class="wbar"><button id="wBack"><svg><use href="#i-prev"/></svg>목록</button><span id="wPos" aria-live="polite"></span><button id="wDup">복제</button><button id="wDel">삭제</button></div>
+  <div class="panel figp">
+    <div class="figcap"><div><b id="figName"></b><span class="muted" id="figDim"></span></div><button class="ic" data-full="fig" aria-label="입면도 전체 화면"><svg><use href="#i-full"/></svg></button></div>
+    <svg id="fig" role="img" aria-label="이 벽체의 평면과 입면도"></svg>
+  </div>
+  <div class="wnav"><button id="wPrev"><svg><use href="#i-prev"/></svg>이전 벽체</button><button id="wNext">다음 벽체<svg><use href="#i-next"/></svg></button></div>
+  <div id="wallRes"></div>
+  <div class="panel" id="wallForm"></div>
 </div></section>
 
-<section class="price"><div class="wrap">
-  <details class="panel"><summary><h2>단가 입력</h2><span class="muted">자재 · 노무 단가 → 실행금액</span></summary><div class="in">
-  <p class="muted" style="margin:0 0 4px">거래처 견적 단가를 넣으면 벽체별 실행금액과 m²당 실행단가가 계산됩니다. 비워 두면 0원으로 계산합니다. 부가세 별도 기준으로 넣으세요.</p>
-  <button id="priceBtn" style="margin:8px 0 14px">다른 현장 단가 불러오기</button>
-  <div id="prices"></div>
-  </div></details>
+<section class="view" id="v-prices" hidden><div class="wrap">
+  <div class="seg" role="group" aria-label="보기 선택"><button data-seg="price">단가 입력</button><button data-seg="set">산출 기준</button></div>
+  <div data-pane="price">
+    <div class="bar"><h2>단가 입력</h2><button class="ic" data-full="prices" aria-label="단가표 전체 화면"><svg><use href="#i-full"/></svg></button></div>
+    <div class="panel price">
+    <p class="muted" style="margin:0 0 4px">거래처 견적 단가를 넣으면 벽체별 실행금액과 m²당 실행단가가 계산됩니다. 비워 두면 0원으로 계산합니다. 부가세 별도 기준으로 넣으세요.</p>
+    <button id="priceBtn" style="margin:8px 0 14px">다른 현장 단가 불러오기</button>
+    <div id="prices"></div>
+    </div>
+  </div>
+  <div data-pane="set" hidden>
+    <div class="bar"><h2>산출 기준</h2></div>
+    <div class="panel set">
+    <div class="g" id="settings"></div>
+    <p class="muted" style="margin:12px 0 0">할증률과 피스 수량은 회사 기준이나 적용하는 표준품셈 연도에 맞게 바꿔 쓰세요. 기본값은 실무에서 흔히 쓰는 수준의 가정값이며, 품셈 원문으로 확인한 값은 아닙니다.</p>
+    </div>
+  </div>
 </div></section>
 
-<section class="detail"><div class="wrap">
+<section class="view" id="v-table" hidden><div class="wrap">
   <div class="bar">
     <h2>벽체별 산출표</h2>
-    <div class="btns"><button class="pri" id="copy">엑셀용 복사</button><span class="muted" id="copyMsg" aria-live="polite"></span></div>
+    <div class="btns"><button class="pri" id="copy">엑셀용 복사</button><button class="ic" data-full="table" aria-label="산출표 전체 화면"><svg><use href="#i-full"/></svg></button></div>
   </div>
+  <p id="copyMsg" aria-live="polite"></p>
   <div class="tw scroll"><table id="tbl"></table></div>
-</div></section>
-
-<section class="notes"><div class="wrap">
+  <div class="notes">
   <h2>산출 방식</h2>
   <ul>
     <li><b>스터드</b>: 구간마다 ⌈구간 길이 ÷ 간격⌉ + 1을 더하고(코너에는 양쪽 구간 끝 스터드 2본이 자동으로 잡힘), 코너당 추가 스터드(기본 1본, 코너부 3본 박스), T자 접합부당 추가(기본 2본), 개구부당 보강 2본을 더한 뒤 할증 적용 후 올림. 주문 길이는 벽 높이로 봅니다. 개구부 위의 짧은 스터드도 1본으로 셉니다(보수적 산출).</li>
@@ -239,9 +351,24 @@ button:disabled{opacity:.45;cursor:default}
     <li><b>피스</b>: 보드 시공 면적(면수 × 겹수 포함) × m²당 피스 수. <b>타정</b>: 상하부 런너 각각 ⌈길이 ÷ 간격⌉ + 1.</li>
     <li>구간 길이는 벽 중심선 기준으로 넣으세요. 코너에서 안쪽·바깥쪽 면의 길이 차이(벽 두께만큼)는 무시합니다. 천장 속 연장, 차음·내화 구조의 별도 상세는 반영하지 않았습니다.</li>
   </ul>
+  </div>
 </div></section>
 
+<section class="view" id="v-sites" hidden><div class="wrap">
+  <div class="seg" role="group" aria-label="보기 선택"><button data-seg="list">현장 목록</button><button data-seg="hist">수정 이력</button></div>
+  <div data-pane="list">
+    <div class="row2"><button class="pri" data-act="newSite">+ 새 현장</button><button data-act="getPrice">단가 불러오기</button></div>
+    <label for="siteQ">현장명 검색</label><input id="siteQ" type="search" autocomplete="off">
+    <div id="siteList"></div>
+    <div class="bk"><h3>백업</h3><p class="muted">앱을 지우면 이 기기의 현장과 이력이 사라집니다. 백업 파일을 카카오톡·메일·드라이브에 보관하세요.</p>
+    <div class="row2"><button data-act="export">전체 백업 내보내기</button><button data-act="import">백업 가져오기</button></div></div>
+  </div>
+  <div data-pane="hist" hidden><div id="histList"></div></div>
+</div></section>
+</main>
+
 <dialog id="sheet" aria-labelledby="shTitle"><div class="shHd"><button id="shBack">뒤로</button><h2 id="shTitle"></h2><button id="shClose">닫기</button></div><div id="shBody"></div></dialog>
+<dialog id="full" aria-labelledby="fTitle"><div class="shHd"><h2 id="fTitle"></h2><button id="fTurn">가로 / 세로</button><button class="ic" id="fClose" aria-label="닫기"><svg><use href="#i-x"/></svg></button></div><div id="fBody"></div></dialog>
 <dialog id="dlg"></dialog>
 <div id="toast" popover="manual" role="status"></div>
 <input type="file" id="bkFile" hidden>
@@ -302,28 +429,14 @@ function calc(r){
 
 function field(i,k,lab,type,opts){
   const v=S.rows[i][k];
-  if(opts) return `<div><label for="f${i}${k}">${lab}</label><select id="f${i}${k}" data-i="${i}" data-k="${k}">${opts.map(o=>{const [val,txt]=Array.isArray(o)?o:[o,o];return `<option value="${val}"${String(val)===String(v)?' selected':''}>${txt}</option>`}).join('')}</select></div>`;
-  return `<div><label for="f${i}${k}">${lab}</label><input id="f${i}${k}" data-i="${i}" data-k="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(v)}"></div>`;
+  if(opts) return `<div><label for="w_${k}">${lab}</label><select id="w_${k}" data-i="${i}" data-k="${k}">${opts.map(o=>{const [val,txt]=Array.isArray(o)?o:[o,o];return `<option value="${val}"${String(val)===String(v)?' selected':''}>${txt}</option>`}).join('')}</select></div>`;
+  return `<div><label for="w_${k}">${lab}</label><input id="w_${k}" data-i="${i}" data-k="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(v)}"></div>`;
 }
-function resLine(c){return `총 길이 ${f(c.L,2)}m${c.co?` · 코너 ${c.co}개소`:''}${c.tj?` · T자 ${c.tj}개소`:''} · 스터드 <b>${f(c.studs)}</b>본 · 런너 <b>${f(c.runB)}</b>본 · 보드 <b>${f(c.bd)}</b>매(할증 전 ${f(c.bd0,1)}) · 피스 <b>${f(c.sc)}</b>개${c.cb?` · 코너비드 <b>${f(c.cb,1)}</b>m`:''} · 순면적 ${f(c.A,2)}m²`}
 
-function renderCards(){
-  $('cards').innerHTML=S.rows.length?S.rows.map((r,i)=>`<div class="card${i===S.sel?' sel':''}" data-c="${i}">
-    <div class="top"><input id="f${i}name" data-i="${i}" data-k="name" value="${esc(r.name)}" aria-label="벽체명">
-      <button data-dup="${i}" aria-label="복제">복제</button><button data-del="${i}" aria-label="삭제">삭제</button></div>
-    <div class="g">
-      ${field(i,'shape','벽체 형태','',Object.entries(SHAPES).map(([k,v])=>[k,v[0]]))}
-      ${(!r.shape||r.shape==='I')?field(i,'L','길이 (m)'):Array.from({length:SHAPES[r.shape][1]},(_,j)=>`<div><label for="f${i}sg${j}">구간 ${'ABCD'[j]} (m)</label><input id="f${i}sg${j}" data-i="${i}" data-k="sg${j}" type="number" inputmode="decimal" step="any" min="0" value="${esc((r.sg||[])[j]??'')}"></div>`).join('')}
-      ${field(i,'H','높이 (m)')}${field(i,'tj','T자 접합부 (개소)')}
-      ${field(i,'t','스터드 규격','',TYPES)}${field(i,'s','스터드 간격 (mm)','',SP.map(x=>[x,'@'+x]))}
-      ${field(i,'sd','마감 면수','',[[1,'단면'],[2,'양면']])}${field(i,'ly','면당 겹수','',[[1,'1겹'],[2,'2겹'],[3,'3겹']])}
-      ${field(i,'th','보드 두께','',THK)}${field(i,'b','보드 규격','',Object.keys(BOARDS))}
-      ${field(i,'n','개구부 수 (개)')}${field(i,'w','개구부 폭 (m)')}${field(i,'h','개구부 높이 (m)')}
-      <div class="chk"><input type="checkbox" id="f${i}ins" data-i="${i}" data-k="ins"${r.ins?' checked':''}><label for="f${i}ins">단열재 포함</label></div>
-    </div>
-    <div class="res" id="r${i}">${resLine(calc(r))}</div></div>`).join(''):'<p class="muted">벽체가 없습니다. “+ 벽체 추가”로 시작하세요.</p>';
-  $('sampleNote').hidden=!S.sample;
+function renderList(){
+  $('cards').innerHTML=S.rows.length?S.rows.map(r=>{const c=calc(r);return `<a class="card" href="#wall-${esc(r.id)}"><b>${esc(r.name)}</b><span>${(SHAPES[r.shape]||SHAPES.I)[0]} · ${f(c.L,2)} × ${f(c.H,2)} m</span><strong>${f(c.bd)}<i>매</i></strong></a>`}).join(''):'<p class="muted">벽체가 없습니다. “+ 벽체 추가”로 시작하세요.</p>';
 }
+function renderCards(){renderList();renderWall();$('sampleNote').hidden=!S.sample}
 function renderSettings(){
   $('settings').innerHTML=SETS.map(([k,lab])=>`<div><label for="s_${k}">${lab}</label><input id="s_${k}" data-s="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(S.set[k])}"></div>`).join('');
 }
@@ -362,21 +475,25 @@ function renderTotals(){
   $('subTot').innerHTML=S.rows.length?`<div><b>스터드</b><ul>${li(g.st,'본')}</ul></div><div><b>런너</b><ul>${li(g.ru,'본')}</ul></div><div><b>석고보드</b><ul>${li(g.bo,'매')}</ul></div>
     <p class="muted" style="grid-column:1/-1;margin:0">타정 ${f(g.an)}개 · 벽 순면적 ${f(g.A,2)}m² · 보드 시공면적 ${f(g.work,2)}m²${g.cb?` · 코너비드 ${f(g.cb,1)}m`:''}${g.ins?` · 단열재 ${f(g.ins,2)}m²`:''}</p>`:'';
   $('tbl').innerHTML=tableHTML(g);
-  S.rows.forEach((r,i)=>{const e=$('r'+i);if(e)e.innerHTML=resLine(calc(r))});
-  draw();save();
+  renderList();renderWallRes();draw();save();
 }
 
 const svg=$('fig');
 function draw(){
-  const r=S.rows[S.sel];const W=svg.clientWidth||600;
-  if(!r){svg.setAttribute('viewBox',`0 0 ${W} 120`);svg.setAttribute('height',120);svg.innerHTML='';$('figRes').textContent='';$('figName').textContent='-';$('figDim').textContent='';return}
-  const c=calc(r);$('figName').textContent=r.name;$('figRes').innerHTML='이 벽체: '+resLine(c);$('figDim').textContent=`${f(c.L,2)} × ${f(c.H,2)} m · ${r.t} @${r.s}`;
-  if(!c.L||!c.H){svg.innerHTML='';return}
+  const r=S.rows[S.sel],W=svg.clientWidth;if(!W)return;
+  if(!r){svg.innerHTML='';return}
+  const c=calc(r),g=figure(r,W);
+  $('figName').textContent=r.name;$('figDim').textContent=`${f(c.L,2)} × ${f(c.H,2)} m · ${r.t} @${r.s}`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${g.h}`);svg.setAttribute('height',g.h);svg.innerHTML=g.html;
+}
+// 평면 + 전개 입면을 폭 W에 맞춰 그린다. H를 주면 그 높이 안에서 최대 크기로 그린다
+function figure(r,W,H){
+  const c=calc(r);if(!c.L||!c.H)return {html:`<text x="${W/2}" y="60" text-anchor="middle" font-size="14" fill="var(--mut)">길이와 높이를 입력하면 그려집니다.</text>`,h:120};
   const ink='currentColor';let o='';
   // 평면 (ㄱ·ㄷ·ㅁ자일 때)
   let top=0;
   if(c.co){
-    const P=Math.min(120,W*0.3),D=[[1,0],[0,1],[-1,0],[0,-1]];
+    const P=H?Math.min(260,W*0.5,H*0.3):Math.min(140,W*0.32),D=[[1,0],[0,1],[-1,0],[0,-1]];
     const pts=[[0,0]];c.sg.forEach((v,j)=>{const [a,b]=pts[pts.length-1];pts.push([a+D[j][0]*v,b+D[j][1]*v])});
     const xs0=pts.map(p=>p[0]),ys0=pts.map(p=>p[1]),mx=Math.min(...xs0),my=Math.min(...ys0);
     const pw=Math.max(...xs0)-mx||1,ph=Math.max(...ys0)-my||1,sc=P/Math.max(pw,ph);
@@ -387,14 +504,15 @@ function draw(){
     c.sg.forEach((v,j)=>{const [a,b]=Q[j],[e,d]=Q[j+1],vx=D[j][0]===0,an=vx?(D[j][1]>0?'end':'start'):'middle',dx=vx?(D[j][1]>0?-10:10):0,dy=vx?4:(D[j][0]>0?-9:18);o+=`<text x="${(a+e)/2+dx}" y="${(b+d)/2+dy}" text-anchor="${an}" font-size="12" fill="${ink}">${'ABCD'[j]} ${f(v,2)}</text>`});
     Q.slice(1,c.co+1).forEach(p=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--y)" stroke="#111" stroke-width="1.5"/>`});
     top=P+44;
-  }
-  const pad=34,maxH=Math.min(360,W*0.62);
+  }else top=40;
+  const pad=34,maxH=H?H-top:Math.min(480,W*0.8);
   const k=Math.min((W-pad*2)/c.L,(maxH-pad*2)/c.H);
   const w=c.L*k,h=c.H*k,x0=(W-w)/2,y0=top+pad,Ht=y0+h+pad;
-  svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);svg.setAttribute('height',Ht);
   o+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="var(--con)"/>`;
   const [bw]=BOARDS[r.b]||[0.9,1.8];
+  if(!c.co)o+=`<text x="${x0}" y="14" font-size="12" fill="var(--mut)">평면</text><line x1="${x0}" y1="30" x2="${x0+w}" y2="30" stroke="${ink}" stroke-width="6"/>`;
   const ops=[];for(let j=0;j<c.n;j++){const cx=c.L*(j+1)/(c.n+1);ops.push([Math.max(0,cx-c.ow/2),Math.min(c.L,cx+c.ow/2)])}
+  if(!c.co)ops.forEach(([a,b])=>{o+=`<rect x="${x0+a*k}" y="26" width="${(b-a)*k}" height="8" fill="var(--y)" stroke="#111" stroke-width="1"/>`});
   let off=0;const cx=[];
   c.sg.forEach((v,j)=>{
     for(let x=bw;x<v-1e-6;x+=bw)o+=`<line x1="${x0+(off+x)*k}" y1="${y0}" x2="${x0+(off+x)*k}" y2="${y0+h}" stroke="var(--mut)" stroke-dasharray="3 4" stroke-width="1"/>`;
@@ -409,8 +527,8 @@ function draw(){
   o+=`<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="${ink}" stroke-width="5"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="${ink}" stroke-width="5"/>`;
   let o2=0;c.sg.forEach((v,j)=>{o+=`<text x="${x0+(o2+v/2)*k}" y="${y0+h+24}" text-anchor="middle" font-size="13" fill="${ink}">${c.co?'ABCD'[j]+' ':''}${f(v,2)} m</text>`;o2+=v});
   o+=`<text x="${x0-10}" y="${y0+h/2}" text-anchor="middle" font-size="13" fill="${ink}" transform="rotate(-90 ${x0-10} ${y0+h/2})">${f(c.H,2)} m</text>`;
-  o+=`<text x="${x0}" y="${y0-(c.co?22:10)}" font-size="12" fill="var(--mut)">${c.co?'전개 입면 · 노란 점 = 코너 · ':''}점선 = 보드 이음(${esc(r.b)})</text>`;
-  svg.style.color='var(--ink)';svg.innerHTML=o;
+  o+=`<text x="${Math.max(4,Math.min(x0,W-(c.co?285:170)))}" y="${y0-(c.co?22:10)}" font-size="12" fill="var(--mut)">${c.co?'전개 입면 · 노란 점 = 코너 · ':''}점선 = 보드 이음(${esc(r.b)})</text>`;
+  return {html:o,h:Ht};
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
@@ -491,6 +609,7 @@ function show(id){
   seen=content();lastRows=S.rows;
   quiet=true;try{renderSettings();renderPrices();renderCards();renderTotals()}finally{quiet=false}
   renderSite();DB.put('kv',{key:'cur:'+OWN,v:id}).catch(()=>{});
+  for(const k in scrolls)delete scrolls[k];if(view)route();
 }
 async function openSite(id){
   if(id===CUR||!SITES.has(id))return;
@@ -549,6 +668,7 @@ function addHist(s,snap,{star=false,memo='',force=false}={}){
     await DB.put('hist',h);
     const old=[h,...list].filter(x=>!x.star).slice(AUTO_MAX);
     if(old.length)await DB.del('hist',old.map(x=>x.id));
+    if(view==='sites'&&s.id===CUR)renderHist();
     return h;
   };
   return hq=hq.then(job).catch(e=>{storeFail(e);return null});
@@ -691,9 +811,10 @@ function adopt(remote,acc){
       patchSettings();renderTotals();renderSite();
     }finally{quiet=false}
   }
+  if(view)route();
 }
 function patchInputs(){
-  document.querySelectorAll('#cards [data-k]').forEach(e=>{if(e===document.activeElement)return;const r=S.rows[+e.dataset.i];if(!r)return;const k=e.dataset.k;
+  document.querySelectorAll('#wallForm [data-k]').forEach(e=>{if(e===document.activeElement)return;const r=S.rows[+e.dataset.i];if(!r)return;const k=e.dataset.k;
     const v=k.startsWith('sg')?(r.sg||[])[+k.slice(2)]:r[k];if(e.type==='checkbox')e.checked=!!v;else if(String(e.value)!==String(v??''))e.value=v??''});
 }
 function patchSettings(){
@@ -794,6 +915,8 @@ async function start(){
   await DB.put('kv',{key:'v1done',v:true}).catch(()=>{});
   const c=await DB.get('kv','cur:'+OWN);
   show(c&&SITES.has(c.v)?c.v:recent()[0].id);
+  if(!hashOf()){let t='';try{t=localStorage.getItem(TABKEY)}catch(e){}history.replaceState(null,'','#'+(TABS.includes(t)?t:'summary'))}
+  route();
   await baseline();armAuto(); // 지난번에 1분이 되기 전에 꺼졌다면 그 변경도 이력에 남긴다
   connect();
 }
@@ -806,19 +929,12 @@ document.addEventListener('input',e=>{
   const i=+t.dataset.i,k=t.dataset.k,r=S.rows[i];if(!r)return;
   if(k.startsWith('sg')){r.sg=r.sg||[3,3,3,3];r.sg[+k.slice(2)]=t.value}
   else r[k]=k==='ins'?t.checked:(['name','t','b','th','shape'].includes(k))?t.value:(['s','sd','ly'].includes(k)?+t.value:t.value);
-  if(k==='shape'){S.sel=i;renderCards();renderTotals();$('f'+i+'shape')?.focus();return}
+  if(k==='shape'){renderCards();renderTotals();$('w_shape')?.focus();return}
   S.sample=false;$('sampleNote').hidden=true;
-  if(i!==S.sel){S.sel=i;document.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('sel',j===i))}
   renderTotals();
 });
 document.addEventListener('change',e=>{if(e.target.dataset.k==='ins'||e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
-$('cards').addEventListener('click',e=>{
-  const d=e.target.closest('[data-del]'),u=e.target.closest('[data-dup]'),c=e.target.closest('.card');
-  if(d){S.rows.splice(+d.dataset.del,1);S.sel=Math.max(0,Math.min(S.sel,S.rows.length-1));renderCards();renderTotals();return}
-  if(u){const i=+u.dataset.dup;S.rows.splice(i+1,0,newRow(Object.assign({},S.rows[i],{id:undefined,name:S.rows[i].name+' (복제)'})));S.rows[i+1].id=rid();S.sel=i+1;renderCards();renderTotals();return}
-  if(c&&+c.dataset.c!==S.sel){S.sel=+c.dataset.c;document.querySelectorAll('.card').forEach((x,j)=>x.classList.toggle('sel',j===S.sel));draw();save()}
-});
-$('add').onclick=()=>{S.rows.push(newRow({name:'벽체 '+(S.rows.length+1)}));S.sel=S.rows.length-1;S.sample=false;renderCards();renderTotals();$('f'+S.sel+'name')?.focus()};
+$('add').onclick=()=>{S.rows.push(newRow({name:'벽체 '+(S.rows.length+1)}));S.sel=S.rows.length-1;S.sample=false;renderCards();renderTotals();nav(wallHash(S.sel),{state:{list:1}}).then(()=>{$('w_name').focus();$('w_name').select()})};
 $('sample').onclick=async()=>{await checkpoint();S.rows=SAMPLE();S.sel=0;S.sample=true;renderCards();renderTotals()};
 $('clear').onclick=async()=>{await checkpoint();S.rows=[];S.sel=0;S.sample=false;renderCards();renderTotals()};
 $('copy').onclick=async()=>{
@@ -859,15 +975,12 @@ function ask({title,text='',fields=[],ok='확인',danger=false,check}){
 let views=[];
 const sheet=$('sheet');
 function draw1(){const v=views[views.length-1];if(!v)return Promise.resolve();return v()}
-function go(v,root){if(root)views=[];views.push(v);if(!sheet.open)sheet.showModal();return Promise.resolve(v()).then(()=>{$('shBody').scrollTop=0})}
+async function go(v){views.push(v);await lift(sheet);await v();$('shBody').scrollTop=0}
 function back(){views.pop();if(!views.length){sheet.close();return}draw1()}
 const paint=(title,html)=>{$('shTitle').textContent=title;$('shBack').hidden=views.length<2;$('shBody').innerHTML=html};
 sheet.addEventListener('close',()=>{views=[]});
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 $('shBack').onclick=back;$('shClose').onclick=()=>sheet.close();
-// 안드로이드 뒤로가기: 열린 창이 있으면 앱을 끄는 대신 창을 닫는다
-if(window.LGS)window.LGS.onBack=()=>{if($('dlg').open){$('dlg').close();return true}if(sheet.open){back();return true}return false};
-
 /* ---- 현장 목록 ---- */
 let siteQ='';
 const nameCheck=id=>([n])=>!n?'현장명을 입력하세요.':[...SITES.values()].some(s=>s.id!==id&&s.name===n)?'같은 이름의 현장이 있습니다.':'';
@@ -879,20 +992,14 @@ function siteRows(){
       <span class="date">수정 ${when(s.updated)} · 생성 ${when(s.created).slice(0,10)}</span></button>
     <div class="acts"><button data-act="rename" data-id="${id}">이름 변경</button><button data-act="copySite" data-id="${id}">복제</button><button data-act="delSite" data-id="${id}">삭제</button></div></article>`}).join('')||`<p class="muted">${q?'검색 결과가 없습니다.':'현장이 없습니다.'}</p>`;
 }
-function vSites(){
-  paint('현장 목록',`<div class="row2"><button class="pri" data-act="newSite">+ 새 현장</button><button data-act="getPrice">단가 불러오기</button></div>
-    <label for="siteQ">현장명 검색</label><input id="siteQ" type="search" autocomplete="off" value="${esc(siteQ)}">
-    <div id="siteList"></div>
-    <div class="bk"><h3>백업</h3><p class="muted">앱을 지우면 이 기기의 현장과 이력이 사라집니다. 백업 파일을 카카오톡·메일·드라이브에 보관하세요.</p>
-    <div class="row2"><button data-act="export">전체 백업 내보내기</button><button data-act="import">백업 가져오기</button></div></div>`);
-  siteRows();$('siteQ').oninput=e=>{siteQ=e.target.value;siteRows()};
-}
+function renderSites(){siteRows();return renderHist()}
+$('siteQ').oninput=e=>{siteQ=e.target.value;siteRows()};
 async function newSite(){
   const v=await ask({title:'새 현장',ok:'만들기',fields:[{label:'현장명 (필수)',hint:'예: 101동 인테리어'},{label:'메모',max:200},{label:'시작 방법',value:'blank',options:[['blank','빈 현장'],['price','현재 현장의 단가·산출기준만 복사']]}],check:nameCheck()});
   if(!v)return;
   await checkpoint();
   const c=v[2]==='price'?{set:clone(S.set),price:clone(S.price)}:{};
-  const s=addSite(makeSite(Object.assign({name:v[0],memo:v[1]},c)));show(s.id);sync();sheet.close();toast(`"${s.name}" 현장을 만들었습니다.`);
+  const s=addSite(makeSite(Object.assign({name:v[0],memo:v[1]},c)));show(s.id);sync();nav('walls');toast(`"${s.name}" 현장을 만들었습니다.`);
 }
 async function getPrice(){
   const l=recent().filter(s=>s.id!==CUR);
@@ -900,20 +1007,20 @@ async function getPrice(){
   const v=await ask({title:'단가 불러오기',text:`현재 현장 "${SITES.get(CUR).name}"의 단가가 선택한 현장의 단가로 모두 바뀝니다. 벽체와 산출 기준은 그대로입니다.`,ok:'불러오기',fields:[{label:'가져올 현장',value:l[0].id,options:l.map(s=>[s.id,`${s.name} (단가 ${Object.values(s.price).filter(x=>num(x)).length}개)`])}]});
   if(!v||!SITES.has(v[0]))return;
   await checkpoint();const s=SITES.get(v[0]);
-  S.price=clone(s.price);renderPrices();renderTotals();sheet.close();toast(`"${s.name}"의 단가를 불러왔습니다.`);
+  S.price=clone(s.price);renderPrices();renderTotals();setSeg('price');nav('prices');toast(`"${s.name}"의 단가를 불러왔습니다.`);
 }
 
 /* ---- 이력 ---- */
 let HL=[];
 const hname=h=>h?`${when(h.t)}${h.star?' ★':''}${h.memo?' '+h.memo:''}`:'현재 상태';
-async function vHist(){
-  const s=SITES.get(CUR);HL=s?await histOf(s):[];
-  paint('수정 이력',`<p class="muted" style="margin:0 0 12px">${esc(s.name)} · 마지막 입력 후 1분이 지나면 자동 저장됩니다. 자동 이력은 최근 ${AUTO_MAX}건, ★ 직접 저장한 버전은 계속 보관합니다.</p>
+async function renderHist(){
+  const s=SITES.get(CUR),l=s?await histOf(s):[];if(!s||s.id!==CUR)return;HL=l;
+  $('histList').innerHTML=`<p class="muted" style="margin:0 0 12px">${esc(s.name)} · 마지막 입력 후 1분이 지나면 자동 저장됩니다. 자동 이력은 최근 ${AUTO_MAX}건, ★ 직접 저장한 버전은 계속 보관합니다.</p>
     <div class="row2"><button class="pri" data-act="saveVer">버전 저장</button><button data-act="cmp"${HL.length?'':' disabled'}>비교</button></div>
     ${HL.map(h=>`<article class="item"><div class="hd"><b>${h.star?'<span class="star" aria-label="직접 저장">★</span> ':''}${when(h.t)}</b>${h.memo?`<span class="memo">${esc(h.memo)}</span>`:''}</div>
       <ul class="chg">${h.sum.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join('')}${h.sum.length>5?`<li>외 ${h.sum.length-5}건</li>`:''}</ul>
       <div class="nums"><span>석고보드 <b>${f(h.tot.bd)}</b>매</span><span>실행금액 <b>${f(h.tot.cost)}</b>원</span></div>
-      <div class="acts"><button data-act="view" data-id="${esc(h.id)}">보기</button><button data-act="cmpNow" data-id="${esc(h.id)}">현재와 비교</button><button data-act="restore" data-id="${esc(h.id)}">복원</button></div></article>`).join('')||'<p class="muted">아직 이력이 없습니다.</p>'}`);
+      <div class="acts"><button data-act="view" data-id="${esc(h.id)}">보기</button><button data-act="cmpNow" data-id="${esc(h.id)}">현재와 비교</button><button data-act="restore" data-id="${esc(h.id)}">복원</button></div></article>`).join('')||'<p class="muted">아직 이력이 없습니다.</p>'}`;
 }
 async function saveVer(){
   const s=SITES.get(CUR);
@@ -921,7 +1028,7 @@ async function saveVer(){
   if(!v)return;
   if(s.demo){s.demo=false;putSite(s);sync()}
   clearTimeout(autoT);const h=await addHist(s,snapNow(),{star:true,memo:v[0],force:true});
-  if(h)toast('버전을 저장했습니다.');if(sheet.open)draw1();
+  if(h)toast('버전을 저장했습니다.');
 }
 const findH=id=>HL.find(h=>h.id===id);
 function vView(h){return ()=>{
@@ -968,13 +1075,13 @@ async function importFile(file){
       fields:hit.map(i=>({label:`같은 이름: ${l[i].name}`,value:'copy',options:[['copy','사본으로 추가'],['over','덮어쓰기']]}))});
     if(!v)return;
     await importSites(l,i=>v[hit.indexOf(i)]||'copy');
-    if(sheet.open)draw1();toast(`현장 ${l.length}개를 가져왔습니다.`);
+    if(view==='sites')renderSites();toast(`현장 ${l.length}개를 가져왔습니다.`);
   }catch(e){console.error(e);toast('가져오지 못했습니다. '+(e.message||''))}
 }
 $('bkFile').onchange=e=>{const x=e.target.files[0];e.target.value='';if(x)importFile(x)};
 
 const ACT={
-  open:async id=>{await openSite(id);sheet.close()},
+  open:async id=>{await openSite(id);nav('summary')},
   newSite,getPrice,saveVer,export:exportBackup,import:()=>$('bkFile').click(),
   async rename(id){const s=SITES.get(id),v=await ask({title:'이름 변경',ok:'저장',fields:[{label:'현장명 (필수)',value:s.name},{label:'메모',value:s.memo,max:200}],check:nameCheck(id)});
     if(!v)return;s.name=v[0];s.memo=v[1];s.updated=Date.now();s.demo=false;putSite(s);renderSite();siteRows();sync()},
@@ -986,13 +1093,172 @@ const ACT={
   view:id=>go(vView(findH(id))),cmpNow:id=>go(vCmp(id,'now')),
   cmp:()=>go(HL.length>1?vCmp(HL[1].id,HL[0].id):vCmp(HL[0].id,'now')),
   async restore(id){const h=findH(id);if(!h||!await ask({title:'이 버전으로 복원할까요?',text:`${hname(h)}. 지금 상태는 이력에 먼저 저장되므로 다시 되돌릴 수 있습니다.`,ok:'복원'}))return;
-    await restore(h);await go(vHist,true);toast('복원했습니다.')}
+    await restore(h);if(sheet.open)sheet.close();toast('복원했습니다.')}
 };
-sheet.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)Promise.resolve(ACT[b.dataset.act](b.dataset.id)).catch(storeFail)});
-$('siteBtn').onclick=()=>{siteQ='';go(vSites,true)};
-$('histBtn').onclick=()=>go(vHist,true).catch(storeFail);
-$('verBtn').onclick=()=>saveVer().catch(storeFail);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)Promise.resolve(ACT[b.dataset.act](b.dataset.id)).catch(storeFail)});
 $('priceBtn').onclick=()=>getPrice().catch(storeFail);
+
+/* ==== 화면 이동: 해시 주소(#summary #walls #wall-<id> #prices #table #sites) ==== */
+const TABS=['summary','walls','prices','table','sites'],TABKEY='lgs-ui-tab';
+let view='',tab='',trail=[],pend=null,pendOk=null;
+const scrolls={},full=$('full'),icon=n=>`<svg><use href="#i-${n}"/></svg>`;
+const lifted=()=>full.open||sheet.open;
+const hashOf=()=>{const h=location.hash.slice(1);return TABS.includes(h)||/^wall-[\w-]+$/.test(h)?h:''};
+// 창을 닫으면서 되돌아가는 중이면 끝난 뒤에 이동한다
+async function nav(h,{replace=false,state=null}={}){
+  if(pend)await pend;
+  if(lifted()){sheet.close();full.close();if(pend)await pend}
+  if(!replace&&h===hashOf()){route();return}
+  history[replace?'replaceState':'pushState'](state,'','#'+h);route();
+}
+function route(dir){
+  if(!hashOf())history.replaceState(null,'','#summary');
+  let h=hashOf(),id=h.startsWith('wall-')?h.slice(5):'';
+  if(id&&!S.rows.some(r=>r.id===id)){h='walls';id='';history.replaceState(null,'','#walls')}
+  const v=id?'wall':h,t=id?'walls':h,same=v===view&&(!id||S.rows[S.sel]?.id===id);
+  if(id){S.sel=S.rows.findIndex(r=>r.id===id)}
+  if(!same){
+    if(view)scrolls[view]=scrollY;
+    document.querySelectorAll('.view').forEach(e=>{e.hidden=e.id!=='v-'+v});
+    const el=$('v-'+v);el.classList.remove('in','inL','inR');void el.offsetWidth;el.classList.add(dir==='L'?'inL':dir==='R'?'inR':'in');
+    view=v;
+    if(v==='wall'){renderWall();draw()}
+    scrollTo(0,v==='wall'?0:scrolls[v]||0);
+  }
+  if(t!==tab){tab=t;trail=trail.filter(x=>x!==t).concat(t);try{localStorage.setItem(TABKEY,t)}catch(e){}}
+  document.querySelectorAll('#tabs a').forEach(a=>{a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(v==='sites')renderSites();
+}
+history.scrollRestoration='manual';
+addEventListener('popstate',()=>{
+  if(pend){pend=null;pendOk();return}
+  if($('dlg').open)$('dlg').close();
+  if(lifted()&&!(history.state&&history.state.ov)){sheet.close();full.close()}
+  route();
+});
+// 창(전체 화면·시트)을 열 때 기록을 하나 쌓아 브라우저 뒤로가기로도 닫히게 한다
+async function lift(el){if(pend)await pend;if(el.open)return;history.pushState({ov:1,prev:history.state},'',location.href);el.showModal()}
+const dropped=()=>{if(history.state&&history.state.ov&&!lifted()&&!pend){pend=new Promise(r=>pendOk=r);history.back()}};
+$('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const h=a.hash.slice(1);if(h===view)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else nav(h)});
+$('siteBtn').onclick=()=>{setSeg('list');nav('sites')};
+// 안드로이드 뒤로가기: 대화상자 → 전체 화면·시트 → 벽체 상세 → 이전 탭 → (요약) 두 번 눌러 종료
+function goBack(){
+  if($('dlg').open){$('dlg').close();return true}
+  if(full.open){full.close();return true}
+  if(sheet.open){back();return true}
+  if(view==='wall'){wallBack();return true}
+  if(tab!=='summary'){trail=trail.filter(t=>t!==tab);const p=trail[trail.length-1]||'summary';nav(p);return true}
+  return false;
+}
+if(window.LGS)window.LGS.onBack=goBack;
+function setSeg(k){
+  const b=document.querySelector(`[data-seg="${k}"]`),box=b.closest('.view');
+  box.querySelectorAll('[data-seg]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  box.querySelectorAll('[data-pane]').forEach(x=>{x.hidden=x.dataset.pane!==k});
+}
+document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{setSeg(b.dataset.seg);scrollTo(0,0)});
+setSeg('price');setSeg('list');
+// 자판이 올라와 있는 동안에는 하단 탭을 숨겨 입력 공간을 확보한다
+{
+  const vv=window.visualViewport,base={},typing=()=>/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'');
+  const chk=()=>{const w=Math.round(vv.width*vv.scale),h=vv.height*vv.scale;base[w]=Math.max(base[w]||0,h);document.body.classList.toggle('kb',typing()&&h<base[w]*.75)};
+  if(vv){chk();vv.addEventListener('resize',chk)}
+}
+
+/* ---- 벽체 상세 ---- */
+const wallHash=i=>'wall-'+S.rows[i].id;
+function renderWall(){
+  const i=S.sel,r=S.rows[i];if(!r){$('wallForm').innerHTML='';return}
+  $('wPos').textContent=`${i+1} / ${S.rows.length}`;$('wPrev').disabled=i<1;$('wNext').disabled=i>=S.rows.length-1;
+  $('wallForm').innerHTML=`<div class="fld"><label for="w_name">벽체명</label><input id="w_name" data-i="${i}" data-k="name" value="${esc(r.name)}"></div><div class="g">${field(i,'shape','벽체 형태','',Object.entries(SHAPES).map(([k,v])=>[k,v[0]]))}
+      ${(!r.shape||r.shape==='I')?field(i,'L','길이 (m)'):Array.from({length:SHAPES[r.shape][1]},(_,j)=>`<div><label for="w_sg${j}">구간 ${'ABCD'[j]} (m)</label><input id="w_sg${j}" data-i="${i}" data-k="sg${j}" type="number" inputmode="decimal" step="any" min="0" value="${esc((r.sg||[])[j]??'')}"></div>`).join('')}
+      ${field(i,'H','높이 (m)')}${field(i,'tj','T자 접합부 (개소)')}
+      ${field(i,'t','스터드 규격','',TYPES)}${field(i,'s','스터드 간격 (mm)','',SP.map(x=>[x,'@'+x]))}
+      ${field(i,'sd','마감 면수','',[[1,'단면'],[2,'양면']])}${field(i,'ly','면당 겹수','',[[1,'1겹'],[2,'2겹'],[3,'3겹']])}
+      ${field(i,'th','보드 두께','',THK)}${field(i,'b','보드 규격','',Object.keys(BOARDS))}
+      ${field(i,'n','개구부 수 (개)')}${field(i,'w','개구부 폭 (m)')}${field(i,'h','개구부 높이 (m)')}
+      <div class="chk"><input type="checkbox" id="w_ins" data-i="${i}" data-k="ins"${r.ins?' checked':''}><label for="w_ins">단열재 포함</label></div></div>`;
+}
+function renderWallRes(){
+  const r=S.rows[S.sel];if(!r){$('wallRes').innerHTML='';return}
+  const c=calc(r),p=cost(r,c);
+  $('wallRes').innerHTML=`<div class="wres">${[['석고보드',c.bd,'매',1],['스터드',c.studs,'본'],['런너',c.runB,'본'],['피스',c.sc,'개']].map(([l,n,u,h])=>`<div${h?' class="hl"':''}><span>${l}</span><b>${f(n)}<i>${u}</i></b></div>`).join('')}</div>
+    <div class="wcost"><span>실행금액 <b>${f(p.tot)}원</b></span><span>m²당 <b>${f(p.per)}원</b></span></div>
+    <p class="muted">총 길이 ${f(c.L,2)}m${c.co?` · 코너 ${c.co}개소`:''}${c.tj?` · T자 ${c.tj}개소`:''} · 순면적 ${f(c.A,2)}m² · 보드 할증 전 ${f(c.bd0,1)}매 · 타정 ${f(c.an)}개${c.cb?` · 코너비드 ${f(c.cb,1)}m`:''}${c.ins?` · 단열재 ${f(c.ins,2)}m²`:''}</p>`;
+}
+function step(d){
+  const i=S.sel+d;if(view!=='wall'||i<0||i>=S.rows.length)return;
+  if(document.activeElement)document.activeElement.blur();
+  history.replaceState(history.state,'','#'+wallHash(i));route(d>0?'R':'L');
+}
+const wallBack=()=>history.state&&history.state.list?history.back():nav('walls',{replace:true});
+$('wPrev').onclick=()=>step(-1);$('wNext').onclick=()=>step(1);$('wBack').onclick=wallBack;
+$('wDup').onclick=()=>{const i=S.sel,r=S.rows[i];S.rows.splice(i+1,0,newRow(Object.assign(clone(r),{id:rid(),name:r.name+' (복제)'})));renderCards();renderTotals();history.replaceState(history.state,'','#'+wallHash(i+1));route('R');toast('복제한 벽체입니다.')};
+$('wDel').onclick=async()=>{
+  const id=S.rows[S.sel].id;if(!await ask({title:'벽체를 삭제할까요?',text:S.rows[S.sel].name,ok:'삭제',danger:true}))return;
+  const i=S.rows.findIndex(r=>r.id===id);if(i>=0){S.rows.splice(i,1);S.sel=Math.max(0,Math.min(S.sel,S.rows.length-1));wallBack();renderCards();renderTotals()}
+};
+$('cards').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();nav(a.hash.slice(1),{state:{list:1}})}});
+{ // 좌우로 넘기기. 입력칸과 화면 가장자리(시스템 뒤로가기 제스처)에서 시작한 동작은 무시한다
+  let s=null;const w=$('v-wall');
+  w.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24&&!e.target.closest('input,select')?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
+  w.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],x=t.clientX-s[0],y=t.clientY-s[1];if(Math.abs(x)>60&&Math.abs(x)>Math.abs(y)*2&&Date.now()-s[2]<800)step(x<0?1:-1);s=null},{passive:true});
+}
+
+/* ---- 전체 화면 패널 ---- */
+let fullKind='',Z=null;
+const FULL={
+  summary(){const g=group(),L=[['총 실행금액',f(g.tot),'원','hl'],['석고보드',f(sum(g.bo)),'매'],['스터드',f(sum(g.st)),'본'],['런너',f(sum(g.ru)),'본'],['피스',f(g.sc),'개'],['m²당 실행단가',f(g.per),'원']];
+    return ['요약',`<div class="huge">${L.map(([l,n,u,h])=>`<div class="${h||''}" style="--n:${n.length+1}"><span>${l}</span><b>${n}<i>${u}</i></b></div>`).join('')}</div>`]},
+  fig(){const r=S.rows[S.sel];return [r?r.name:'입면도',`<div id="zoom"><svg role="img" aria-label="입면도 확대"><g></g></svg></div><div class="zb"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div>`]},
+  table(){return ['벽체별 산출표',`<div class="scroll ft"><table>${tableHTML(group())}</table></div>`]},
+  prices(){const P=k=>num(S.price[k])?f(S.price[k],num(S.price[k])%1?2:0):'–',T=(h,b)=>`<div class="tw scroll"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((x,j)=>`<td${j?'':' class="name"'}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,B=Object.keys(BOARDS);
+    return ['단가표',`<div class="fp"><p class="muted">${esc(SITES.get(CUR)?.name||'')} · 부가세 별도 · 수정은 단가 탭에서 합니다.</p><h3>스터드 · 런너 (원/m)</h3>${T(['규격','스터드','런너'],TYPES.map(t=>[t,P('s_'+t),P('r_'+t)]))}<h3>석고보드 (원/매)</h3>${T(['두께',...B],THK.map(h=>[h,...B.map(b=>P(`b_${h} ${b}`))]))}<h3>부자재 · 노무비</h3>${T(['항목','단가'],PR.filter(([k])=>!/^[srb]_/.test(k)).map(([k,l])=>[l,P(k)]))}</div>`]}
+};
+async function openFull(k){
+  const [t,h]=FULL[k]();fullKind=k;$('fTitle').textContent=t;$('fBody').className='k-'+k;$('fBody').innerHTML=h;
+  $('fTurn').hidden=!(k==='table'&&window.LGS&&window.LGS.native);
+  await lift(full);$('fBody').scrollTop=0;
+  if(k==='table')orient('free');
+  if(k==='fig')zoomSetup();
+}
+let turned=false;
+const orient=m=>{if(window.LGS&&window.LGS.orient)window.LGS.orient(m)};
+$('fTurn').onclick=()=>{turned=!turned;orient(turned?'landscape':'portrait')};
+full.addEventListener('close',()=>{if(fullKind==='table')orient('portrait');turned=false;fullKind='';Z=null;$('fBody').innerHTML='';dropped()});
+sheet.addEventListener('close',dropped);
+$('fClose').onclick=()=>full.close();
+document.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>openFull(b.dataset.full));
+
+/* ---- 입면도 확대·축소·이동 ---- */
+function zoomSetup(){
+  const box=$('zoom'),r=S.rows[S.sel],W=box.clientWidth,H=box.clientHeight;if(!r||!W||!H)return;
+  const g=figure(r,W,H),s=box.querySelector('svg');
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('width',W);s.setAttribute('height',H);
+  s.firstElementChild.innerHTML=g.html;Z={W,H,h:g.h,k:1,x:0,y:Math.max(0,(H-g.h)/2),p:new Map(),tap:0};zoomDraw();
+}
+function zoomDraw(){
+  const z=Z;z.k=Math.min(10,Math.max(1,z.k));
+  z.x=Math.min(0,Math.max(z.W-z.W*z.k,z.x));
+  const free=z.H-z.h*z.k;z.y=free>=0?free/2:Math.min(0,Math.max(free,z.y));
+  $('zoom').querySelector('g').setAttribute('transform',`translate(${z.x} ${z.y}) scale(${z.k})`);
+}
+function zoomAt(q,cx,cy){const z=Z,k=Math.min(10,Math.max(1,z.k*q)),m=k/z.k;z.x=cx-(cx-z.x)*m;z.y=cy-(cy-z.y)*m;z.k=k;zoomDraw()}
+{
+  const b=$('fBody'),on=(t,fn)=>b.addEventListener(t,fn,{passive:false}),at=e=>{const r=$('zoom').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const mid=()=>{const [a,c]=[...Z.p.values()];return [(a[0]+c[0])/2,(a[1]+c[1])/2,Math.hypot(a[0]-c[0],a[1]-c[1])]};
+  on('pointerdown',e=>{if(!Z||!e.target.closest('#zoom'))return;try{$('zoom').setPointerCapture(e.pointerId)}catch(x){}const p=at(e);Z.p.set(e.pointerId,p);Z.moved=Z.p.size>1;Z.from=p});
+  on('pointermove',e=>{if(!Z||!Z.p.has(e.pointerId))return;const o=Z.p.get(e.pointerId),n=at(e);
+    if(Z.p.size===1){Z.x+=n[0]-o[0];Z.y+=n[1]-o[1];Z.p.set(e.pointerId,n);if(Math.hypot(n[0]-Z.from[0],n[1]-Z.from[1])>8)Z.moved=true;zoomDraw()}
+    else if(Z.p.size===2){const a=mid();Z.p.set(e.pointerId,n);const c=mid();Z.x+=c[0]-a[0];Z.y+=c[1]-a[1];if(a[2]>0)zoomAt(c[2]/a[2],c[0],c[1])}
+    else Z.p.set(e.pointerId,n)});
+  const up=e=>{if(!Z||!Z.p.delete(e.pointerId)||e.type!=='pointerup')return;
+    if(!Z.p.size&&!Z.moved){const t=Date.now(),p=at(e);if(t-Z.tap<320){zoomAt(Z.k>1.05?1/Z.k:2.5,p[0],p[1]);Z.tap=0}else Z.tap=t}};
+  on('pointerup',up);on('pointercancel',up);
+  on('wheel',e=>{if(!Z)return;e.preventDefault();const p=at(e);zoomAt(Math.exp(-e.deltaY*.0015),p[0],p[1])});
+  b.addEventListener('click',e=>{const i=e.target.id;if(!Z||!/^z(In|Out|Fit)$/.test(i))return;if(i==='zFit')zoomSetup();else zoomAt(i==='zIn'?1.5:1/1.5,Z.W/2,Z.H/2)});
+  addEventListener('resize',()=>{if(full.open&&fullKind==='fig')zoomSetup()});
+}
 
 start().catch(e=>{console.error(e);toast('시작하지 못했습니다: '+e.message)});
 }
