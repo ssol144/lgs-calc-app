@@ -1,0 +1,29 @@
+{
+  "name": "lgs-calc",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "esbuild src/bridge.js --bundle --minify --format=iife --target=chrome111 --outfile=www/bridge.js",
+    "sync": "npm run build && cap sync android",
+    "release": "node scripts/release.mjs",
+    "deploy": "npm run build && firebase deploy --only firestore:rules,hosting"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/clipboard": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/toast": "^9.0.3",
+    "firebase": "^13.5.1",
+    "pretendard": "^1.3.9"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2",
+    "firebase-tools": "^16.0.1"
+  }
+}

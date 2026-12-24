@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경량벽체 물량 산출 계산기</title>
+<meta name="claude:search" content="경량철골 벽체(스터드·런너)와 석고보드 물량을 벽체별로 입력해 산출하는 계산기입니다. 일자·ㄱ자·ㄷ자·ㅁ자 형태와 구간 길이, 높이, 스터드 간격, 면수, 겹수, 개구부, T자 접합부를 넣으면 스터드, 런너, 석고보드, 피스, 타정, 코너비드 수량이 할증 포함으로 계산됩니다. 자재·노무 단가를 넣으면 실행금액과 m²당 실행단가도 나옵니다. 평면과 전개 입면이 그려지고 결과는 엑셀에 붙여 넣을 수 있게 복사됩니다. 건축 실무용 물량 산출표, 적산 도구와 비슷합니다.">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url("fonts/PretendardVariable.woff2") format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#111110);--card:light-dark(#fff,#1b1b19);--ink:light-dark(#17171a,#ededea);--mut:light-dark(#6c6c66,#9e9e98);--line:light-dark(#e3e3de,#2b2b28);--field:light-dark(#fafaf8,#222220);--con:light-dark(#e6e6e1,#2e2e2b);--y:#ffd83d;--yk:#17171a;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-0.025em}
+h2{font-size:19px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--mut);font-size:14px}
+button,input,select{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-weight:600;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button.pri:hover{opacity:.88}
+input,select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--field);border-radius:10px;transition:border-color .15s}
+input:hover,select:hover{border-color:var(--mut)}
+input:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 55%,transparent)}
+button:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 70%,transparent)}
+label{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+pre,.scroll{overflow-x:auto}
+section{padding:14px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding-top:20px;padding-bottom:18px}
+header h1{font-size:clamp(24px,3.2vw,32px);font-weight:800}
+.sync{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--mut);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--field)}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.sync.ok::before{background:#2fb36b}.sync.wait::before{background:var(--y)}.sync.bad::before{background:#e0533d}
+header .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+header .tag i{width:10px;height:10px;border-radius:3px;background:var(--y);display:inline-block}
+
+.hero{padding-top:24px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.figcap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:15px}
+.figcap b{font-weight:700}
+#fig{width:100%;display:block}
+#figRes{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums;color:var(--mut)}
+#figRes b{color:var(--ink)}
+.side{display:grid;gap:12px}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tot>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.tot .l{font-size:14px;color:var(--mut);font-weight:500}
+.tot .n{font-size:clamp(30px,3.6vw,40px);font-weight:700;line-height:1.1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;margin-top:4px}
+.tot .u{font-size:15px;font-weight:500;margin-left:4px;color:var(--mut)}
+.tot>div.hl{background:var(--y);border-color:var(--y);color:var(--yk)}
+.tot>div.hl .u,.tot>div.hl .l{color:#4a4630}
+.cost{background:var(--ink);color:var(--card);border-radius:var(--r);padding:18px 20px}
+.cost .muted{color:color-mix(in srgb,var(--card) 70%,transparent)}
+.cost .big{font-size:clamp(28px,3.4vw,38px);font-weight:700;letter-spacing:-0.03em;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:2px}
+.cost .row{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;margin-top:8px;color:color-mix(in srgb,var(--card) 70%,transparent);font-variant-numeric:tabular-nums}
+.cost .row b{color:var(--card);font-weight:600}
+.sub{font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px}
+.sub>p{grid-column:1/-1}
+.sub ul{margin:4px 0 0;padding:0;list-style:none}
+.sub li{margin:2px 0;font-variant-numeric:tabular-nums}
+.sub b{font-weight:600}
+
+#sampleNote{margin:-6px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:color-mix(in srgb,var(--mut) 60%,var(--line))}
+.card.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card .top{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.card .top input{font-weight:700;font-size:17px;background:transparent;border-color:transparent;padding-left:6px}
+.card .top input:hover{border-color:var(--line)}
+.card .top button{flex:none;padding:0 14px;font-weight:500;color:var(--mut)}
+.res{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;font-variant-numeric:tabular-nums}
+.res b{color:var(--ink);font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;align-self:end}
+.chk input{width:20px;min-height:20px;accent-color:var(--ink)}
+.chk label{margin:0;color:var(--ink);font-size:15px}
+
+details.panel{padding:0}
+details.panel>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:18px 20px;cursor:pointer;min-height:44px}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
+details.panel[open]>summary::after{transform:rotate(-135deg)}
+details.panel>.in{padding:0 20px 20px}
+.set .g,.price .g{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.price h3{font-size:14px;font-weight:700;margin:18px 0 10px;color:var(--ink)}
+.price h3:first-of-type{margin-top:4px}
+
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12.5px;color:var(--mut);font-weight:600;background:var(--field)}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover td{background:var(--field)}
+tfoot td{font-weight:700;border-bottom:0;background:var(--field)}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#copyMsg{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--card);white-space:normal}}
+
+.notes{padding:10px 0 48px}
+.notes ul{margin:10px 0 0;padding-left:18px;max-width:78ch;color:var(--mut);font-size:14.5px}
+.notes li{margin:6px 0}
+.notes b{color:var(--ink)}
+/* 상태바·노치·내비게이션 바 영역 */
+header{padding-top:env(safe-area-inset-top,0px)}
+body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.sync.act{cursor:pointer}.sync.act:hover{border-color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <h1>경량벽체 물량 산출</h1>
+  <span class="sync" id="sync" aria-live="polite">이 기기에 저장</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="panel">
+    <div class="figcap"><span>입면 · <b id="figName"></b></span><span class="muted" id="figDim"></span></div>
+    <svg id="fig" role="img" aria-label="선택한 벽체의 입면도"></svg>
+    <p id="figRes"></p>
+    <p class="muted" style="margin:8px 0 0;font-size:13px">벽체 카드를 누르면 해당 벽체가 그려집니다. 노란 칸은 개구부, 노란 점은 코너입니다.</p>
+  </div>
+  <div class="side">
+    <h2 id="totTitle" style="margin:4px 0 0">전체 합계</h2>
+    <div class="tot" id="tot"></div>
+    <div class="cost" id="cost"></div>
+    <div class="sub panel" id="subTot"></div>
+  </div>
+</div></section>
+
+<section class="walls"><div class="wrap">
+  <div class="bar">
+    <h2>벽체 목록</h2>
+    <div class="btns">
+      <button class="pri" id="add">+ 벽체 추가</button>
+      <button id="sample">샘플 불러오기</button>
+      <button id="clear">전체 비우기</button>
+    </div>
+  </div>
+  <p class="muted" id="sampleNote" hidden>지금 보이는 벽체는 예시로 넣은 샘플 값입니다.</p>
+  <div id="cards"></div>
+</div></section>
+
+<section class="set"><div class="wrap">
+  <details class="panel"><summary><h2>산출 기준</h2><span class="muted">할증률 · 런너 정척 · 피스 · 코너/T자 보강</span></summary><div class="in">
+  <div class="g" id="settings"></div>
+  <p class="muted" style="margin:12px 0 0">할증률과 피스 수량은 회사 기준이나 적용하는 표준품셈 연도에 맞게 바꿔 쓰세요. 기본값은 실무에서 흔히 쓰는 수준의 가정값이며, 품셈 원문으로 확인한 값은 아닙니다.</p>
+  </div></details>
+</div></section>
+
+<section class="price"><div class="wrap">
+  <details class="panel"><summary><h2>단가 입력</h2><span class="muted">자재 · 노무 단가 → 실행금액</span></summary><div class="in">
+  <p class="muted" style="margin:0 0 4px">거래처 견적 단가를 넣으면 벽체별 실행금액과 m²당 실행단가가 계산됩니다. 비워 두면 0원으로 계산합니다. 부가세 별도 기준으로 넣으세요.</p>
+  <div id="prices"></div>
+  </div></details>
+</div></section>
+
+<section class="detail"><div class="wrap">
+  <div class="bar">
+    <h2>벽체별 산출표</h2>
+    <div class="btns"><button class="pri" id="copy">엑셀용 복사</button><span class="muted" id="copyMsg" aria-live="polite"></span></div>
+  </div>
+  <div class="tw scroll"><table id="tbl"></table></div>
+</div></section>
+
+<section class="notes"><div class="wrap">
+  <h2>산출 방식</h2>
+  <ul>
+    <li><b>스터드</b>: 구간마다 ⌈구간 길이 ÷ 간격⌉ + 1을 더하고(코너에는 양쪽 구간 끝 스터드 2본이 자동으로 잡힘), 코너당 추가 스터드(기본 1본, 코너부 3본 박스), T자 접합부당 추가(기본 2본), 개구부당 보강 2본을 더한 뒤 할증 적용 후 올림. 주문 길이는 벽 높이로 봅니다. 개구부 위의 짧은 스터드도 1본으로 셉니다(보수적 산출).</li>
+    <li><b>형태</b>: ㄱ자는 코너 1개소, ㄷ자는 2개소, ㅁ자(폐합)는 4개소로 계산합니다. 코너비드는 양면 마감일 때 코너당 1개(외부 코너) × 높이로 잡습니다. 단면 마감 벽의 외부 코너는 직접 더하세요.</li>
+    <li><b>실행금액</b>: 스터드 = 본수 × 높이 × 원/m, 런너 = 본수 × 정척 × 원/m, 보드 = 매수 × 원/매, 부자재 = 피스·타정·코너비드·단열재 수량 × 단가. 노무비 = 벽 순면적 × 경량철골 설치 단가 + 보드 시공면적(겹수 포함) × 보드 붙임 단가. m²당 실행단가 = 실행금액 ÷ 벽 순면적.</li>
+    <li><b>런너</b>: 상하부 길이 합(길이 × 2). 문 하부에서 잘라낸 런너는 개구부 상부 헤더로 쓴다고 보고 정척(기본 3m)으로 나눠 본수를 냅니다.</li>
+    <li><b>석고보드</b>: (벽 면적 − 개구부 면적) × 면수 × 겹수 × (1 + 할증) ÷ 보드 1장 면적 → 올림.</li>
+    <li><b>피스</b>: 보드 시공 면적(면수 × 겹수 포함) × m²당 피스 수. <b>타정</b>: 상하부 런너 각각 ⌈길이 ÷ 간격⌉ + 1.</li>
+    <li>구간 길이는 벽 중심선 기준으로 넣으세요. 코너에서 안쪽·바깥쪽 면의 길이 차이(벽 두께만큼)는 무시합니다. 천장 속 연장, 차음·내화 구조의 별도 상세는 반영하지 않았습니다.</li>
+  </ul>
+</div></section>
+
+<script src="firebase-config.js"></script>
+<script src="bridge.js"></script>
+<script>
+{
+const TYPES=['C-50','C-65','C-75','C-90','C-100'];
+const BOARDS={'900×1800':[0.9,1.8],'900×2400':[0.9,2.4],'1200×2400':[1.2,2.4]};
+const THK=['9.5T','12.5T','15T'];
+const SP=[300,406,450,600];
+const SETS=[['rl','런너 정척 길이 (m)',3],['ls','스터드 할증 (%)',5],['lr','런너 할증 (%)',5],['lb','석고보드 할증 (%)',5],['sc','피스 (개/m²·겹)',18],['an','타정 간격 (mm)',600],['ce','코너당 추가 스터드 (본)',1],['te','T자 접합부당 추가 스터드 (본)',2]];
+const SHAPES={I:['일자',1,0],L:['ㄱ자',2,1],U:['ㄷ자',3,2],O:['ㅁ자 (폐합)',4,4]};
+const KEY='lgs-calc-v1';
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const newRow=o=>Object.assign({id:rid(),name:'벽체',shape:'I',L:5,sg:[3,3,3,3],tj:0,H:2.7,t:'C-65',s:450,sd:2,ly:1,b:'900×1800',th:'9.5T',n:0,w:0.9,h:2.1,ins:false},o||{});
+const SAMPLE=()=>[
+  newRow({name:'101호 세대 간벽',shape:'L',sg:[3.2,3.0,3,3],H:2.7,t:'C-75',s:450,sd:2,ly:2,b:'900×1800',th:'12.5T',ins:true}),
+  newRow({name:'복도 벽체',L:12.5,tj:2,H:2.9,t:'C-65',s:450,sd:2,ly:1,b:'900×2400',th:'9.5T',n:2,w:0.9,h:2.1}),
+  newRow({name:'창고 칸막이',shape:'U',sg:[1.8,3.4,1.8,3],H:2.4,t:'C-50',s:300,sd:1,ly:1,b:'900×1800',th:'9.5T',n:1,w:0.8,h:2.0})
+];
+const segs=r=>r.shape&&r.shape!=='I'?(r.sg||[]).slice(0,SHAPES[r.shape][1]).map(x=>num(x)):[num(r.L)];
+let S={set:{},price:{},rows:[],sel:0,sample:false};
+const PR=[...TYPES.map(t=>['s_'+t,`스터드 ${t} (원/m)`]),...TYPES.map(t=>['r_'+t,`런너 ${t} (원/m)`]),
+  ...THK.flatMap(th=>Object.keys(BOARDS).map(b=>[`b_${th} ${b}`,`석고보드 ${th} ${b} (원/매)`])),
+  ['pc','피스 (원/개)'],['an','타정 (원/개)'],['cb','코너비드 (원/m)'],['in','단열재 (원/m²)'],
+  ['l1','경량철골 설치 노무비 (원/m², 벽 순면적)'],['l2','석고보드 붙임 노무비 (원/m², 겹당 시공면적)']];
+function cost(r,c){
+  const P=k=>num(S.price[k]),rl=num(S.set.rl)||3;
+  const m={stud:c.studs*c.H*P('s_'+r.t),run:c.runB*rl*P('r_'+r.t),bd:c.bd*P(`b_${r.th} ${r.b}`),etc:c.sc*P('pc')+c.an*P('an')+c.cb*P('cb')+c.ins*P('in')};
+  const mat=m.stud+m.run+m.bd+m.etc,lab=c.A*P('l1')+c.work*P('l2');
+  return Object.assign(m,{mat,lab,tot:mat+lab,per:c.A>0?(mat+lab)/c.A:0});
+}
+SETS.forEach(([k,,v])=>S.set[k]=v);
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(x,d=0)=>Number(x).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=x=>{const v=parseFloat(x);return isFinite(v)&&v>0?v:0};
+
+function calc(r){
+  const st=S.set,sg=segs(r),L=sg.reduce((a,b)=>a+b,0),H=num(r.H),s=(num(r.s)||450)/1000,n=Math.floor(num(r.n)),ow=num(r.w),oh=Math.min(num(r.h),H);
+  const [bw,bh]=BOARDS[r.b]||[0.9,1.8];
+  const co=(SHAPES[r.shape]||SHAPES.I)[2],tj=Math.floor(num(r.tj));
+  const base=sg.reduce((a,x)=>a+(x>0?Math.ceil(x/s-1e-9)+1:0),0);
+  const sx=co*num(st.ce)+tj*num(st.te)+2*n;
+  const s0=L>0?base+sx:0;
+  const cb=r.sd==2?co*H:0;
+  const studs=Math.ceil(s0*(1+num(st.ls)/100)-1e-9);
+  const runM=2*L,runB=L>0?Math.ceil(runM*(1+num(st.lr)/100)/(num(st.rl)||3)-1e-9):0;
+  const A=Math.max(0,L*H-n*ow*oh),work=A*r.sd*r.ly;
+  const bd=work>0?Math.ceil(work*(1+num(st.lb)/100)/(bw*bh)-1e-9):0;
+  const sc=Math.ceil(work*num(st.sc));
+  const an=L>0?2*(Math.ceil(L/((num(st.an)||600)/1000)-1e-9)+1):0;
+  return {sg,co,tj,cb,base,sx,L,H,n,ow,oh,s,studs,studM:studs*H,runM,runB,A,work,bd,bd0:work/(bw*bh),sc,an,ins:r.ins?A:0};
+}
+
+function field(i,k,lab,type,opts){
+  const v=S.rows[i][k];
+  if(opts) return `<div><label for="f${i}${k}">${lab}</label><select id="f${i}${k}" data-i="${i}" data-k="${k}">${opts.map(o=>{const [val,txt]=Array.isArray(o)?o:[o,o];return `<option value="${val}"${String(val)===String(v)?' selected':''}>${txt}</option>`}).join('')}</select></div>`;
+  return `<div><label for="f${i}${k}">${lab}</label><input id="f${i}${k}" data-i="${i}" data-k="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(v)}"></div>`;
+}
+function resLine(c){return `총 길이 ${f(c.L,2)}m${c.co?` · 코너 ${c.co}개소`:''}${c.tj?` · T자 ${c.tj}개소`:''} · 스터드 <b>${f(c.studs)}</b>본 · 런너 <b>${f(c.runB)}</b>본 · 보드 <b>${f(c.bd)}</b>매(할증 전 ${f(c.bd0,1)}) · 피스 <b>${f(c.sc)}</b>개${c.cb?` · 코너비드 <b>${f(c.cb,1)}</b>m`:''} · 순면적 ${f(c.A,2)}m²`}
+
+function renderCards(){
+  $('cards').innerHTML=S.rows.length?S.rows.map((r,i)=>`<div class="card${i===S.sel?' sel':''}" data-c="${i}">
+    <div class="top"><input id="f${i}name" data-i="${i}" data-k="name" value="${esc(r.name)}" aria-label="벽체명">
+      <button data-dup="${i}" aria-label="복제">복제</button><button data-del="${i}" aria-label="삭제">삭제</button></div>
+    <div class="g">
+      ${field(i,'shape','벽체 형태','',Object.entries(SHAPES).map(([k,v])=>[k,v[0]]))}
+      ${(!r.shape||r.shape==='I')?field(i,'L','길이 (m)'):Array.from({length:SHAPES[r.shape][1]},(_,j)=>`<div><label for="f${i}sg${j}">구간 ${'ABCD'[j]} (m)</label><input id="f${i}sg${j}" data-i="${i}" data-k="sg${j}" type="number" inputmode="decimal" step="any" min="0" value="${esc((r.sg||[])[j]??'')}"></div>`).join('')}
+      ${field(i,'H','높이 (m)')}${field(i,'tj','T자 접합부 (개소)')}
+      ${field(i,'t','스터드 규격','',TYPES)}${field(i,'s','스터드 간격 (mm)','',SP.map(x=>[x,'@'+x]))}
+      ${field(i,'sd','마감 면수','',[[1,'단면'],[2,'양면']])}${field(i,'ly','면당 겹수','',[[1,'1겹'],[2,'2겹'],[3,'3겹']])}
+      ${field(i,'th','보드 두께','',THK)}${field(i,'b','보드 규격','',Object.keys(BOARDS))}
+      ${field(i,'n','개구부 수 (개)')}${field(i,'w','개구부 폭 (m)')}${field(i,'h','개구부 높이 (m)')}
+      <div class="chk"><input type="checkbox" id="f${i}ins" data-i="${i}" data-k="ins"${r.ins?' checked':''}><label for="f${i}ins">단열재 포함</label></div>
+    </div>
+    <div class="res" id="r${i}">${resLine(calc(r))}</div></div>`).join(''):'<p class="muted">벽체가 없습니다. “+ 벽체 추가”로 시작하세요.</p>';
+  $('sampleNote').hidden=!S.sample;
+}
+function renderSettings(){
+  $('settings').innerHTML=SETS.map(([k,lab])=>`<div><label for="s_${k}">${lab}</label><input id="s_${k}" data-s="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(S.set[k])}"></div>`).join('');
+}
+
+function renderPrices(){
+  const sec=[['스터드',k=>k.startsWith('s_')],['런너',k=>k.startsWith('r_')],['석고보드',k=>k.startsWith('b_')],['부자재 · 노무비',k=>!/^[srb]_/.test(k)]];
+  $('prices').innerHTML=sec.map(([h,fn])=>`<h3>${h}</h3><div class="g">${PR.filter(([k])=>fn(k)).map(([k,lab],j)=>`<div><label for="p_${k.replace(/\W/g,'_')}">${lab}</label><input id="p_${k.replace(/\W/g,'_')}" data-p="${esc(k)}" type="number" inputmode="numeric" step="any" min="0" placeholder="0" value="${esc(S.price[k]??'')}"></div>`).join('')}</div>`).join('');
+}
+function group(){
+  const st={},ru={},bo={};let sc=0,an=0,ins=0,A=0,work=0,cb=0,mat=0,lab=0;
+  S.rows.forEach(r=>{const c=calc(r);
+    const ks=`${r.t} · L=${f(c.H,2)}m`;st[ks]=(st[ks]||0)+c.studs;
+    ru[r.t]=(ru[r.t]||0)+c.runB;
+    const kb=`${r.th} ${r.b}`;bo[kb]=(bo[kb]||0)+c.bd;
+    sc+=c.sc;an+=c.an;ins+=c.ins;A+=c.A;work+=c.work;cb+=c.cb;
+    const p=cost(r,c);mat+=p.mat;lab+=p.lab});
+  return {st,ru,bo,sc,an,ins,A,work,cb,mat,lab,tot:mat+lab,per:A>0?(mat+lab)/A:0};
+}
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+
+function renderTotals(){
+  const g=group();
+  $('totTitle').textContent=`전체 합계 · 벽체 ${S.rows.length}개`;
+  $('tot').innerHTML=[['석고보드',sum(g.bo),'매',1],['스터드',sum(g.st),'본'],['런너',sum(g.ru),'본'],['피스',g.sc,'개']].map(([l,n,u,h])=>`<div${h?' class="hl"':''}><div class="l">${l}</div><div class="n">${f(n)}<span class="u">${u}</span></div></div>`).join('');
+  $('cost').innerHTML=g.tot>0?`<div class="muted">총 실행금액 (부가세 별도)</div><div class="big">${f(g.tot)}원</div>
+    <div class="row"><span>m²당 실행단가 <b>${f(g.per)}원</b></span><span>자재비 <b>${f(g.mat)}</b></span><span>노무비 <b>${f(g.lab)}</b></span></div>`
+    :`<div class="muted">단가를 입력하면 총 실행금액과 m²당 실행단가가 여기에 나옵니다.</div>`;
+  const li=(o,u)=>Object.entries(o).map(([k,v])=>`<li>${esc(k)}: <b>${f(v)}</b>${u}</li>`).join('');
+  $('subTot').innerHTML=S.rows.length?`<div><b>스터드</b><ul>${li(g.st,'본')}</ul></div><div><b>런너</b><ul>${li(g.ru,'본')}</ul></div><div><b>석고보드</b><ul>${li(g.bo,'매')}</ul></div>
+    <p class="muted" style="grid-column:1/-1;margin:0">타정 ${f(g.an)}개 · 벽 순면적 ${f(g.A,2)}m² · 보드 시공면적 ${f(g.work,2)}m²${g.cb?` · 코너비드 ${f(g.cb,1)}m`:''}${g.ins?` · 단열재 ${f(g.ins,2)}m²`:''}</p>`:'';
+  const H=['벽체','형태','규격','간격','길이','높이','코너/T','면×겹','순면적 m²','스터드 본','스터드 m','런너 m','런너 본','보드','보드 매','피스','타정','코너비드 m','자재비','노무비','실행금액','m²당 단가'];
+  const rows=S.rows.map(r=>{const c=calc(r),p=cost(r,c);return [r.name,(SHAPES[r.shape]||SHAPES.I)[0],r.t,'@'+r.s,f(c.L,2),f(c.H,2),`${c.co}/${c.tj}`,`${r.sd}×${r.ly}`,f(c.A,2),f(c.studs),f(c.studM,1),f(c.runM,1),f(c.runB),`${r.th} ${r.b}`,f(c.bd),f(c.sc),f(c.an),f(c.cb,1),f(p.mat),f(p.lab),f(p.tot),f(p.per)]});
+  const ft=['합계','','','','','','','',f(g.A,2),f(sum(g.st)),'','',f(sum(g.ru)),'',f(sum(g.bo)),f(g.sc),f(g.an),f(g.cb,1),f(g.mat),f(g.lab),f(g.tot),f(g.per)];
+  $('tbl').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,j)=>`<td${j?'':' class="name"'}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>`+
+    (rows.length?`<tfoot><tr>${ft.map((v,j)=>`<td${j?'':' class="name"'}>${v}</td>`).join('')}</tr></tfoot>`:'');
+  S.rows.forEach((r,i)=>{const e=$('r'+i);if(e)e.innerHTML=resLine(calc(r))});
+  draw();save();
+}
+
+const svg=$('fig');
+function draw(){
+  const r=S.rows[S.sel];const W=svg.clientWidth||600;
+  if(!r){svg.setAttribute('viewBox',`0 0 ${W} 120`);svg.setAttribute('height',120);svg.innerHTML='';$('figRes').textContent='';$('figName').textContent='-';$('figDim').textContent='';return}
+  const c=calc(r);$('figName').textContent=r.name;$('figRes').innerHTML='이 벽체: '+resLine(c);$('figDim').textContent=`${f(c.L,2)} × ${f(c.H,2)} m · ${r.t} @${r.s}`;
+  if(!c.L||!c.H){svg.innerHTML='';return}
+  const ink='currentColor';let o='';
+  // 평면 (ㄱ·ㄷ·ㅁ자일 때)
+  let top=0;
+  if(c.co){
+    const P=Math.min(120,W*0.3),D=[[1,0],[0,1],[-1,0],[0,-1]];
+    const pts=[[0,0]];c.sg.forEach((v,j)=>{const [a,b]=pts[pts.length-1];pts.push([a+D[j][0]*v,b+D[j][1]*v])});
+    const xs0=pts.map(p=>p[0]),ys0=pts.map(p=>p[1]),mx=Math.min(...xs0),my=Math.min(...ys0);
+    const pw=Math.max(...xs0)-mx||1,ph=Math.max(...ys0)-my||1,sc=P/Math.max(pw,ph);
+    const ox=(W-pw*sc)/2,oy=26,q=p=>[ox+(p[0]-mx)*sc,oy+(p[1]-my)*sc];
+    const Q=pts.map(q);
+    o+=`<text x="${ox-6}" y="16" text-anchor="end" font-size="12" fill="var(--mut)">평면</text>`;
+    o+=`<path d="M${Q.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${ink}" stroke-width="6" stroke-linejoin="miter"/>`;
+    c.sg.forEach((v,j)=>{const [a,b]=Q[j],[e,d]=Q[j+1],vx=D[j][0]===0,an=vx?(D[j][1]>0?'end':'start'):'middle',dx=vx?(D[j][1]>0?-10:10):0,dy=vx?4:(D[j][0]>0?-9:18);o+=`<text x="${(a+e)/2+dx}" y="${(b+d)/2+dy}" text-anchor="${an}" font-size="12" fill="${ink}">${'ABCD'[j]} ${f(v,2)}</text>`});
+    Q.slice(1,c.co+1).forEach(p=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--y)" stroke="#111" stroke-width="1.5"/>`});
+    top=P+44;
+  }
+  const pad=34,maxH=Math.min(360,W*0.62);
+  const k=Math.min((W-pad*2)/c.L,(maxH-pad*2)/c.H);
+  const w=c.L*k,h=c.H*k,x0=(W-w)/2,y0=top+pad,Ht=y0+h+pad;
+  svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);svg.setAttribute('height',Ht);
+  o+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="var(--con)"/>`;
+  const [bw]=BOARDS[r.b]||[0.9,1.8];
+  const ops=[];for(let j=0;j<c.n;j++){const cx=c.L*(j+1)/(c.n+1);ops.push([Math.max(0,cx-c.ow/2),Math.min(c.L,cx+c.ow/2)])}
+  let off=0;const cx=[];
+  c.sg.forEach((v,j)=>{
+    for(let x=bw;x<v-1e-6;x+=bw)o+=`<line x1="${x0+(off+x)*k}" y1="${y0}" x2="${x0+(off+x)*k}" y2="${y0+h}" stroke="var(--mut)" stroke-dasharray="3 4" stroke-width="1"/>`;
+    const xs=[];for(let x=0;x<v-1e-6;x+=c.s)xs.push(x);xs.push(v);
+    xs.forEach((x,m)=>{const X=off+x,inOp=ops.some(([a,b])=>X>a+1e-6&&X<b-1e-6),yb=inOp?y0+(c.H-c.oh)*k:y0+h;
+      const nud=(j>0&&m===0)?2.5:(j<c.sg.length-1&&m===xs.length-1)?-2.5:0;
+      o+=`<line x1="${x0+X*k+nud}" y1="${y0}" x2="${x0+X*k+nud}" y2="${yb}" stroke="${ink}" stroke-width="2"/>`});
+    off+=v;if(j<c.sg.length-1)cx.push(off);
+  });
+  ops.forEach(([a,b])=>{o+=`<line x1="${x0+a*k}" y1="${y0}" x2="${x0+a*k}" y2="${y0+h}" stroke="${ink}" stroke-width="2"/><line x1="${x0+b*k}" y1="${y0}" x2="${x0+b*k}" y2="${y0+h}" stroke="${ink}" stroke-width="2"/><rect x="${x0+a*k}" y="${y0+(c.H-c.oh)*k}" width="${(b-a)*k}" height="${c.oh*k}" fill="var(--y)" stroke="#111" stroke-width="1.5"/>`});
+  cx.forEach(X=>{o+=`<line x1="${x0+X*k}" y1="${y0-6}" x2="${x0+X*k}" y2="${y0+h+6}" stroke="${ink}" stroke-width="1" stroke-dasharray="8 3"/><circle cx="${x0+X*k}" cy="${y0-12}" r="5" fill="var(--y)" stroke="#111" stroke-width="1.5"/>`});
+  o+=`<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="${ink}" stroke-width="5"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="${ink}" stroke-width="5"/>`;
+  let o2=0;c.sg.forEach((v,j)=>{o+=`<text x="${x0+(o2+v/2)*k}" y="${y0+h+24}" text-anchor="middle" font-size="13" fill="${ink}">${c.co?'ABCD'[j]+' ':''}${f(v,2)} m</text>`;o2+=v});
+  o+=`<text x="${x0-10}" y="${y0+h/2}" text-anchor="middle" font-size="13" fill="${ink}" transform="rotate(-90 ${x0-10} ${y0+h/2})">${f(c.H,2)} m</text>`;
+  o+=`<text x="${x0}" y="${y0-(c.co?22:10)}" font-size="12" fill="var(--mut)">${c.co?'전개 입면 · 노란 점 = 코너 · ':''}점선 = 보드 이음(${esc(r.b)})</text>`;
+  svg.style.color='var(--ink)';svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync()}
+
+/* ---- 계정 동기화 (폰 ↔ PC) · Firebase: users/{uid}/data/cfg, users/{uid}/data/w{벽체id} ---- */
+const FB=window.LGS&&window.LGS.fb,MKEY='lgs-calc-sync-v1';
+let UID=null,EMAIL='',unsub=null,ready=false,remoteNow={},sent={},inflight=new Set(),timer=null,failed=false;
+const stat=(t,c)=>{const e=$('sync');e.textContent=t;e.className='sync '+(FB?'act ':'')+(c||'')};
+const clone=o=>JSON.parse(JSON.stringify(o));
+// Firestore는 필드 순서를 보존하지 않으므로 키를 정렬해 비교한다
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(y=>[y,x[y]])):x);
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const putJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// 마지막으로 서버와 일치한 상태. 앱을 껐다 켜도 남겨 두어야 오프라인에서 고친 내용을 구분할 수 있다
+const saveMeta=()=>{if(UID&&ready)putJ(MKEY,{uid:UID,sent})};
+function desired(){const m={cfg:{kind:'cfg',set:clone(S.set),price:clone(S.price||{})}};S.rows.forEach((r,i)=>{m['w'+r.id]={kind:'wall',ord:i,r:clone(r)}});return m}
+function dirty(k,d){d=d||desired();return inflight.has(k)||(k in d?canon(d[k])!==sent[k]:k in sent)}
+function sync(ms){if(!ready)return;clearTimeout(timer);timer=setTimeout(flush,ms||700)}
+function idle(){
+  if(!ready||inflight.size)return;
+  if(failed){sync(15000);return}
+  const d=desired();
+  if(Object.keys(d).some(k=>dirty(k,d))||Object.keys(sent).some(k=>dirty(k,d)))sync();else stat('폰 · PC 동기화됨','ok');
+}
+function flush(){
+  if(!ready)return;
+  const d=desired(),uid=UID;let n=0;failed=false;
+  const run=(k,p,ok)=>{n++;inflight.add(k);
+    p.then(()=>{if(uid===UID){ok();saveMeta()}}).catch(()=>{if(uid===UID){failed=true;stat('저장 실패 · 이 기기에만 저장됨','bad')}})
+     .finally(()=>{if(uid!==UID)return;inflight.delete(k);if(!inflight.size){reconcile();idle()}})};
+  for(const k in d){const j=canon(d[k]);if(sent[k]!==j&&!inflight.has(k))run(k,FB.set(uid,k,d[k]),()=>{sent[k]=j})}
+  for(const k in sent)if(!(k in d)&&!inflight.has(k))run(k,FB.del(uid,k),()=>{delete sent[k]});
+  if(n)navigator.onLine?stat('저장 중…','wait'):stat('오프라인 · 연결되면 동기화','wait');else idle();
+}
+// 이 기기에서 고치지 않은 문서만 서버 값으로 바꾼다
+function reconcile(){
+  const remote=remoteNow,d=desired(),acc=new Set();
+  for(const k in remote)if(sent[k]!==canon(remote[k])&&!dirty(k,d))acc.add(k);
+  for(const k in sent)if(!(k in remote)&&!dirty(k,d))acc.add(k);
+  acc.forEach(k=>{if(k in remote)sent[k]=canon(remote[k]);else delete sent[k]});
+  if(acc.size)adopt(remote,acc);
+  saveMeta();
+}
+function adopt(remote,acc){
+  const sig=()=>S.rows.map(r=>r.id+r.shape).join(),before=sig(),selId=S.rows[S.sel]?.id;
+  if(remote.cfg&&acc.has('cfg')){S.set=Object.assign({},S.set,remote.cfg.set||{});S.price=Object.assign({},remote.cfg.price||{})}
+  const walls={};S.rows.forEach((r,i)=>walls['w'+r.id]={ord:i,r});
+  acc.forEach(k=>{if(k==='cfg')return;if(remote[k]&&remote[k].kind==='wall')walls[k]={ord:remote[k].ord,r:clone(remote[k].r)};else delete walls[k]});
+  S.rows=Object.keys(walls).sort((a,b)=>walls[a].ord-walls[b].ord||(a<b?-1:1)).map(k=>walls[k].r);
+  load(null);const at=S.rows.findIndex(r=>r.id===selId);
+  S.sel=at>=0?at:Math.max(0,Math.min(S.sel,S.rows.length-1));
+  if(sig()!==before){const a=document.activeElement?.id;renderCards();if(a)$(a)?.focus()}else patchInputs();
+  patchSettings();renderTotals();
+}
+function patchInputs(){
+  document.querySelectorAll('#cards [data-k]').forEach(e=>{if(e===document.activeElement)return;const r=S.rows[+e.dataset.i];if(!r)return;const k=e.dataset.k;
+    const v=k.startsWith('sg')?(r.sg||[])[+k.slice(2)]:r[k];if(e.type==='checkbox')e.checked=!!v;else if(String(e.value)!==String(v??''))e.value=v??''});
+}
+function patchSettings(){
+  document.querySelectorAll('[data-s],[data-p]').forEach(e=>{if(e===document.activeElement)return;const v=e.dataset.s?S.set[e.dataset.s]:S.price[e.dataset.p];if(String(e.value)!==String(v??''))e.value=v??''});
+}
+function detach(){if(unsub)unsub();unsub=null;clearTimeout(timer);ready=false;sent={};remoteNow={};inflight=new Set();failed=false;UID=null;EMAIL=''}
+function firstSnapshot(remote){
+  const m=getJ(MKEY),known=m&&m.uid===UID&&Object.keys(remote).length;
+  if(S.sample){S.rows=[];S.sel=0;S.sample=false;renderCards()}
+  sent=known?m.sent||{}:{};
+  // 이 기기에서 처음 연결하는 문서가 서버에도 있으면 서버 값을 따른다. 서버에 없는 벽체는 올린다
+  const d=desired();for(const k in remote)if(!(k in sent)&&k in d)sent[k]=canon(d[k]);
+  ready=true;
+}
+function onUser(u){
+  if(u&&u.uid===UID)return;
+  detach();
+  if(!u){stat('로그인하면 폰 · PC 동기화');return}
+  const m=getJ(MKEY);
+  if(m&&m.uid!==u.uid){ // 다른 계정의 벽체가 섞이지 않게 계정별로 보관
+    putJ(KEY+':'+m.uid,{S,m});const b=getJ(KEY+':'+u.uid);
+    S.rows=[];S.price={};SETS.forEach(([k,,v])=>S.set[k]=v);S.sel=0;S.sample=false;
+    if(b){load(b.S);putJ(MKEY,b.m)}else localStorage.removeItem(MKEY);
+    renderSettings();renderPrices();renderCards();renderTotals();
+  }
+  UID=u.uid;EMAIL=u.email;stat('연결 중…','wait');
+  const slow=setTimeout(()=>{if(!ready&&UID===u.uid)stat('연결 지연 · 이 기기에만 저장 중','bad')},10000);
+  unsub=FB.watch(u.uid,(remote,fromCache)=>{
+    if(!ready&&fromCache)return;
+    remoteNow=remote;
+    if(!ready){clearTimeout(slow);firstSnapshot(remote)}
+    reconcile();
+    if(!inflight.size)idle();
+  },()=>{clearTimeout(slow);stat('동기화 오류 · 이 기기에만 저장 중','bad')});
+}
+function connect(){
+  if(!FB)return;
+  const e=$('sync');e.setAttribute('role','button');e.tabIndex=0;stat('연결 중…','wait');
+  e.onclick=async()=>{
+    if(UID){if(confirm(EMAIL+' 계정에서 로그아웃할까요?\n이 기기에 저장된 내용은 그대로 남습니다.'))FB.logout();return}
+    stat('로그인 중…','wait');
+    try{await FB.login()}catch(x){console.error(x);stat('로그인 안 됨 · 눌러서 다시 시도','bad')}
+  };
+  e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();e.click()}};
+  addEventListener('online',()=>{if(ready)idle()});
+  addEventListener('offline',()=>{if(UID)stat('오프라인 · 연결되면 동기화','wait')});
+  FB.onUser(onUser);
+}
+function load(d){
+  const def=S.set;
+  if(d&&Array.isArray(d.rows)){S=Object.assign(S,d);S.set=Object.assign({},def,d.set||{});S.price=Object.assign({},d.price||{})}
+  S.price=S.price||{};
+  S.rows.forEach(r=>{r.shape=r.shape||'I';r.sg=r.sg||[num(r.L)||3,3,3,3];r.tj=r.tj??0});
+}
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.s){S.set[t.dataset.s]=t.value;renderTotals();return}
+  if(t.dataset.p){S.price[t.dataset.p]=t.value;renderTotals();return}
+  if(t.dataset.k==null)return;
+  const i=+t.dataset.i,k=t.dataset.k,r=S.rows[i];if(!r)return;
+  if(k.startsWith('sg')){r.sg=r.sg||[3,3,3,3];r.sg[+k.slice(2)]=t.value}
+  else r[k]=k==='ins'?t.checked:(['name','t','b','th','shape'].includes(k))?t.value:(['s','sd','ly'].includes(k)?+t.value:t.value);
+  if(k==='shape'){S.sel=i;renderCards();renderTotals();$('f'+i+'shape')?.focus();return}
+  S.sample=false;$('sampleNote').hidden=true;
+  if(i!==S.sel){S.sel=i;document.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('sel',j===i))}
+  renderTotals();
+});
+document.addEventListener('change',e=>{if(e.target.dataset.k==='ins'||e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+$('cards').addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]'),u=e.target.closest('[data-dup]'),c=e.target.closest('.card');
+  if(d){S.rows.splice(+d.dataset.del,1);S.sel=Math.max(0,Math.min(S.sel,S.rows.length-1));renderCards();renderTotals();return}
+  if(u){const i=+u.dataset.dup;S.rows.splice(i+1,0,newRow(Object.assign({},S.rows[i],{id:undefined,name:S.rows[i].name+' (복제)'})));S.rows[i+1].id=rid();S.sel=i+1;renderCards();renderTotals();return}
+  if(c&&+c.dataset.c!==S.sel){S.sel=+c.dataset.c;document.querySelectorAll('.card').forEach((x,j)=>x.classList.toggle('sel',j===S.sel));draw();save()}
+});
+$('add').onclick=()=>{S.rows.push(newRow({name:'벽체 '+(S.rows.length+1)}));S.sel=S.rows.length-1;S.sample=false;renderCards();renderTotals();$('f'+S.sel+'name')?.focus()};
+$('sample').onclick=()=>{S.rows=SAMPLE();S.sel=0;S.sample=true;renderCards();renderTotals()};
+$('clear').onclick=()=>{S.rows=[];S.sel=0;S.sample=false;renderCards();renderTotals()};
+$('copy').onclick=async()=>{
+  const g=group();
+  const H=['벽체','형태','구간(m)','스터드규격','간격(mm)','총길이(m)','높이(m)','코너','T자','면수','겹수','순면적(m2)','보드시공면적(m2)','스터드(본)','스터드(m)','런너(m)','런너(본)','보드','보드(매)','피스(개)','타정(개)','코너비드(m)','단열재(m2)','자재비(원)','노무비(원)','실행금액(원)','m2당 실행단가(원)'];
+  const L=[H.join('\t')];
+  S.rows.forEach(r=>{const c=calc(r),p=cost(r,c);L.push([r.name,(SHAPES[r.shape]||SHAPES.I)[0],c.sg.join('+'),r.t,r.s,c.L.toFixed(2),c.H,c.co,c.tj,r.sd,r.ly,c.A.toFixed(2),c.work.toFixed(2),c.studs,c.studM.toFixed(1),c.runM.toFixed(1),c.runB,`${r.th} ${r.b}`,c.bd,c.sc,c.an,c.cb.toFixed(1),c.ins.toFixed(2),Math.round(p.mat),Math.round(p.lab),Math.round(p.tot),Math.round(p.per)].join('\t'))});
+  L.push('','[자재별 합계]');
+  Object.entries(g.st).forEach(([k,v])=>L.push(['스터드 '+k,v,'본'].join('\t')));
+  Object.entries(g.ru).forEach(([k,v])=>L.push(['런너 '+k,v,'본'].join('\t')));
+  Object.entries(g.bo).forEach(([k,v])=>L.push(['석고보드 '+k,v,'매'].join('\t')));
+  L.push(['피스',g.sc,'개'].join('\t'),['타정',g.an,'개'].join('\t'));
+  if(g.cb)L.push(['코너비드',g.cb.toFixed(1),'m'].join('\t'));
+  if(g.ins)L.push(['단열재',g.ins.toFixed(2),'m2'].join('\t'));
+  L.push('','[실행금액]',['자재비',Math.round(g.mat),'원'].join('\t'),['노무비',Math.round(g.lab),'원'].join('\t'),['총 실행금액',Math.round(g.tot),'원'].join('\t'),['m2당 실행단가',Math.round(g.per),'원'].join('\t'));
+  L.push('',`[기준] 할증 스터드 ${S.set.ls}% / 런너 ${S.set.lr}% / 보드 ${S.set.lb}%, 런너 정척 ${S.set.rl}m, 피스 ${S.set.sc}개/m2·겹, 타정 @${S.set.an}, 코너당 +${S.set.ce}본, T자당 +${S.set.te}본, 부가세 별도`);
+  try{await window.LGS.copy(L.join('\n'));$('copyMsg').textContent='복사됨. 엑셀 A1 셀에 붙여 넣으세요.'}
+  catch(e){$('copyMsg').textContent='복사가 막혀 있습니다. 표를 드래그해서 복사하세요.'}
+};
+
+function start(){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  load(saved);
+  if(!S.rows.length&&!saved){S.rows=SAMPLE();S.sample=true}
+  renderSettings();renderPrices();renderCards();renderTotals();
+  connect();
+}
+start();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 상하부 런너 + 스터드 4본 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#17171A" android:pathData="M30,32h48v7h-48z M30,69h48v7h-48z M32,39h5v30h-5z M45,39h5v30h-5z M58,39h5v30h-5z M71,39h5v30h-5z" />
+</vector>

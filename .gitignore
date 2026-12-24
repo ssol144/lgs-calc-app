@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.firebase/
+*-debug.log
+*.jks
+android/keystore.properties
+*.keystore
+*.p12

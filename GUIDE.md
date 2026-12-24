@@ -1,0 +1,124 @@
+# 경량벽체 물량계산 — 설치·Firebase·빌드·배포 가이드
+
+## 1. 내 PC 준비 (Windows 기준)
+
+`check-env.bat`을 더블클릭하면 설치 여부가 나옵니다.
+
+| 항목 | 필요 버전 | 없을 때 |
+|---|---|---|
+| Node.js | **24 이상** (Capacitor 9 요구) | https://nodejs.org 에서 LTS 설치 |
+| JDK | **21** (17은 Capacitor 9에서 빌드 불가) | Android Studio에 들어 있는 JDK를 쓰면 됨 |
+| Android Studio + SDK 37 | 최신 안정판 | https://developer.android.com/studio 설치 후 첫 실행에서 Standard 선택 |
+
+Android Studio의 JDK를 쓰도록 PowerShell에서 한 번 설정하고 창을 다시 엽니다. 설치된 JDK가 21보다 높아 빌드가 실패하면 JDK 21을 https://adoptium.net 에서 따로 설치해 그 경로로 바꾸세요.
+
+```powershell
+setx JAVA_HOME "C:\Program Files\Android\Android Studio\jbr"
+```
+
+```powershell
+setx ANDROID_HOME "$env:LOCALAPPDATA\Android\Sdk"
+```
+
+프로젝트 폴더에서 한 번 실행합니다.
+
+```powershell
+npm install
+```
+
+## 2. Firebase 프로젝트 만들기
+
+콘솔 메뉴 이름은 바뀔 수 있습니다. 위치가 다르면 같은 이름을 콘솔 검색창에서 찾으세요.
+
+1. https://console.firebase.google.com → **프로젝트 만들기** → 이름 입력(예: lgs-calc). 애널리틱스는 꺼도 됩니다.
+2. **Authentication** → 시작하기 → 로그인 방법 → **Google** 사용 설정 → 지원 이메일 선택 → 저장.
+3. **Firestore Database** → 데이터베이스 만들기 → 위치 **asia-northeast3(서울)** → **프로덕션 모드**. 위치는 나중에 바꿀 수 없습니다.
+4. 프로젝트 설정(톱니바퀴) → 일반 → 내 앱 → **웹(`</>`)** 추가 → 표시되는 `firebaseConfig` 값을 `www/firebase-config.js`에 붙여 넣습니다. 파일 안의 예시 형식을 따르세요.
+5. 같은 화면에서 **Android** 앱 추가
+   - 패키지명: `com.seonyoung.lgscalc`
+   - SHA-1(디버그): `F4:B1:ED:B1:AF:CB:CD:1E:D4:4E:AF:3B:E5:4C:C9:2E:F0:E0:56:1D`
+   - 위 값은 따로 받은 프로젝트 zip의 `android/app/debug.keystore` 기준입니다. 이 파일은 공개 저장소에 없으니, 저장소에서 받았다면 zip에서 복사해 넣으세요.
+   - 릴리스 SHA-1은 4번 단계에서 나온 값을 **디지털 지문 추가**로 더 등록합니다. 빠지면 릴리스 앱에서만 로그인이 실패합니다.
+6. SHA-1을 등록한 **뒤에** `google-services.json`을 내려받아 `android/app/google-services.json`에 넣습니다. 지문을 추가할 때마다 다시 받으세요.
+
+`firebaseConfig`와 `google-services.json`은 비밀번호가 아닙니다. 데이터 보호는 `firestore.rules`가 맡고, 본인 계정 데이터만 읽고 쓰게 되어 있습니다.
+
+### 저장 구조
+
+| 경로 | 내용 |
+|---|---|
+| `users/{uid}/data/cfg` | 산출 기준, 단가 |
+| `users/{uid}/data/w{벽체id}` | 벽체 1개 = 문서 1개 |
+
+Firestore 문서 경로는 짝수 단계여야 해서 `users/{uid}/cfg`는 만들 수 없습니다. 그래서 중간에 `data`가 들어갑니다.
+
+### 동기화 규칙
+
+- 오프라인에서 고친 내용은 앱을 껐다 켜도 남아 있다가 연결되면 올라갑니다.
+- 같은 벽체를 두 기기에서 동시에 고치면 나중에 저장된 쪽이 남습니다.
+- 처음 로그인하면 기기에 있던 벽체는 서버 목록에 합쳐지고, 단가·산출 기준은 서버 값이 있으면 서버 값을 따릅니다.
+
+## 3. 웹 배포 (Firebase Hosting)
+
+```powershell
+npx firebase login
+```
+
+```powershell
+npx firebase use --add
+```
+
+```powershell
+npm run deploy
+```
+
+끝나면 `https://프로젝트ID.web.app` 주소가 나옵니다. 보안 규칙도 함께 배포됩니다. **규칙이 배포되기 전에는 동기화가 되지 않습니다.**
+
+## 4. APK 빌드
+
+디버그:
+
+```powershell
+npm run sync
+```
+
+```powershell
+cd android; .\gradlew.bat assembleDebug; cd ..
+```
+
+결과: `android/app/build/outputs/apk/debug/app-debug.apk`
+
+릴리스(서명 포함):
+
+```powershell
+npm run release
+```
+
+1. 처음 실행하면 키스토어를 만들면서 비밀번호를 두 번 묻습니다. 직접 정해 입력하세요.
+2. 이어서 `키스토어 비밀번호:`에 같은 비밀번호를 입력하면 빌드됩니다. 비밀번호는 파일에 저장되지 않습니다.
+3. 결과는 `dist/lgs-calc-release.apk`, 화면에 나온 SHA1은 2-5에 등록합니다. 처음이라면 등록 → `google-services.json` 다시 받기 → `npm run release`를 한 번 더 실행합니다.
+
+> **키스토어 백업 필수**: `C:\Users\사용자\lgscalc-keys\lgscalc-release.jks`
+> 이 파일이나 비밀번호를 잃으면 기존 앱에 업데이트를 설치할 수 없고, 삭제 후 재설치해야 합니다. USB와 클라우드 등 두 곳 이상에 보관하고, 비밀번호는 파일과 따로 적어 두세요.
+
+새 버전을 낼 때는 `android/app/build.gradle`의 `versionCode`를 1씩 올립니다.
+
+## 5. 폰에 설치
+
+**APK 파일로 설치**: 링크나 카카오톡·구글 드라이브로 폰에 받기 → 파일 열기 → "출처를 알 수 없는 앱 설치"를 해당 앱에 허용 → 설치. 삼성 폰에서 막히면 설정 → 보안 및 개인정보 보호 → **보안 위험 자동 차단**을 잠시 끄고 설치 후 다시 켜세요.
+
+**USB + adb**: 설정 → 휴대전화 정보 → 소프트웨어 정보 → 빌드번호 7번 탭 → 개발자 옵션 → USB 디버깅 켜기 → USB 연결 후
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r dist\lgs-calc-release.apk
+```
+
+디버그 APK와 릴리스 APK는 서명이 달라 서로 덮어쓸 수 없습니다. 바꿀 때는 기존 앱을 삭제해야 하고, **삭제하면 그 폰에만 저장된 데이터도 지워집니다.** 먼저 로그인해 동기화하거나 "엑셀용 복사"로 백업하세요.
+
+## 코드 수정 위치
+
+| 파일 | 역할 |
+|---|---|
+| `www/index.html` | 화면, 계산, 동기화 로직 |
+| `src/bridge.js` | 복사·뒤로가기·Firebase 연결. 고친 뒤 `npm run build` |
+| `www/firebase-config.js` | 웹 Firebase 설정값 |
