@@ -42,7 +42,7 @@ header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 .figcap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:15px}
 .figcap b{font-weight:700}
-#fig{width:100%;display:block}
+#fig,#cFig{width:100%;display:block}
 .side{display:grid;gap:12px}
 .tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tot>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
@@ -151,10 +151,10 @@ header{position:sticky;top:0;z-index:4}
 header .wrap{flex-wrap:nowrap;gap:8px;padding-top:8px;padding-bottom:8px}
 .sync{min-height:44px;flex:0 1 auto;max-width:52%;line-height:1.3}
 .sync::before{flex:none}
-#tabs{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
+#tabs{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
 #tabs h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--nav);color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;line-height:1.2}
-#tabs a svg{padding:2px 14px;width:52px;height:28px;border-radius:14px}
+#tabs a svg{padding:2px 12px;width:48px;height:28px;border-radius:14px}
 #tabs a[aria-current]{color:var(--ink);font-weight:700}
 #tabs a[aria-current] svg{background:var(--y);color:var(--yk)}
 #tabs a:focus-visible,.card:focus-visible{outline:3px solid color-mix(in srgb,var(--y) 80%,var(--ink));outline-offset:-3px}
@@ -171,7 +171,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);max-width:420px}
 .seg button{border:0;background:none;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.price h3{margin-top:18px}
+.price h3{margin-top:18px}.set h3{font-size:14px;margin:22px 0 10px}.set h3:first-child{margin-top:0}
 #copyMsg{margin:-4px 0 12px}#copyMsg:empty{display:none}
 .notes{padding:28px 0 0}
 .scroll .name{position:sticky;inset-inline-start:0;background:var(--card);z-index:1;white-space:normal;min-width:92px;max-width:36vw;word-break:keep-all;overflow-wrap:anywhere}
@@ -179,8 +179,8 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .scroll th:first-child{position:sticky;inset-inline-start:0;z-index:2}
 .bk{max-width:760px}
 /* 벽체 목록 · 상세 */
-#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
-#cards>p{grid-column:1/-1}
+#cards,#cCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+#cards>p,#cCards>p{grid-column:1/-1}
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:0;min-height:44px;color:inherit;text-decoration:none}
 .card>b{font-size:17px;overflow-wrap:anywhere}
 .card>span{grid-column:1;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -189,8 +189,8 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .card>strong i{font-size:14px}
 .wbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .wbar button{display:inline-flex;align-items:center;gap:4px;padding:0 14px}
-#wBack{padding-left:8px}
-#wPos{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+#wBack,#cBack{padding-left:8px}
+#wPos,#cPos{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
 .figp{padding:14px 16px;touch-action:pan-y}
 .figcap{flex-wrap:nowrap;align-items:flex-start}
 .figcap b{font-size:17px;overflow-wrap:anywhere}.figcap .muted{display:block}
@@ -206,6 +206,13 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .wcost{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;padding:12px 16px;border-radius:var(--r);background:var(--ink);color:var(--card);font-variant-numeric:tabular-nums}
 .wcost b{font-size:19px}
 #wallRes>p{margin:8px 2px 14px}
+/* 천장 */
+#ceilForm h3{font-size:15px;margin:20px 0 10px}#ceilForm .g3{grid-template-columns:repeat(3,minmax(0,1fr))}#ceilForm .g3 label{white-space:nowrap;letter-spacing:-.04em}
+.lst{margin:8px 0 14px;padding:6px 16px 14px}.lst p{margin:10px 0 0}#ceilRes .warn{margin:0 0 8px}
+.mini th,.mini td{padding:8px 6px;white-space:normal}.mini th{background:none}.mini td:first-child,.mini th:first-child{padding-left:0}.mini td:last-child,.mini th:last-child{padding-right:0;white-space:nowrap}
+.mini small{display:block;font-size:13px;color:var(--mut)}.mini tbody tr:hover td,.mini tfoot td{background:none}.lst .mini tr:last-child td{border-bottom:0}
+.lst .mini td b{font-size:16px}#allBd>p{margin:8px 0 0}
+.secH{font-size:17px;margin:14px 0 0}#v-table .secH{margin:20px 0 8px}#v-table .secH:first-of-type{margin-top:0}.ft .secH{padding:14px 16px 8px;margin:0;position:sticky;left:0;width:fit-content}
 /* 도면 스캔 */
 #scanBtn{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin:0 0 14px;padding:10px 16px;text-align:left}
 #scanBtn svg{width:26px;height:26px}
@@ -272,11 +279,12 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
   #tabs a:hover{background:var(--field)}
   #siteBtn{flex:0 1 420px}header .wrap{justify-content:space-between}
   #v-summary .side{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-  #v-summary .cost{grid-column:1/-1}
+  #v-summary .cost,#v-summary .secH,#allBd{grid-column:1/-1}
 }
 .tot .n{white-space:nowrap}
 @media(max-width:480px){
   .tot>div{padding:14px}.tot .n{font-size:28px}
+  #v-ceils .btns{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
   #v-walls .btns{display:grid;grid-template-columns:repeat(3,auto);width:100%}#v-walls .btns button{padding:0 4px;font-size:14.5px;white-space:nowrap}
 }
 .bk h3{font-size:15px;margin:20px 0 6px}
@@ -290,6 +298,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 <svg hidden><defs>
 <symbol id="i-summary" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></symbol>
 <symbol id="i-walls" viewBox="0 0 24 24"><path d="M3 5h18M3 19h18M5 5v14M10 5v14M15 5v14M19.500 5v14"/></symbol>
+<symbol id="i-ceils" viewBox="0 0 24 24"><path d="M3 4h18M7 4v9M17 4v9M3 13h18M3 19h18M8 13v6M16 13v6"/></symbol>
 <symbol id="i-prices" viewBox="0 0 24 24"><path d="M4 6l3 12 5-12 5 12 3-12M3 11h18"/></symbol>
 <symbol id="i-table" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></symbol>
 <symbol id="i-sites" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></symbol>
@@ -309,6 +318,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
   <h1>경량벽체 물량 산출</h1>
   <a href="#summary"><svg><use href="#i-summary"/></svg>요약</a>
   <a href="#walls"><svg><use href="#i-walls"/></svg>벽체</a>
+  <a href="#ceils"><svg><use href="#i-ceils"/></svg>천장</a>
   <a href="#prices"><svg><use href="#i-prices"/></svg>단가</a>
   <a href="#table"><svg><use href="#i-table"/></svg>산출표</a>
   <a href="#sites"><svg><use href="#i-sites"/></svg>현장</a>
@@ -319,8 +329,13 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
   <div class="bar"><h2 id="totTitle">전체 합계</h2><button class="ic" data-full="summary" aria-label="요약 전체 화면"><svg><use href="#i-full"/></svg></button></div>
   <div class="side">
     <div class="cost" id="cost"></div>
-    <div class="tot" id="tot"></div>
-    <div class="sub panel" id="subTot"></div>
+    <div class="panel" id="allBd" data-ceil hidden></div>
+    <h2 class="secH" id="wSumH" hidden></h2>
+    <div class="tot" id="tot" data-wall></div>
+    <div class="sub panel" id="subTot" data-wall></div>
+    <h2 class="secH" id="cSumH" data-ceil hidden></h2>
+    <div class="tot" id="cTot" data-ceil hidden></div>
+    <div class="sub panel" id="cSub" data-ceil hidden></div>
   </div>
 </div></section>
 
@@ -349,12 +364,34 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
   <div class="panel" id="wallForm"></div>
 </div></section>
 
+<section class="view" id="v-ceils" hidden><div class="wrap">
+  <div class="bar">
+    <h2>천장 목록</h2>
+    <div class="btns">
+      <button class="pri" id="cAdd">+ 천장 추가</button>
+      <button id="cClear">전체 비우기</button>
+    </div>
+  </div>
+  <div id="cCards"></div>
+</div></section>
+
+<section class="view" id="v-ceil" hidden><div class="wrap">
+  <div class="wbar"><button id="cBack"><svg><use href="#i-prev"/></svg>목록</button><span id="cPos" aria-live="polite"></span><button id="cDup">복제</button><button id="cDel">삭제</button></div>
+  <div class="panel figp">
+    <div class="figcap"><div><b id="cFigName"></b><span class="muted" id="cFigDim"></span></div><button class="ic" data-full="cfig" aria-label="천장 평면 전체 화면"><svg><use href="#i-full"/></svg></button></div>
+    <svg id="cFig" role="img" aria-label="이 천장의 평면도"></svg>
+  </div>
+  <div class="wnav"><button id="cPrev"><svg><use href="#i-prev"/></svg>이전 천장</button><button id="cNext">다음 천장<svg><use href="#i-next"/></svg></button></div>
+  <div id="ceilRes"></div>
+  <div class="panel" id="ceilForm"></div>
+</div></section>
+
 <section class="view" id="v-prices" hidden><div class="wrap">
   <div class="seg" role="group" aria-label="보기 선택"><button data-seg="price">단가 입력</button><button data-seg="set">산출 기준</button></div>
   <div data-pane="price">
     <div class="bar"><h2>단가 입력</h2><button class="ic" data-full="prices" aria-label="단가표 전체 화면"><svg><use href="#i-full"/></svg></button></div>
     <div class="panel price">
-    <p class="muted" style="margin:0 0 4px">거래처 견적 단가를 넣으면 벽체별 실행금액과 m²당 실행단가가 계산됩니다. 비워 두면 0원으로 계산합니다. 부가세 별도 기준으로 넣으세요.</p>
+    <p class="muted" style="margin:0 0 4px">거래처 견적 단가를 넣으면 벽체·천장별 실행금액과 m²당 실행단가가 계산됩니다. 비워 두면 0원으로 계산합니다. 부가세 별도 기준으로 넣으세요.</p>
     <button id="priceBtn" style="margin:8px 0 14px">다른 현장 단가 불러오기</button>
     <div id="prices"></div>
     </div>
@@ -362,7 +399,8 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
   <div data-pane="set" hidden>
     <div class="bar"><h2>산출 기준</h2></div>
     <div class="panel set">
-    <div class="g" id="settings"></div>
+    <h3>벽체</h3><div class="g" id="settings"></div>
+    <h3>천장</h3><div class="g" id="cSettings"></div>
     <p class="muted" style="margin:12px 0 0">할증률과 피스 수량은 회사 기준이나 적용하는 표준품셈 연도에 맞게 바꿔 쓰세요. 기본값은 실무에서 흔히 쓰는 수준의 가정값이며, 품셈 원문으로 확인한 값은 아닙니다.</p>
     </div>
   </div>
@@ -370,11 +408,14 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 
 <section class="view" id="v-table" hidden><div class="wrap">
   <div class="bar">
-    <h2>벽체별 산출표</h2>
+    <h2>산출표</h2>
     <div class="btns"><button class="pri" id="copy">엑셀용 복사</button><button class="ic" data-full="table" aria-label="산출표 전체 화면"><svg><use href="#i-full"/></svg></button></div>
   </div>
   <p id="copyMsg" aria-live="polite"></p>
-  <div class="tw scroll"><table id="tbl"></table></div>
+  <h3 class="secH" data-wall>벽체</h3>
+  <div class="tw scroll" data-wall><table id="tbl"></table></div>
+  <h3 class="secH" data-ceil hidden>천장</h3>
+  <div class="tw scroll" data-ceil hidden><table id="cTbl"></table></div>
   <div class="notes">
   <h2>산출 방식</h2>
   <ul>
@@ -385,6 +426,18 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
     <li><b>석고보드</b>: (벽 면적 − 개구부 면적) × 면수 × 겹수 × (1 + 할증) ÷ 보드 1장 면적 → 올림.</li>
     <li><b>피스</b>: 보드 시공 면적(면수 × 겹수 포함) × m²당 피스 수. <b>타정</b>: 상하부 런너 각각 ⌈길이 ÷ 간격⌉ + 1.</li>
     <li>구간 길이는 벽 중심선 기준으로 넣으세요. 코너에서 안쪽·바깥쪽 면의 길이 차이(벽 두께만큼)는 무시합니다. 천장 속 연장, 차음·내화 구조의 별도 상세는 반영하지 않았습니다.</li>
+  </ul>
+  <h2 style="margin-top:24px">천장 산출 방식</h2>
+  <ul>
+    <li><b>캐링채널</b>: 줄 수 = ⌈세로 ÷ 캐링 간격⌉ + 1, 길이 = 줄 수 × 가로. <b>M-bar</b>: 줄 수 = ⌈가로 ÷ M-bar 간격⌉ + 1, 길이 = 줄 수 × 세로. 주문 본수 = ⌈길이 × (1 + 천장틀 할증) ÷ 정척⌉.</li>
+    <li><b>달대</b>(인서트·달대볼트·행거 1조): 캐링 줄 수 × (⌈가로 ÷ 달대 간격⌉ + 1). 볼트 길이는 천장 속 높이로 봅니다. <b>클립</b>: 캐링 줄 수 × M-bar 줄 수. <b>조인트</b>: 줄마다 ⌈줄 길이 ÷ 정척⌉ − 1. 부속에는 할증을 넣지 않습니다.</li>
+    <li><b>몰딩</b>: 둘레 × (1 + 천장틀 할증) ÷ 정척 → 올림.</li>
+    <li><b>천장 석고보드</b>: (면적 − 점검구·등기구 + 단차 높이 × 단차 둘레) × 겹수 × (1 + 보드 할증) ÷ 보드 1장 면적 → 올림. 피스 = 보드 시공 면적(겹수 포함) × m²당 개수. 개구부 둘레 보강재는 넣지 않았습니다.</li>
+    <li><b>단차(우물천장)</b>: 수직면 1면에 보드를 붙이고, 런너는 상하 2줄(단차 둘레 × 2 ÷ 런너 정척), 스터드는 ⌈단차 둘레 ÷ 단차 스터드 간격⌉ + 1본(길이 = 단차 높이)으로 봅니다. 둘 다 천장틀 할증을 넣고 벽체 스터드·런너 단가를 씁니다.</li>
+    <li><b>T-bar(텍스)</b>: 주부재는 M-bar와 같은 식에 격자 크기를 간격으로 쓰고, 부부재는 (⌈세로 ÷ 격자⌉ + 1)줄 × 가로를 더합니다. 평면은 석고보드 대신 텍스(면적 − 개구부, 보드 할증 적용)로 세고 피스는 넣지 않습니다.</li>
+    <li><b>직접 입력(비정형)</b>: 면적이 같은 정사각형으로 바꿔 천장틀을 계산하는 추정값입니다. 길쭉하거나 꺾인 실은 실제와 차이가 나므로 직사각형 여러 개로 나눠 넣는 편이 정확합니다.</li>
+    <li><b>천장 실행금액</b>: 캐링·M-bar·몰딩 = 본수 × 정척 × 원/m, 부속 = 개수 × 원/개. 노무비 = (천장 면적 + 단차 수직면) × 천장틀 설치 단가 + 보드(텍스) 시공 면적 × 보드 붙임 단가. m²당 실행단가 = 실행금액 ÷ 천장 면적(개구부를 빼지 않은 평면 면적).</li>
+    <li>천장의 간격·정척·할증·피스 기본값은 회사 기준을 확인하기 전의 가정값입니다. 단가 탭 → 산출 기준에서 바꾸세요.</li>
   </ul>
   </div>
 </div></section>
@@ -429,7 +482,7 @@ const SAMPLE=()=>[
   newRow({name:'창고 칸막이',shape:'U',sg:[1.8,3.4,1.8,3],H:2.4,t:'C-50',s:300,sd:1,ly:1,b:'900×1800',th:'9.5T',n:1,w:0.8,h:2.0})
 ];
 const segs=r=>r.shape&&r.shape!=='I'?(r.sg||[]).slice(0,SHAPES[r.shape][1]).map(x=>num(x)):[num(r.L)];
-let S={set:{},price:{},rows:[],sel:0,sample:false};
+let S={set:{},price:{},rows:[],sel:0,ceilings:[],csel:0,sample:false};
 const PR=[...TYPES.map(t=>['s_'+t,`스터드 ${t} (원/m)`]),...TYPES.map(t=>['r_'+t,`런너 ${t} (원/m)`]),
   ...THK.flatMap(th=>Object.keys(BOARDS).map(b=>[`b_${th} ${b}`,`석고보드 ${th} ${b} (원/매)`])),
   ['pc','피스 (원/개)'],['an','타정 (원/개)'],['cb','코너비드 (원/m)'],['in','단열재 (원/m²)'],
@@ -473,13 +526,14 @@ function field(i,k,lab,type,opts){
 function renderList(){
   $('cards').innerHTML=S.rows.length?S.rows.map(r=>{const c=calc(r);return `<a class="card" href="#wall-${esc(r.id)}"><b>${esc(r.name)}</b><span>${(SHAPES[r.shape]||SHAPES.I)[0]} · ${f(c.L,2)} × ${f(c.H,2)} m</span><strong>${f(c.bd)}<i>매</i></strong></a>`}).join(''):'<p class="muted">벽체가 없습니다. “+ 벽체 추가”로 시작하세요.</p>';
 }
-function renderCards(){renderList();renderWall();$('sampleNote').hidden=!S.sample}
+function renderCards(){renderList();renderWall();renderCeilList();renderCeil();$('sampleNote').hidden=!S.sample}
 function renderSettings(){
   $('settings').innerHTML=SETS.map(([k,lab])=>`<div><label for="s_${k}">${lab}</label><input id="s_${k}" data-s="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(S.set[k])}"></div>`).join('');
+  $('cSettings').innerHTML=CSETS.map(([k,lab])=>`<div><label for="s_${k}">${lab}</label><input id="s_${k}" data-s="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(S.set[k])}"></div>`).join('');
 }
 
 function renderPrices(){
-  const sec=[['스터드',k=>k.startsWith('s_')],['런너',k=>k.startsWith('r_')],['석고보드',k=>k.startsWith('b_')],['부자재 · 노무비',k=>!/^[srb]_/.test(k)]];
+  const sec=[['스터드',k=>k.startsWith('s_')],['런너',k=>k.startsWith('r_')],['석고보드',k=>k.startsWith('b_')],['부자재 · 노무비',k=>!/^[srbc]_/.test(k)],['천장',k=>k.startsWith('c_')]];
   $('prices').innerHTML=sec.map(([h,fn])=>`<h3>${h}</h3><div class="g">${PR.filter(([k])=>fn(k)).map(([k,lab],j)=>`<div><label for="p_${k.replace(/\W/g,'_')}">${lab}</label><input id="p_${k.replace(/\W/g,'_')}" data-p="${esc(k)}" type="number" inputmode="numeric" step="any" min="0" placeholder="0" value="${esc(S.price[k]??'')}"></div>`).join('')}</div>`).join('');
 }
 function group(){
@@ -512,7 +566,7 @@ function renderTotals(){
   $('subTot').innerHTML=S.rows.length?`<div><b>스터드</b><ul>${li(g.st,'본')}</ul></div><div><b>런너</b><ul>${li(g.ru,'본')}</ul></div><div><b>석고보드</b><ul>${li(g.bo,'매')}</ul></div>
     <p class="muted" style="grid-column:1/-1;margin:0">타정 ${f(g.an)}개 · 벽 순면적 ${f(g.A,2)}m² · 보드 시공면적 ${f(g.work,2)}m²${g.cb?` · 코너비드 ${f(g.cb,1)}m`:''}${g.ins?` · 단열재 ${f(g.ins,2)}m²`:''}</p>`:'';
   $('tbl').innerHTML=tableHTML(g);
-  renderList();renderWallRes();draw();save();
+  renderSum(g);renderList();renderWallRes();draw();renderCeilList();renderCeilRes();drawCeil();save();
 }
 
 const svg=$('fig');
@@ -569,6 +623,149 @@ function figure(r,W,H){
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
+/* ==== 경량철골 천장: 벽체 계산(calc·cost)과 별도로 계산한다 ==== */
+// 천장 산출 기준. 기본값은 회사 기준을 확인하기 전의 가정값
+const CSETS=[['c_cg','캐링채널 간격 (mm)',900],['c_hg','달대 간격 (mm)',900],['c_mg','M-bar 간격 (mm)',300],['c_tg','T-bar 격자·텍스 크기 (mm)',600],
+  ['c_cl','캐링채널 정척 (m)',3.6],['c_ml','M-bar·T-bar 정척 (m)',3.6],['c_wl','몰딩 정척 (m)',2.4],
+  ['c_fw','천장틀 할증 (%)',5],['c_bw','천장 보드 할증 (%)',5],['c_sc','천장 피스 (개/m²·겹)',18],['c_sg','단차 스터드 간격 (mm)',450]];
+CSETS.forEach(([k,,v])=>S.set[k]=v);
+const ALLSETS=[...SETS,...CSETS];
+PR.push(['c_cc','캐링채널 (원/m)'],['c_mb','M-bar (원/m)'],['c_tb','T-bar (원/m)'],['c_cl','클립 (원/개)'],['c_hg','행거 (원/개)'],['c_is','인서트 (원/개)'],['c_bt','달대볼트 (원/개)'],['c_jt','조인트 (원/개)'],
+  ['c_ml','몰딩 (원/m)'],['c_tx','텍스 (원/매)'],['c_l1','천장틀 설치 노무비 (원/m²)'],['c_l2','천장 보드 붙임 노무비 (원/m²·겹)']);
+const newCeil=o=>Object.assign({id:rid(),name:'천장',shape:'R',w:4,d:3,area:12,peri:14,ph:0.5,sys:'M',th:'9.5T',b:'900×1800',ly:1,mold:true,an:0,aw:0.45,ah:0.45,ln:0,lw:0.6,lh:0.6,st:false,sh:0.2,sl:10,t:'C-50'},o||{});
+function calcCeil(r){
+  const st=S.set,up=x=>Math.ceil(x-1e-9),v=k=>num(st[k])||DEF[k],pc=k=>1+num(st[k])/100;
+  const est=r.shape==='F',T=r.sys==='T',ly=num(r.ly)||1;
+  const A=est?num(r.area):num(r.w)*num(r.d),w=est?Math.sqrt(A):num(r.w),d=est?w:num(r.d),P=est?num(r.peri):2*(w+d),on=A>0;
+  const cg=v('c_cg')/1000,hg=v('c_hg')/1000,mg=v(T?'c_tg':'c_mg')/1000,cl=v('c_cl'),ml=v('c_ml'),wl=v('c_wl'),fw=pc('c_fw'),bw=pc('c_bw');
+  const cN=on?up(d/cg)+1:0,cM=cN*w;            // 캐링채널: 가로 방향
+  const mN=on?up(w/mg)+1:0,mM=mN*d;            // M-bar(또는 T-bar 주부재): 세로 방향
+  const xN=on&&T?up(d/mg)+1:0,xM=xN*w;         // T-bar 부부재: 가로 방향
+  const hN=on?up(w/hg)+1:0,hang=cN*hN,clip=cN*mN;
+  const jc=cN*Math.max(0,up(w/cl)-1),jm=mN*Math.max(0,up(d/ml)-1);
+  const cB=up(cM*fw/cl),mB=up((mM+xM)*fw/ml),wM=r.mold&&on?P:0,wB=up(wM*fw/wl);
+  const an=Math.floor(num(r.an)),ln=Math.floor(num(r.ln)),op=Math.min(A,an*num(r.aw)*num(r.ah)+ln*num(r.lw)*num(r.lh)),net=A-op;
+  const sH=r.st&&on?num(r.sh):0,sL=r.st&&on?num(r.sl):0,sA=sH*sL;
+  const sN=sA>0?up((up(sL/(v('c_sg')/1000))+1)*fw):0,rl=num(st.rl)||3,sR=sA>0?up(2*sL*fw/rl):0;
+  const work=((T?0:net)+sA)*ly,[bx,by]=BOARDS[r.b]||[0.9,1.8],bd=up(work*bw/(bx*by)),sc=Math.ceil(work*num(st.c_sc)-1e-9);
+  const tx=T?up(net*bw/(mg*mg)):0;
+  return {est,T,A,w,d,P,cg,hg,mg,cN,cM,cB,mN,mM,mB,xN,xM,hN,hang,bolt:hang*num(r.ph),clip,jc,jm,wM,wB,an,ln,op,net,sH,sL,sA,sN,sR,work,bd,bd0:work/(bx*by),sc,tx,txA:T?net:0};
+}
+function costCeil(r,c){
+  const P=k=>num(S.price[k]),st=S.set,cl=num(st.c_cl)||DEF.c_cl,ml=num(st.c_ml)||DEF.c_ml,wl=num(st.c_wl)||DEF.c_wl,rl=num(st.rl)||3;
+  const m={frame:c.cB*cl*P('c_cc')+c.mB*ml*P(c.T?'c_tb':'c_mb'),part:c.clip*P('c_cl')+c.hang*(P('c_hg')+P('c_is')+P('c_bt'))+(c.jc+c.jm)*P('c_jt'),
+    mold:c.wB*wl*P('c_ml'),bd:c.bd*P(`b_${r.th} ${r.b}`)+c.tx*P('c_tx'),step:c.sN*c.sH*P('s_'+r.t)+c.sR*rl*P('r_'+r.t),etc:c.sc*P('pc')};
+  const mat=m.frame+m.part+m.mold+m.bd+m.step+m.etc,lab=(c.A+c.sA)*P('c_l1')+(c.work+c.txA)*P('c_l2');
+  return Object.assign(m,{mat,lab,tot:mat+lab,per:c.A>0?(mat+lab)/c.A:0});
+}
+const plus=(o,k,v)=>{if(v)o[k]=(o[k]||0)+v};
+function cgroup(){
+  const g={bo:{},st:{},ru:{},bolt:{},cM:0,cB:0,mM:0,mB:0,tM:0,tB:0,hang:0,clip:0,joint:0,wM:0,wB:0,sc:0,tx:0,A:0,work:0,mat:0,lab:0};
+  S.ceilings.forEach(r=>{const c=calcCeil(r),p=costCeil(r,c);
+    plus(g.bo,`${r.th} ${r.b}`,c.bd);plus(g.st,`${r.t} · L=${f(c.sH,2)}m`,c.sN);plus(g.ru,r.t,c.sR);plus(g.bolt,`L=${f(num(r.ph),2)}m`,c.hang);
+    g.cM+=c.cM;g.cB+=c.cB;if(c.T){g.tM+=c.mM+c.xM;g.tB+=c.mB}else{g.mM+=c.mM;g.mB+=c.mB}
+    g.hang+=c.hang;g.clip+=c.clip;g.joint+=c.jc+c.jm;g.wM+=c.wM;g.wB+=c.wB;g.sc+=c.sc;g.tx+=c.tx;g.A+=c.A;g.work+=c.work;g.mat+=p.mat;g.lab+=p.lab});
+  g.tot=g.mat+g.lab;g.per=g.A>0?g.tot/g.A:0;return g;
+}
+const merge=(a,b)=>{const o=Object.assign({},a);for(const k in b)o[k]=(o[k]||0)+b[k];return o};
+const ceilDim=(r,c)=>c.est?`추정 · ${f(c.A,2)} m²`:`${f(c.w,2)} × ${f(c.d,2)} m`;
+const sysName=r=>r.sys==='T'?'T-bar':'M-bar';
+const CH=['천장','형태','방식','면적 m²','둘레 m','천장 속 m','캐링 줄','캐링 m','캐링 본','M/T-bar 줄','M/T-bar m','M/T-bar 본','달대 개','클립 개','조인트 개','몰딩 m','몰딩 본','개구부 m²','단차 m²','단차 스터드 본','단차 런너 본','보드','보드 매','텍스 매','피스','자재비','노무비','실행금액','m²당 단가'];
+// 화면 표와 엑셀 복사가 같은 값을 쓴다. n(값, 소수 자릿수)이 숫자 표기를 정한다
+const ceilRow=(r,n)=>{const c=calcCeil(r),p=costCeil(r,c);return [r.name,c.est?'직접 입력(추정)':`${n(c.w,2)}×${n(c.d,2)}`,sysName(r),n(c.A,2),n(c.P,2),n(num(r.ph),2),n(c.cN),n(c.cM,1),n(c.cB),c.xN?`${n(c.mN)}+${n(c.xN)}`:n(c.mN),n(c.mM+c.xM,1),n(c.mB),n(c.hang),n(c.clip),n(c.jc+c.jm),n(c.wM,1),n(c.wB),n(c.op,2),n(c.sA,2),n(c.sN),n(c.sR),c.bd?`${r.th} ${r.b}`:'-',n(c.bd),n(c.tx),n(c.sc),n(p.mat),n(p.lab),n(p.tot),n(p.per)]};
+function ceilTable(g){
+  const ft=['합계','','',f(g.A,2),'','','',f(g.cM,1),f(g.cB),'',f(g.mM+g.tM,1),f(g.mB+g.tB),f(g.hang),f(g.clip),f(g.joint),f(g.wM,1),f(g.wB),'','',f(sum(g.st)),f(sum(g.ru)),'',f(sum(g.bo)),f(g.tx),f(g.sc),f(g.mat),f(g.lab),f(g.tot),f(g.per)];
+  const row=(r,t='td')=>`<tr>${r.map((v,j)=>`<${t}${j||t==='th'?'':' class="name"'}>${esc(v)}</${t}>`).join('')}</tr>`;
+  return `<thead>${row(CH,'th')}</thead><tbody>${S.ceilings.map(r=>row(ceilRow(r,f))).join('')}</tbody><tfoot>${row(ft)}</tfoot>`;
+}
+// 요약 탭: 천장이 없으면 벽체 화면을 그대로 두고, 있으면 전체·벽체·천장으로 나눈다
+function renderSum(g){
+  const n=S.ceilings.length,h=cgroup(),li=a=>a.filter(x=>x[1]).map(([k,v,u])=>`<li>${esc(k)}: <b>${v}</b>${u}</li>`).join('');
+  document.querySelectorAll('[data-ceil]').forEach(e=>e.hidden=!n);
+  document.querySelectorAll('[data-wall]').forEach(e=>e.hidden=n&&!S.rows.length);
+  $('wSumH').hidden=!n||!S.rows.length;$('cTbl').innerHTML=n?ceilTable(h):'';
+  if(!n)return;
+  const tot=g.tot+h.tot,bo=merge(g.bo,h.bo);
+  $('totTitle').textContent=`전체 합계 · 벽체 ${S.rows.length}개 · 천장 ${n}개`;
+  if(tot>0)$('cost').innerHTML=`<div class="muted">총 실행금액 (벽체 + 천장, 부가세 별도)</div><div class="big">${f(tot)}원</div>
+    <div class="row"><span>벽체 <b>${f(g.tot)}원</b></span><span>천장 <b>${f(h.tot)}원</b></span><span>자재비 <b>${f(g.mat+h.mat)}</b></span><span>노무비 <b>${f(g.lab+h.lab)}</b></span></div>`;
+  $('allBd').innerHTML=`<b>석고보드 합계 (벽체 + 천장)</b><table class="mini"><thead><tr><th>두께·규격</th><th>벽체</th><th>천장</th><th>합계 (매)</th></tr></thead><tbody>${Object.keys(bo).filter(k=>bo[k]).map(k=>`<tr><td>${esc(k)}</td><td>${f(g.bo[k]||0)}</td><td>${f(h.bo[k]||0)}</td><td><b>${f(bo[k])}</b></td></tr>`).join('')}</tbody><tfoot><tr><td>합계</td><td>${f(sum(g.bo))}</td><td>${f(sum(h.bo))}</td><td>${f(sum(bo))}</td></tr></tfoot></table><p class="muted">피스 합계 ${f(g.sc+h.sc)}개</p>`;
+  $('wSumH').textContent=`벽체 · ${f(g.tot)}원${g.tot?` (m²당 ${f(g.per)}원)`:''}`;$('cSumH').textContent=`천장 · ${f(h.tot)}원${h.tot?` (m²당 ${f(h.per)}원)`:''}`;
+  $('cTot').innerHTML=[h.tx&&!sum(h.bo)?['텍스',h.tx,'매',1]:['석고보드',sum(h.bo),'매',1],['캐링채널',h.cB,'본'],h.tB&&!h.mB?['T-bar',h.tB,'본']:['M-bar',h.mB,'본'],['달대',h.hang,'개']].map(([l,v,u,y])=>`<div${y?' class="hl"':''}><div class="l">${l}</div><div class="n">${f(v)}<span class="u">${u}</span></div></div>`).join('');
+  $('cSub').innerHTML=`<div><b>천장틀</b><ul>${li([['캐링채널',h.cB&&`${f(h.cM,1)}m · ${f(h.cB)}`,'본'],['M-bar',h.mB&&`${f(h.mM,1)}m · ${f(h.mB)}`,'본'],['T-bar',h.tB&&`${f(h.tM,1)}m · ${f(h.tB)}`,'본'],['몰딩',h.wB&&`${f(h.wM,1)}m · ${f(h.wB)}`,'본']])}</ul></div>
+    <div><b>부속</b><ul>${li([['인서트·행거',h.hang&&f(h.hang),'개'],...Object.entries(h.bolt).map(([k,v])=>['달대볼트 '+k,f(v),'개']),['클립',h.clip&&f(h.clip),'개'],['조인트',h.joint&&f(h.joint),'개']])}</ul></div>
+    <div><b>보드</b><ul>${li([...Object.entries(h.bo).map(([k,v])=>[k,f(v),'매']),['텍스',h.tx&&f(h.tx),'매'],['피스',h.sc&&f(h.sc),'개']])}</ul></div>
+    ${sum(h.st)?`<div><b>단차</b><ul>${li([...Object.entries(h.st).map(([k,v])=>['스터드 '+k,f(v),'본']),...Object.entries(h.ru).map(([k,v])=>['런너 '+k,f(v),'본'])])}</ul></div>`:''}
+    <p class="muted" style="grid-column:1/-1;margin:0">천장 면적 ${f(h.A,2)}m² · 보드 시공면적 ${f(h.work,2)}m²</p>`;
+}
+
+const cfield=(r,k,lab,opts)=>opts?`<div><label for="k_${k}">${lab}</label><select id="k_${k}" data-c="${k}">${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${v}"${String(v)===String(r[k])?' selected':''}>${t}</option>`}).join('')}</select></div>`
+  :`<div><label for="k_${k}">${lab}</label><input id="k_${k}" data-c="${k}" type="number" inputmode="decimal" step="any" min="0" value="${esc(r[k])}"></div>`;
+const ccheck=(r,k,lab)=>`<div class="chk"><input type="checkbox" id="k_${k}" data-c="${k}"${r[k]?' checked':''}><label for="k_${k}">${lab}</label></div>`;
+function renderCeilList(){
+  $('cCards').innerHTML=S.ceilings.length?S.ceilings.map(r=>{const c=calcCeil(r),t=c.T;return `<a class="card" href="#ceil-${esc(r.id)}"><b>${esc(r.name)}</b><span>${sysName(r)} · ${ceilDim(r,c)}</span><strong>${f(t?c.tx:c.bd)}<i>${t?'매(텍스)':'매'}</i></strong></a>`}).join(''):'<p class="muted">천장이 없습니다. “+ 천장 추가”로 시작하세요. 실 1개를 천장 1개로 넣습니다.</p>';
+}
+function renderCeil(){
+  const i=S.csel,r=S.ceilings[i];if(!r){$('ceilForm').innerHTML='';return}
+  $('cPos').textContent=`${i+1} / ${S.ceilings.length}`;$('cPrev').disabled=i<1;$('cNext').disabled=i>=S.ceilings.length-1;
+  $('ceilForm').innerHTML=`<div class="fld"><label for="k_name">실명</label><input id="k_name" data-c="name" value="${esc(r.name)}"></div>
+    <div class="g">${cfield(r,'shape','형태',[['R','직사각형'],['F','직접 입력 (면적·둘레)']])}${r.shape==='F'?cfield(r,'area','면적 (m²)')+cfield(r,'peri','둘레 (m)'):cfield(r,'w','가로 (m)')+cfield(r,'d','세로 (m)')}
+    ${cfield(r,'ph','천장 속 높이 (m)')}${cfield(r,'sys','천장틀 방식',[['M','M-bar 시스템'],['T','T-bar (텍스) 시스템']])}${ccheck(r,'mold','몰딩(월앵글)')}</div>
+    <h3>${r.sys==='T'?'단차 수직면 보드 (평면은 텍스)':'석고보드'}</h3><div class="g">${cfield(r,'th','보드 두께',THK)}${cfield(r,'b','보드 규격',Object.keys(BOARDS))}${cfield(r,'ly','겹수',[[1,'1겹'],[2,'2겹']])}</div>
+    <h3>개구부</h3><div class="g g3">${cfield(r,'an','점검구 수 (개)')}${cfield(r,'aw','점검구 가로 (m)')}${cfield(r,'ah','점검구 세로 (m)')}${cfield(r,'ln','등기구 수 (개)')}${cfield(r,'lw','등기구 가로 (m)')}${cfield(r,'lh','등기구 세로 (m)')}</div>
+    <h3>단차(우물천장)</h3><div class="g">${ccheck(r,'st','단차 있음')}${r.st?cfield(r,'sh','단차 높이 (m)')+cfield(r,'sl','단차 둘레 (m)')+cfield(r,'t','단차 스터드·런너 규격',TYPES):''}</div>`;
+}
+function renderCeilRes(){
+  const r=S.ceilings[S.csel];if(!r){$('ceilRes').innerHTML='';return}
+  const c=calcCeil(r),p=costCeil(r,c),B=sysName(r),L=[
+    ['캐링채널',`${f(c.cN)}줄 · ${f(c.cM,1)}m`,`${f(c.cB)}본`],[B,`${c.xN?`주 ${f(c.mN)}줄 + 부 ${f(c.xN)}줄`:`${f(c.mN)}줄`} · ${f(c.mM+c.xM,1)}m`,`${f(c.mB)}본`],
+    ['달대 (인서트·볼트·행거)',`${f(c.cN)}줄 × ${f(c.hN)}개 · 볼트 L=${f(num(r.ph),2)}m`,`${f(c.hang)}개`],['클립',`${f(c.cN)} × ${f(c.mN)}`,`${f(c.clip)}개`],
+    ['조인트',`캐링 ${f(c.jc)} + ${B} ${f(c.jm)}`,`${f(c.jc+c.jm)}개`]];
+  if(r.mold)L.push(['몰딩',`${f(c.wM,1)}m`,`${f(c.wB)}본`]);
+  if(c.T)L.push(['텍스',`${f(c.txA,2)}m²`,`${f(c.tx)}매`]);
+  if(!c.T||c.sA)L.push(['석고보드',`시공 ${f(c.work,2)}m² · 할증 전 ${f(c.bd0,1)}매`,`${f(c.bd)}매`],['피스','',`${f(c.sc)}개`]);
+  if(c.sA)L.push(['단차 스터드',`${r.t} · L=${f(c.sH,2)}m`,`${f(c.sN)}본`],['단차 런너',`${r.t} · ${f(2*c.sL,1)}m`,`${f(c.sR)}본`]);
+  $('ceilRes').innerHTML=`${c.est?'<p class="warn"><b>추정</b> 면적이 같은 정사각형으로 보고 천장틀 수량을 계산했습니다. 몰딩은 입력한 둘레를 씁니다.</p>':''}
+    <div class="wres">${[c.T?['텍스',c.tx,'매',1]:['석고보드',c.bd,'매',1],['캐링채널',c.cB,'본'],[B,c.mB,'본'],['달대',c.hang,'개']].map(([l,n,u,h])=>`<div${h?' class="hl"':''}><span>${l}</span><b>${f(n)}<i>${u}</i></b></div>`).join('')}</div>
+    <div class="wcost"><span>실행금액 <b>${f(p.tot)}원</b></span><span>m²당 <b>${f(p.per)}원</b></span><span>자재비 <b>${f(p.mat)}원</b></span><span>노무비 <b>${f(p.lab)}원</b></span></div>
+    <div class="panel lst"><table class="mini"><tbody>${L.map(([a,b,v])=>`<tr><td>${a}<small>${b}</small></td><td><b>${v}</b></td></tr>`).join('')}</tbody></table>
+    <p class="muted">천장 면적 ${f(c.A,2)}m²${c.op?` − 개구부 ${f(c.op,2)}m²`:''}${c.sA?` + 단차 수직면 ${f(c.sA,2)}m²`:''} · 줄 수와 길이는 할증 전, 본수는 할증 후 정척 기준입니다.</p></div>`;
+}
+const cSvg=$('cFig');
+function drawCeil(){
+  const r=S.ceilings[S.csel],W=cSvg.clientWidth;if(!W)return;
+  if(!r){cSvg.innerHTML='';return}
+  const c=calcCeil(r),g=ceilFigure(r,W);
+  $('cFigName').textContent=r.name;$('cFigDim').textContent=`${ceilDim(r,c)} · ${sysName(r)} @${f(c.mg*1000)}`;
+  cSvg.setAttribute('viewBox',`0 0 ${W} ${g.h}`);cSvg.setAttribute('height',g.h);cSvg.innerHTML=g.html;
+}
+// 천장 평면. 개구부와 단차의 위치는 입력받지 않으므로 개략으로 놓는다
+function ceilFigure(r,W,H){
+  const c=calcCeil(r),msg=t=>({html:`<text x="${W/2}" y="60" text-anchor="middle" font-size="14" fill="var(--mut)">${t}</text>`,h:120});
+  if(!c.A)return msg(c.est?'면적을 입력하면 그려집니다.':'가로와 세로를 입력하면 그려집니다.');
+  if(c.hang>20000||c.mN+c.xN>2000||c.an+c.ln>2000)return msg('수량이 너무 많아 그림을 생략했습니다. 치수를 확인하세요.');
+  const ink='currentColor',padX=34,top=22,bot=78,maxH=H?H-top-bot:Math.min(440,W*.8),k=Math.min((W-padX*2)/c.w,maxH/c.d),w=c.w*k,h=c.d*k,x0=(W-w)/2+4,y0=top,n1=v=>+v.toFixed(2);
+  const at=(len,s,n)=>Array.from({length:n},(_,i)=>Math.min(len,i*s)),X=v=>n1(x0+v*k),Y=v=>n1(y0+v*k);
+  const cy=at(c.d,c.cg,c.cN),mx=at(c.w,c.mg,c.mN),hx=at(c.w,c.hg,c.hN),xy=at(c.d,c.mg,c.xN),dot=Math.max(2,Math.min(8,c.hg*k*.4,c.cg*k*.4));
+  let o=`<rect x="${n1(x0)}" y="${y0}" width="${n1(w)}" height="${n1(h)}" fill="var(--con)" stroke="${ink}" stroke-width="1.5"/>`;
+  o+=`<path class="mbar" d="${mx.map(x=>`M${X(x)} ${y0}V${Y(c.d)}`).join('')}${xy.map(y=>`M${n1(x0)} ${Y(y)}H${X(c.w)}`).join('')}" fill="none" stroke="var(--mut)" stroke-width="${Math.min(1,Math.max(.4,c.mg*k*.15))}"/>`;
+  o+=`<path class="carry" d="${cy.map(y=>`M${n1(x0)} ${Y(y)}H${X(c.w)}`).join('')}" fill="none" stroke="${ink}" stroke-width="${Math.min(3.5,Math.max(1.2,c.cg*k*.12))}"/>`;
+  const put=(n,ow,oh,pos,cls)=>{for(let i=0;i<n;i++){const [a,b]=pos(i),u=Math.min(ow,c.w),v=Math.min(oh,c.d),x=Math.max(0,Math.min(c.w-u,a-u/2)),y=Math.max(0,Math.min(c.d-v,b-v/2));o+=`<rect class="${cls}" x="${X(x)}" y="${Y(y)}" width="${n1(u*k)}" height="${n1(v*k)}" fill="var(--y)" stroke="#111" stroke-width="1.2"/>`}};
+  const lw=num(r.lw),lh=num(r.lh),aw=num(r.aw),ah=num(r.ah),nc=Math.max(1,Math.ceil(Math.sqrt(c.ln*c.w/c.d)-1e-9)),nr=Math.ceil(c.ln/nc);
+  if(lw&&lh)put(c.ln,lw,lh,i=>{const q=Math.floor(i/nc),m=q===nr-1?c.ln-nc*q:nc;return [c.w*(i%nc+.5)/m,c.d*(q+.5)/nr]},'op');
+  if(aw&&ah)put(c.an,aw,ah,i=>[c.w*(i+.5)/c.an*.92+c.w*.04,c.d-ah/2-c.d*.03],'op');
+  if(c.sA){const q=Math.min(.94,c.sL/(2*(c.w+c.d)));o+=`<rect class="stp" x="${X(c.w*(1-q)/2)}" y="${Y(c.d*(1-q)/2)}" width="${n1(w*q)}" height="${n1(h*q)}" fill="none" stroke="light-dark(#b3261e,#ff9a8f)" stroke-width="2.5" stroke-dasharray="8 4"/>`}
+  const dots=cy.map(y=>hx.map(x=>`M${X(x)} ${Y(y)}h0`).join('')).join('');
+  o+=`<path d="${dots}" stroke="var(--card)" stroke-width="${n1(dot+2.5)}" stroke-linecap="round"/><path class="hang" d="${dots}" stroke="light-dark(#1259b8,#8fbfff)" stroke-width="${n1(dot)}" stroke-linecap="round"/>`;
+  const e=c.est?'추정 ':'',yb=y0+h;
+  o+=`<text x="${n1(x0+w/2)}" y="${n1(yb+20)}" text-anchor="middle" font-size="13" fill="${ink}">${e}가로 ${f(c.w,2)} m</text><text x="${n1(x0-14)}" y="${n1(y0+h/2)}" text-anchor="middle" font-size="13" fill="${ink}" transform="rotate(-90 ${n1(x0-14)} ${n1(y0+h/2)})">${e}세로 ${f(c.d,2)} m</text>`;
+  const T=(y,t)=>`<text x="${W/2}" y="${n1(y)}" text-anchor="middle" font-size="${Math.min(12,n1(W/23))}" fill="var(--mut)">${t}</text>`;
+  o+=T(yb+42,`굵은 선 캐링 @${f(c.cg*1000)} · 얇은 선 ${sysName(r)} @${f(c.mg*1000)} · 파란 점 달대`);
+  if(c.op||c.sA)o+=T(yb+60,`${[c.op&&'노란 사각형 개구부',c.sA&&'빨간 점선 단차'].filter(Boolean).join(' · ')} (위치는 개략)`);
+  return {html:o,h:yb+bot-(c.op||c.sA?8:26)};
+}
+new ResizeObserver(drawCeil).observe(cSvg);
+
 /* ==== 저장: 현장(sites) · 이력(hist) · 기타(kv)를 IndexedDB에 보관 ==== */
 const clone=o=>JSON.parse(JSON.stringify(o));
 // 키 순서와 무관하게 내용만 비교하기 위한 문자열 (Firestore는 필드 순서를 보존하지 않는다)
@@ -609,30 +806,38 @@ function cleanRow(x){
   o.name=String(o.name);o.ins=!!o.ins;return o;
 }
 const cleanRows=a=>(Array.isArray(a)?a:[]).map(cleanRow);
+// 천장이 없던 버전의 현장·백업·이력은 빈 배열이 된다
+function cleanCeil(x){
+  x=obj(x);const d=newCeil(),o={};for(const k in d)o[k]=prim(x[k],d[k]);
+  if(!goodId(o.id))o.id=rid();
+  if(o.shape!=='F')o.shape='R';if(o.sys!=='T')o.sys='M';if(!BOARDS[o.b])o.b=d.b;if(!THK.includes(o.th))o.th=d.th;if(!TYPES.includes(o.t))o.t=d.t;
+  o.ly=num(o.ly)>=2?2:1;o.name=String(o.name);o.mold=!!o.mold;o.st=!!o.st;return o;
+}
+const cleanCeils=a=>(Array.isArray(a)?a:[]).map(cleanCeil);
 const cleanSet=s=>{s=flat(s);return Object.fromEntries(Object.keys(DEF).map(k=>[k,s[k]??DEF[k]]))};
 const oneLine=s=>String(s??'').replace(/\s+/g,' ').trim();
 function makeSite(o){
-  const t=Date.now(),s=Object.assign({id:rid(),name:'새 현장',memo:'',created:t,updated:t,set:clone(DEF),price:{},rows:[],ord:{},demo:false},o);
+  const t=Date.now(),s=Object.assign({id:rid(),name:'새 현장',memo:'',created:t,updated:t,set:clone(DEF),price:{},rows:[],ceilings:[],ord:{},demo:false},o);
   s.own=OWN;s.key=siteKey(s.id);return s;
 }
 const putSite=s=>DB.put('sites',s).catch(storeFail);
 function addSite(s){SITES.set(s.id,s);putSite(s);return s}
 function uniqueName(n){const has=x=>[...SITES.values()].some(s=>s.name===x);if(!has(n))return n;let i=2;while(has(`${n} (${i})`))i++;return `${n} (${i})`}
 const recent=()=>[...SITES.values()].sort((a,b)=>b.updated-a.updated);
-const content=()=>canon([S.set,S.price,S.rows]);
-// 벽체별 고정 순서값. 목록 위치를 그대로 쓰면 하나만 지워도 나머지가 모두 '수정됨'이 되어 다른 기기의 삭제와 충돌한다
+const content=()=>canon([S.set,S.price,S.rows,S.ceilings]);
+// 벽체·천장별 고정 순서값. 목록 위치를 그대로 쓰면 하나만 지워도 나머지가 모두 '수정됨'이 되어 다른 기기의 삭제와 충돌한다
 function ords(s){
-  const o=s.ord||{},n={};let prev=null;
-  s.rows.forEach((r,i)=>{let v=o[r.id];
-    if(v==null){const x=s.rows.slice(i+1).find(y=>o[y.id]!=null),hi=x?o[x.id]:null;v=prev==null?(hi==null?0:hi-1):hi==null?prev+1:hi>prev?(prev+hi)/2:prev}
-    n[r.id]=prev=v});
+  const o=s.ord||{},n={};
+  for(const list of [s.rows,s.ceilings]){let prev=null;list.forEach((r,i)=>{let v=o[r.id];
+    if(v==null){const x=list.slice(i+1).find(y=>o[y.id]!=null),hi=x?o[x.id]:null;v=prev==null?(hi==null?0:hi-1):hi==null?prev+1:hi>prev?(prev+hi)/2:prev}
+    n[r.id]=prev=v})}
   return s.ord=n;
 }
 // 화면 상태(S)를 현재 현장에 반영하고 저장한다. 내용이 실제로 바뀐 경우에만 최종 수정일과 이력 타이머가 움직인다
 function save(){
   const s=SITES.get(CUR);if(!s)return;
   const now=content();
-  s.set=S.set;s.price=S.price;s.rows=S.rows;ords(s);
+  s.set=S.set;s.price=S.price;s.rows=S.rows;s.ceilings=S.ceilings;ords(s);
   if(now!==seen){
     seen=now;
     if(!quiet){if(S.rows===lastRows)S.sample=false;s.demo=false;s.updated=Date.now();armAuto();$('sampleNote').hidden=!S.sample}
@@ -642,7 +847,7 @@ function save(){
 }
 function show(id){
   const s=SITES.get(id);CUR=id;clearTimeout(autoT);
-  S.set=s.set;S.price=s.price;S.rows=s.rows;S.sample=!!s.sample;S.sel=0;
+  S.set=s.set;S.price=s.price;S.rows=s.rows;S.ceilings=s.ceilings;S.sample=!!s.sample;S.sel=S.csel=0;
   seen=content();lastRows=S.rows;
   quiet=true;try{renderSettings();renderPrices();renderCards();renderTotals()}finally{quiet=false}
   renderSite();DB.put('kv',{key:'cur:'+OWN,v:id}).catch(()=>{});
@@ -662,21 +867,25 @@ async function removeSite(id){
 }
 // 실제 현장이 생기면 손대지 않은 샘플·빈 현장을 치운다
 function dropDemo(onlyBlank){
-  const l=[...SITES.values()],d=l.filter(s=>s.demo&&(!onlyBlank||!s.rows.length));
+  const l=[...SITES.values()],d=l.filter(s=>s.demo&&(!onlyBlank||!s.rows.length&&!s.ceilings.length));
   if(!d.length||l.every(s=>s.demo))return;
   d.forEach(s=>{SITES.delete(s.id);DB.del('sites',[s.key]).catch(()=>{})});
 }
 // 남은 현장이 없으면 빈 현장을 띄운다. demo인 동안(내용을 입력하기 전)은 서버에 올리지 않는다
 function fallback(){const n=recent()[0]||addSite(makeSite({name:'새 현장',demo:true}));show(n.id);baseline()}
 // 임시로 다른 데이터에 대해 기존 calc·cost·group을 그대로 실행한다
-function withData(d,fn){const o=S;S=Object.assign({},o,{set:Object.assign({},DEF,d.set),price:d.price||{},rows:d.rows||[]});try{return fn()}finally{S=o}}
-const totals=d=>withData(d,()=>{const g=group();return {walls:S.rows.length,stud:sum(g.st),run:sum(g.ru),bd:sum(g.bo),sc:g.sc,cost:g.tot}});
+function withData(d,fn){const o=S;S=Object.assign({},o,{set:Object.assign({},DEF,d.set),price:d.price||{},rows:d.rows||[],ceilings:d.ceilings||[]});try{return fn()}finally{S=o}}
+const totals=d=>withData(d,()=>{const g=group(),h=cgroup();return {walls:S.rows.length,ceils:S.ceilings.length,stud:sum(g.st),run:sum(g.ru),bd:sum(g.bo)+sum(h.bo),sc:g.sc+h.sc,cost:g.tot+h.tot}});
 
 /* ---- 수정 이력 ---- */
 let autoT=null,hq=Promise.resolve();
-const snapNow=()=>clone({set:S.set,price:S.price,rows:S.rows});
+const snapNow=()=>clone({set:S.set,price:S.price,rows:S.rows,ceilings:S.ceilings});
 const nv=x=>f(num(x),2).replace(/\.?0+$/,'')||'0';
 const FIELDS=[['shape','형태',v=>(SHAPES[v]||SHAPES.I)[0]],['L','길이',nv],['H','높이',nv],['tj','T자 접합부',nv],['t','스터드 규격',String],['s','스터드 간격',v=>'@'+v],['sd','마감 면수',v=>v==2?'양면':'단면'],['ly','면당 겹수',v=>v+'겹'],['th','보드 두께',String],['b','보드 규격',String],['n','개구부 수',nv],['w','개구부 폭',nv],['h','개구부 높이',nv],['ins','단열재',v=>v?'포함':'없음']];
+// 천장 항목. 마지막 함수가 거짓이면 그 천장의 계산에 쓰이지 않는 값이라 이력에서 뺀다
+const CFIELDS=[['shape','형태',v=>v==='F'?'직접 입력':'직사각형'],['w','가로',nv,r=>r.shape!=='F'],['d','세로',nv,r=>r.shape!=='F'],['area','면적',nv,r=>r.shape==='F'],['peri','둘레',nv,r=>r.shape==='F'],['ph','천장 속 높이',nv],['sys','천장틀 방식',v=>v==='T'?'T-bar':'M-bar'],
+  ['th','보드 두께',String],['b','보드 규격',String],['ly','겹수',v=>v+'겹'],['mold','몰딩',v=>v?'사용':'없음'],['an','점검구 수',nv],['aw','점검구 가로',nv,r=>num(r.an)],['ah','점검구 세로',nv,r=>num(r.an)],['ln','등기구 수',nv],['lw','등기구 가로',nv,r=>num(r.ln)],['lh','등기구 세로',nv,r=>num(r.ln)],
+  ['st','단차',v=>v?'있음':'없음'],['sh','단차 높이',nv,r=>r.st],['sl','단차 둘레',nv,r=>r.st],['t','단차 스터드 규격',String,r=>r.st]];
 const priceName=k=>{const l=(PR.find(p=>p[0]===k)||[k,k])[1].replace(/ \(원.*$/,'');return /노무비$/.test(l)?l:l+' 단가'};
 // 두 시점의 차이를 사람이 읽는 문장 목록으로 만든다
 function diff(a,b){
@@ -691,7 +900,13 @@ function diff(a,b){
     if(r.shape!=='I'){const x=segs(p),y=segs(r);if(p.shape==='I')out.push(`${r.name} 구간 ${y.map(nv).join('+')}`);else y.forEach((v,j)=>{const u=x[j];if(u==null)out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(v)}`);else if(nv(u)!==nv(v))out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(u)} → ${nv(v)}`)})}
     else if(p.shape!=='I')out.push(`${r.name} 길이 ${nv(r.L)}`);
   });
-  SETS.forEach(([k,lab])=>{const x=nv(a.set[k]),y=nv(b.set[k]);if(x!==y)out.push(`${lab.replace(/ \([^)]*\)$/,'')} ${x} → ${y}`)});
+  const ca=a.ceilings||[],cb=b.ceilings||[],C=new Map(ca.map(r=>[r.id,r])),D=new Set(cb.map(r=>r.id));
+  cb.forEach(r=>{if(!C.has(r.id))out.push('천장 추가: '+r.name)});
+  ca.forEach(r=>{if(!D.has(r.id))out.push('천장 삭제: '+r.name)});
+  cb.forEach(r=>{const p=C.get(r.id);if(!p)return;
+    if(p.name!==r.name)out.push(`천장 이름 ${p.name} → ${r.name}`);
+    CFIELDS.forEach(([k,lab,fm,on])=>{if(on&&!on(r))return;const x=fm(p[k]),y=fm(r[k]);if(on&&!on(p))out.push(`${r.name} ${lab} ${y}`);else if(x!==y)out.push(`${r.name} ${lab} ${x} → ${y}`)})});
+  ALLSETS.forEach(([k,lab])=>{const x=nv(a.set[k]??DEF[k]),y=nv(b.set[k]??DEF[k]);if(x!==y)out.push(`${lab.replace(/ \([^)]*\)$/,'')} ${x} → ${y}`)});
   PR.forEach(([k])=>{const x=nv(a.price[k]),y=nv(b.price[k]);if(x!==y)out.push(`${priceName(k)} ${x} → ${y}`)});
   return out;
 }
@@ -701,7 +916,7 @@ function addHist(s,snap,{star=false,memo='',force=false}={}){
   const job=async()=>{
     const list=await histOf(s),last=list[0],d=last?diff(last.snap,snap):null;
     if(!force&&last&&!d.length)return null;
-    const h={id:rid(),site:s.key,t:Math.max(Date.now(),last?last.t+1:0),star,memo:oneLine(memo),sum:d?(d.length?d:['변경 없음']):[`첫 기록 · 벽체 ${snap.rows.length}개`],tot:totals(snap),snap};
+    const h={id:rid(),site:s.key,t:Math.max(Date.now(),last?last.t+1:0),star,memo:oneLine(memo),sum:d?(d.length?d:['변경 없음']):[`첫 기록 · 벽체 ${snap.rows.length}개${snap.ceilings.length?` · 천장 ${snap.ceilings.length}개`:''}`],tot:totals(snap),snap};
     await DB.put('hist',h);
     const old=[h,...list].filter(x=>!x.star).slice(AUTO_MAX);
     if(old.length)await DB.del('hist',old.map(x=>x.id));
@@ -718,34 +933,34 @@ function checkpoint(memo){
   return addHist(s,snapNow(),{memo:typeof memo==='string'?memo:''});
 }
 // 이력이 하나도 없는 현장은 고치기 전 상태를 첫 기록으로 남겨 둔다
-async function baseline(){const s=SITES.get(CUR);if(!s||s.demo||!s.rows.length)return;const snap=snapNow();if(!(await DB.hist(s.key)).length)await addHist(s,snap)}
+async function baseline(){const s=SITES.get(CUR);if(!s||s.demo||!s.rows.length&&!s.ceilings.length)return;const snap=snapNow();if(!(await DB.hist(s.key)).length)await addHist(s,snap)}
 async function restore(h){
   const s=SITES.get(CUR);if(!s||h.site!==s.key)return;
   await addHist(s,snapNow(),{memo:'복원 전 자동 저장',force:true});
-  S.set=cleanSet(h.snap.set);S.price=flat(h.snap.price);S.rows=cleanRows(h.snap.rows);S.sample=false;S.sel=0;
+  S.set=cleanSet(h.snap.set);S.price=flat(h.snap.price);S.rows=cleanRows(h.snap.rows);S.ceilings=cleanCeils(h.snap.ceilings);S.sample=false;S.sel=S.csel=0;
   renderSettings();renderPrices();renderCards();renderTotals();
   clearTimeout(autoT);
   await addHist(s,snapNow(),{memo:`${when(h.t)} 버전으로 복원`,force:true});
 }
 
 /* ---- 백업 ---- */
-const BK_VER=1;
+const BK_VER=2; // 2: 천장(ceilings) 추가
 async function makeBackup(){
   await checkpoint();
   const sites=[];
   for(const s of SITES.values()){if(s.demo)continue;
-    sites.push({id:s.id,name:s.name,memo:s.memo,created:s.created,updated:s.updated,set:s.set,price:s.price,rows:s.rows,history:(await histOf(s)).map(({t,star,memo,sum,snap})=>({t,star,memo,sum,snap}))})}
+    sites.push({id:s.id,name:s.name,memo:s.memo,created:s.created,updated:s.updated,set:s.set,price:s.price,rows:s.rows,ceilings:s.ceilings,history:(await histOf(s)).map(({t,star,memo,sum,snap})=>({t,star,memo,sum,snap}))})}
   return {app:'lgs-calc',version:BK_VER,exportedAt:new Date().toISOString(),sites};
 }
 // 구조가 바뀌면 BK_VER를 올리고 여기에 {이전버전: 다음 버전으로 바꾸는 함수}를 추가한다
-const BK_UP={};
+const BK_UP={1:d=>Object.assign({},d,{version:2})}; // 천장은 아래 cleanCeils가 빈 배열로 채운다
 function readBackup(text){
   let d;try{d=JSON.parse(text)}catch(e){throw new Error('JSON 파일이 아니거나 내용이 손상되었습니다.')}
   if(!d||d.app!=='lgs-calc'||!Array.isArray(d.sites)||!Number.isInteger(d.version)||d.version<1)throw new Error('이 앱에서 만든 백업 파일이 아닙니다.');
   if(d.version>BK_VER)throw new Error(`더 새로운 버전의 앱에서 만든 백업입니다(백업 버전 ${d.version}). 앱을 업데이트한 뒤 가져오세요.`);
   while(d.version<BK_VER)d=BK_UP[d.version](d);
   const time=x=>Number.isFinite(x)&&x>0&&x<8e15?x:Date.now();
-  const data=x=>({set:cleanSet(obj(x).set),price:flat(obj(x).price),rows:cleanRows(obj(x).rows)});
+  const data=x=>({set:cleanSet(obj(x).set),price:flat(obj(x).price),rows:cleanRows(obj(x).rows),ceilings:cleanCeils(obj(x).ceilings)});
   return d.sites.map(obj).map(x=>Object.assign(data(x),{id:x.id,name:oneLine(x.name)||'이름 없는 현장',memo:oneLine(x.memo),created:time(x.created),updated:time(x.updated),
     history:(Array.isArray(x.history)?x.history:[]).map(obj).map(h=>({t:time(h.t),star:!!h.star,memo:oneLine(h.memo),sum:(Array.isArray(h.sum)?h.sum:[]).map(String),snap:data(h.snap)}))}));
 }
@@ -754,39 +969,43 @@ async function importSites(list,modeOf){
   await checkpoint();let first=null;const orig=new Set(SITES.keys());
   for(let i=0;i<list.length;i++){const x=list[i];
     const same=[...SITES.values()].find(s=>s.name===x.name&&!s.demo),over=same&&orig.delete(same.id)&&modeOf(i)==='over';
-    // 벽체 id는 전체에서 하나뿐이어야 한다. 다른 현장이 쓰고 있으면 이력까지 함께 새 id로 바꾼다
-    const used=new Set([...SITES.values()].filter(s=>!over||s!==same).flatMap(s=>s.rows.map(r=>r.id))),map={};
-    const re=rows=>{const dup=new Set();return rows.map(r=>{let id=map[r.id]||(map[r.id]=used.has(r.id)?rid():r.id);if(dup.has(id))id=rid();dup.add(id);return Object.assign({},r,{id})})};
-    const rows=re(x.rows);let s;
+    // 벽체·천장 id는 전체에서 하나뿐이어야 한다. 다른 현장이 쓰고 있으면 이력까지 함께 새 id로 바꾼다
+    const used=new Set([...SITES.values()].filter(s=>!over||s!==same).flatMap(s=>s.rows.concat(s.ceilings).map(r=>r.id))),map={};
+    const re=x=>{const dup=new Set(),go=l=>l.map(r=>{let id=map[r.id]||(map[r.id]=used.has(r.id)?rid():r.id);if(dup.has(id))id=rid();dup.add(id);return Object.assign({},r,{id})});return {rows:go(x.rows),ceilings:go(x.ceilings)}};
+    const L=re(x);let s;
     if(over){
-      s=same;await addHist(s,clone({set:s.set,price:s.price,rows:s.rows}),{memo:'백업으로 덮어쓰기 전 자동 저장',force:true});
-      Object.assign(s,{memo:x.memo,set:x.set,price:x.price,rows,ord:{},updated:Date.now(),sample:false});
-    }else s=makeSite({id:goodId(x.id)&&!SITES.has(x.id)?x.id:rid(),name:same?uniqueName(x.name+' (사본)'):x.name,memo:x.memo,created:x.created,updated:x.updated,set:x.set,price:x.price,rows});
+      s=same;await addHist(s,clone({set:s.set,price:s.price,rows:s.rows,ceilings:s.ceilings}),{memo:'백업으로 덮어쓰기 전 자동 저장',force:true});
+      Object.assign(s,{memo:x.memo,set:x.set,price:x.price,...L,ord:{},updated:Date.now(),sample:false});
+    }else s=makeSite({id:goodId(x.id)&&!SITES.has(x.id)?x.id:rid(),name:same?uniqueName(x.name+' (사본)'):x.name,memo:x.memo,created:x.created,updated:x.updated,set:x.set,price:x.price,...L});
     addSite(s);first=first||s;
     const have=new Set(over?(await histOf(s)).map(h=>h.t+h.memo):[]);
-    let hs=x.history.map(h=>({id:rid(),site:s.key,t:h.t,star:h.star,memo:h.memo,sum:h.sum,snap:Object.assign({},h.snap,{rows:re(h.snap.rows)})})).filter(h=>!have.has(h.t+h.memo));
+    let hs=x.history.map(h=>({id:rid(),site:s.key,t:h.t,star:h.star,memo:h.memo,sum:h.sum,snap:Object.assign({},h.snap,re(h.snap))})).filter(h=>!have.has(h.t+h.memo));
     hs.forEach(h=>h.tot=totals(h.snap));
     await DB.put('hist',hs);
     const autos=(await histOf(s)).filter(h=>!h.star);if(autos.length>AUTO_MAX)await DB.del('hist',autos.slice(AUTO_MAX).map(h=>h.id));
-    if(over)await addHist(s,clone({set:s.set,price:s.price,rows:s.rows}),{memo:'백업으로 덮어씀'});
+    if(over)await addHist(s,clone({set:s.set,price:s.price,rows:s.rows,ceilings:s.ceilings}),{memo:'백업으로 덮어씀'});
   }
   dropDemo();
   if(first)show(first.id);
   sync();
 }
 
-/* ---- 계정 동기화 (폰 ↔ PC) · Firebase: users/{uid}/v2/ 아래에 p{현장id} 현장정보·단가·산출기준, u{현장id} 최종 수정일, w{벽체id} 벽체. 이력은 동기화하지 않는다 ---- */
+/* ---- 계정 동기화 (폰 ↔ PC) · Firebase: users/{uid}/v2/ 아래에 p{현장id} 현장정보·단가·산출기준, u{현장id} 최종 수정일, w{벽체id} 벽체. 이력은 동기화하지 않는다
+   천장은 users/{uid}/ceil/ 아래에 c{천장id} 천장, q{현장id} 천장 산출기준(기본값과 다를 때만). v1.4 이하 앱은 v2에서 모르는 문서를 지우므로 따로 둔다 ---- */
 const FB=window.LGS&&window.LGS.fb;
 let UID=null,EMAIL='',unsub=null,ready=false,remoteNow={},sent={},inflight=new Set(),timer=null,failed=false;
 const stat=(t,c)=>{const e=$('sync');e.textContent=t;e.className='sync '+(FB?'act ':'')+(c||'')};
 // 마지막으로 서버와 일치한 상태. 앱을 껐다 켜도 남겨 두어야 오프라인에서 고친 내용을 구분할 수 있다
 const saveMeta=()=>{if(UID&&ready)DB.put('kv',{key:'sync:'+UID,v:Object.assign({},sent)}).catch(()=>{})};
-const siteDoc=s=>({kind:'site',name:s.name,memo:s.memo,created:s.created,set:clone(s.set),price:clone(s.price)});
+const part=(set,l)=>Object.fromEntries(l.map(([k])=>[k,set[k]]));
+const siteDoc=s=>({kind:'site',name:s.name,memo:s.memo,created:s.created,set:part(s.set,SETS),price:clone(s.price)});
 function desired(){
   const m={};
   for(const s of SITES.values()){if(s.demo)continue;
     const o=ords(s);m['p'+s.id]=siteDoc(s);m['u'+s.id]={kind:'touch',pid:s.id,t:s.updated};
-    s.rows.forEach(r=>{m['w'+r.id]={kind:'wall',pid:s.id,ord:o[r.id],r:clone(r)}})}
+    s.rows.forEach(r=>{m['w'+r.id]={kind:'wall',pid:s.id,ord:o[r.id],r:clone(r)}});
+    s.ceilings.forEach(r=>{m['c'+r.id]={kind:'ceil',pid:s.id,ord:o[r.id],r:clone(r)}});
+    const q=part(s.set,CSETS);if(canon(q)!==canon(part(DEF,CSETS)))m['q'+s.id]={kind:'cset',pid:s.id,set:q}}
   return m;
 }
 function dirty(k,d){return inflight.has(k)||(k in d?canon(d[k])!==sent[k]:k in sent)}
@@ -814,7 +1033,7 @@ function reconcile(){
   for(const k in remoteNow){const x=remoteNow[k];if(x.kind==='site'||('p'+x.pid) in remoteNow)remote[k]=x}
   // 다른 기기가 지운 현장을 이 기기에서 고친 상태라면 현장 전체를 살려 다시 올린다
   for(const s of SITES.values()){const p='p'+s.id;if(p in remote||!(p in sent))continue;
-    const ks=[p,'u'+s.id,...s.rows.map(r=>'w'+r.id)];if(ks.some(k=>dirty(k,d)))ks.forEach(k=>delete sent[k])}
+    const ks=[p,'u'+s.id,'q'+s.id,...s.rows.map(r=>'w'+r.id),...s.ceilings.map(r=>'c'+r.id)];if(ks.some(k=>dirty(k,d)))ks.forEach(k=>delete sent[k])}
   for(const k in remote){const j=canon(remote[k]);if(sent[k]===j)continue;if(k in d&&canon(d[k])===j)sent[k]=j;else if(!dirty(k,d))acc.add(k)}
   for(const k in sent)if(!(k in remote)&&!dirty(k,d))acc.add(k);
   acc.forEach(k=>{if(k in remote)sent[k]=canon(remote[k]);else delete sent[k]});
@@ -823,26 +1042,28 @@ function reconcile(){
 }
 function adopt(remote,acc){
   const hit=new Set(),gone=[],byWall=new Map();
-  for(const s of SITES.values())s.rows.forEach(r=>byWall.set('w'+r.id,s));
+  for(const s of SITES.values()){s.rows.forEach(r=>byWall.set('w'+r.id,s));s.ceilings.forEach(r=>byWall.set('c'+r.id,s))}
   acc.forEach(k=>{if(k[0]!=='p')return;const id=k.slice(1),x=remote[k];
     if(!x){const s=SITES.get(id);if(s){SITES.delete(id);gone.push(s);hit.delete(id)}return}
     let s=SITES.get(id);if(!s){s=makeSite({id,updated:x.created});SITES.set(id,s)}
-    s.name=oneLine(x.name)||'이름 없는 현장';s.memo=oneLine(x.memo);s.created=x.created;s.set=cleanSet(x.set);s.price=flat(x.price);hit.add(id)});
+    s.name=oneLine(x.name)||'이름 없는 현장';s.memo=oneLine(x.memo);s.created=x.created;s.set=Object.assign(cleanSet(x.set),part(s.set,CSETS));s.price=flat(x.price);hit.add(id)});
   acc.forEach(k=>{const x=remote[k];
     if(k[0]==='u'){const s=x&&SITES.get(x.pid);if(s){s.updated=x.t;hit.add(s.id)}}
-    if(k[0]==='w'){const was=byWall.get(k),id=k.slice(1);
-      if(was&&SITES.has(was.id)&&(!x||x.pid!==was.id)){was.rows=was.rows.filter(r=>r.id!==id);hit.add(was.id)}
+    if(k[0]==='q'){const s=SITES.get(k.slice(1));if(s){s.set=Object.assign({},s.set,part(cleanSet(x&&x.set),CSETS));hit.add(s.id)}}
+    if(k[0]==='w'||k[0]==='c'){const at=k[0]==='w'?'rows':'ceilings',was=byWall.get(k),id=k.slice(1);
+      if(was&&SITES.has(was.id)&&(!x||x.pid!==was.id)){was[at]=was[at].filter(r=>r.id!==id);hit.add(was.id)}
       const s=x&&SITES.get(x.pid);if(!s)return;
-      ords(s);const r=cleanRow(Object.assign({},x.r,{id})),i=s.rows.findIndex(y=>y.id===id);
-      s.rows=s.rows.slice();if(i<0)s.rows.push(r);else s.rows[i]=r;s.ord[id]=x.ord;hit.add(s.id)}});
-  hit.forEach(id=>{const s=SITES.get(id);if(!s)return;const o=s.ord||{};s.rows.sort((a,b)=>(o[a.id]??1e9)-(o[b.id]??1e9)||(a.id<b.id?-1:1));putSite(s)});
+      ords(s);const r=(at==='rows'?cleanRow:cleanCeil)(Object.assign({},x.r,{id})),l=s[at]=s[at].slice(),i=l.findIndex(y=>y.id===id);
+      if(i<0)l.push(r);else l[i]=r;s.ord[id]=x.ord;hit.add(s.id)}});
+  hit.forEach(id=>{const s=SITES.get(id);if(!s)return;const o=s.ord||{};[s.rows,s.ceilings].forEach(l=>l.sort((a,b)=>(o[a.id]??1e9)-(o[b.id]??1e9)||(a.id<b.id?-1:1)));putSite(s)});
   gone.forEach(async s=>{try{await DB.del('hist',(await DB.hist(s.key)).map(h=>h.id));await DB.del('sites',[s.key]);await DB.del('kv',['scan:'+s.key])}catch(e){}});
   const had=SITES.has(CUR);if(hit.size)dropDemo(true);
   if(!SITES.has(CUR)){fallback();if(!had)toast('보고 있던 현장이 다른 기기에서 삭제되었습니다.')}
   else if(hit.has(CUR)){
-    const s=SITES.get(CUR),sig=()=>S.rows.map(r=>r.id+r.shape).join(),before=sig(),selId=S.rows[S.sel]?.id;
-    S.set=s.set;S.price=s.price;S.rows=s.rows;seen=content();lastRows=S.rows;
+    const s=SITES.get(CUR),sig=()=>S.rows.map(r=>r.id+r.shape).join()+'|'+S.ceilings.map(r=>r.id+r.shape+r.sys+r.st).join(),before=sig(),selId=S.rows[S.sel]?.id,cId=S.ceilings[S.csel]?.id;
+    S.set=s.set;S.price=s.price;S.rows=s.rows;S.ceilings=s.ceilings;seen=content();lastRows=S.rows;
     const at=S.rows.findIndex(r=>r.id===selId);S.sel=at>=0?at:Math.max(0,Math.min(S.sel,S.rows.length-1));
+    const ac=S.ceilings.findIndex(r=>r.id===cId);S.csel=ac>=0?ac:Math.max(0,Math.min(S.csel,S.ceilings.length-1));
     quiet=true;try{
       if(sig()!==before){const a=document.activeElement?.id;renderCards();if(a)$(a)?.focus()}else patchInputs();
       patchSettings();renderTotals();renderSite();
@@ -853,6 +1074,7 @@ function adopt(remote,acc){
 function patchInputs(){
   document.querySelectorAll('#wallForm [data-k]').forEach(e=>{if(e===document.activeElement)return;const r=S.rows[+e.dataset.i];if(!r)return;const k=e.dataset.k;
     const v=k.startsWith('sg')?(r.sg||[])[+k.slice(2)]:r[k];if(e.type==='checkbox')e.checked=!!v;else if(String(e.value)!==String(v??''))e.value=v??''});
+  const c=S.ceilings[S.csel];if(c)document.querySelectorAll('#ceilForm [data-c]').forEach(e=>{if(e===document.activeElement)return;const v=c[e.dataset.c];if(e.type==='checkbox')e.checked=!!v;else if(String(e.value)!==String(v??''))e.value=v??''});
 }
 function patchSettings(){
   document.querySelectorAll('[data-s],[data-p]').forEach(e=>{if(e===document.activeElement)return;const v=e.dataset.s?S.set[e.dataset.s]:S.price[e.dataset.p];if(String(e.value)!==String(v??''))e.value=v??''});
@@ -931,7 +1153,7 @@ function connect(){
 }
 
 /* ---- 시작 ---- */
-async function loadSites(){SITES=new Map((await DB.all('sites')).filter(s=>s.own===OWN).map(s=>[s.id,s]))}
+async function loadSites(){SITES=new Map((await DB.all('sites')).filter(s=>s.own===OWN).map(s=>[s.id,Object.assign(s,{set:cleanSet(s.set),ceilings:cleanCeils(s.ceilings)})]))}
 // 이전 버전(localStorage) 데이터를 "기존 데이터" 현장으로 옮긴다. 원본 키는 지우지 않는다
 function importV1(o){
   if(!o||!Array.isArray(o.rows))return;
@@ -962,6 +1184,10 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.s){S.set[t.dataset.s]=t.value;renderTotals();return}
   if(t.dataset.p){S.price[t.dataset.p]=t.value;renderTotals();return}
+  if(t.dataset.c){const r=S.ceilings[S.csel],k=t.dataset.c;if(!r)return;
+    r[k]=t.type==='checkbox'?t.checked:k==='ly'?+t.value:t.value;
+    if(['shape','sys','st'].includes(k)){renderCeil();renderTotals();$('k_'+k)?.focus();return}
+    renderTotals();return}
   if(t.dataset.k==null)return;
   const i=+t.dataset.i,k=t.dataset.k,r=S.rows[i];if(!r)return;
   if(k.startsWith('sg')){r.sg=r.sg||[3,3,3,3];r.sg[+k.slice(2)]=t.value}
@@ -974,20 +1200,26 @@ document.addEventListener('change',e=>{if(e.target.dataset.k==='ins'||e.target.t
 $('add').onclick=()=>{S.rows.push(newRow({name:'벽체 '+(S.rows.length+1)}));S.sel=S.rows.length-1;S.sample=false;renderCards();renderTotals();nav(wallHash(S.sel),{state:{list:1}}).then(()=>{$('w_name').focus();$('w_name').select()})};
 $('sample').onclick=async()=>{await checkpoint();S.rows=SAMPLE();S.sel=0;S.sample=true;renderCards();renderTotals()};
 $('clear').onclick=async()=>{await checkpoint();S.rows=[];S.sel=0;S.sample=false;renderCards();renderTotals()};
+$('cAdd').onclick=()=>{S.ceilings.push(newCeil({name:'천장 '+(S.ceilings.length+1)}));S.csel=S.ceilings.length-1;renderCeil();renderTotals();nav(ceilHash(S.csel),{state:{list:1}}).then(()=>{$('k_name').focus();$('k_name').select()})};
+$('cClear').onclick=async()=>{await checkpoint();S.ceilings=[];S.csel=0;renderCeil();renderTotals()};
 $('copy').onclick=async()=>{
   const g=group();
   const H=['벽체','형태','구간(m)','스터드규격','간격(mm)','총길이(m)','높이(m)','코너','T자','면수','겹수','순면적(m2)','보드시공면적(m2)','스터드(본)','스터드(m)','런너(m)','런너(본)','보드','보드(매)','피스(개)','타정(개)','코너비드(m)','단열재(m2)','자재비(원)','노무비(원)','실행금액(원)','m2당 실행단가(원)'];
-  const L=['현장명\t'+SITES.get(CUR).name,'출력 일시\t'+when(Date.now()),'',H.join('\t')];
+  const L=['현장명\t'+SITES.get(CUR).name,'출력 일시\t'+when(Date.now())],n=S.ceilings.length,h=cgroup();
+  if(S.rows.length||!n)L.push('','[벽체]',H.join('\t'));
   S.rows.forEach(r=>{const c=calc(r),p=cost(r,c);L.push([r.name,(SHAPES[r.shape]||SHAPES.I)[0],c.sg.join('+'),r.t,r.s,c.L.toFixed(2),c.H,c.co,c.tj,r.sd,r.ly,c.A.toFixed(2),c.work.toFixed(2),c.studs,c.studM.toFixed(1),c.runM.toFixed(1),c.runB,`${r.th} ${r.b}`,c.bd,c.sc,c.an,c.cb.toFixed(1),c.ins.toFixed(2),Math.round(p.mat),Math.round(p.lab),Math.round(p.tot),Math.round(p.per)].join('\t'))});
-  L.push('','[자재별 합계]');
-  Object.entries(g.st).forEach(([k,v])=>L.push(['스터드 '+k,v,'본'].join('\t')));
-  Object.entries(g.ru).forEach(([k,v])=>L.push(['런너 '+k,v,'본'].join('\t')));
-  Object.entries(g.bo).forEach(([k,v])=>L.push(['석고보드 '+k,v,'매'].join('\t')));
-  L.push(['피스',g.sc,'개'].join('\t'),['타정',g.an,'개'].join('\t'));
-  if(g.cb)L.push(['코너비드',g.cb.toFixed(1),'m'].join('\t'));
-  if(g.ins)L.push(['단열재',g.ins.toFixed(2),'m2'].join('\t'));
-  L.push('','[실행금액]',['자재비',Math.round(g.mat),'원'].join('\t'),['노무비',Math.round(g.lab),'원'].join('\t'),['총 실행금액',Math.round(g.tot),'원'].join('\t'),['m2당 실행단가',Math.round(g.per),'원'].join('\t'));
+  if(n){L.push('','[천장]',CH.map(x=>x.replace('²','2')).join('\t'));S.ceilings.forEach(r=>L.push(ceilRow(r,(v,d=0)=>v.toFixed(d)).join('\t')))}
+  // 품목, 합계, 단위. 천장이 있으면 벽체·천장 내역을 뒤에 붙인다
+  const add=(k,w,c,u,d=0)=>{if(n?w||c:1)L.push([k,(w+c).toFixed(d),u,...(n?[w.toFixed(d),c.toFixed(d)]:[])].join('\t'))},both=(t,x,y,u)=>Object.keys(merge(x,y)).forEach(k=>add(t+k,x[k]||0,y[k]||0,u));
+  L.push('','[자재별 합계]');if(n)L.push('자재\t합계\t단위\t벽체\t천장');
+  both('스터드 ',g.st,h.st,'본');both('런너 ',g.ru,h.ru,'본');both('석고보드 ',g.bo,h.bo,'매');
+  add('피스',g.sc,h.sc,'개');add('타정',g.an,0,'개');if(g.cb)add('코너비드',g.cb,0,'m',1);if(g.ins)add('단열재',g.ins,0,'m2',2);
+  if(n){add('캐링채널',0,h.cB,'본');add('M-bar',0,h.mB,'본');add('T-bar',0,h.tB,'본');add('인서트',0,h.hang,'개');both('달대볼트 ',{},h.bolt,'개');add('행거',0,h.hang,'개');add('클립',0,h.clip,'개');add('조인트',0,h.joint,'개');add('몰딩',0,h.wB,'본');add('텍스',0,h.tx,'매')}
+  L.push('','[실행금액]');if(n)L.push('구분\t합계\t단위\t벽체\t천장');
+  add('자재비',g.mat,h.mat,'원');add('노무비',g.lab,h.lab,'원');add('총 실행금액',g.tot,h.tot,'원');
+  L.push(['m2당 실행단가',n?'':g.per.toFixed(0),'원',...(n?[g.per.toFixed(0),h.per.toFixed(0)]:[])].join('\t'));
   L.push('',`[기준] 할증 스터드 ${S.set.ls}% / 런너 ${S.set.lr}% / 보드 ${S.set.lb}%, 런너 정척 ${S.set.rl}m, 피스 ${S.set.sc}개/m2·겹, 타정 @${S.set.an}, 코너당 +${S.set.ce}본, T자당 +${S.set.te}본, 부가세 별도`);
+  if(n)L.push(`[천장 기준] ${CSETS.map(([k,l])=>`${l.replace('²','2')} ${S.set[k]}`).join(' / ')}`);
   try{await window.LGS.copy(L.join('\n'));$('copyMsg').textContent='복사됨. 엑셀 A1 셀에 붙여 넣으세요.'}
   catch(e){$('copyMsg').textContent='복사가 막혀 있습니다. 표를 드래그해서 복사하세요.'}
 };
@@ -1025,7 +1257,7 @@ function siteRows(){
   const q=siteQ.trim().toLowerCase(),l=recent().filter(s=>s.name.toLowerCase().includes(q));
   $('siteList').innerHTML=l.map(s=>{const t=totals(s),id=esc(s.id);return `<article class="item${s.id===CUR?' on':''}">
     <button class="open" data-act="open" data-id="${id}"><b>${esc(s.name)}</b>${s.id===CUR?'<span class="chip">현재 현장</span>':''}${s.memo?`<span class="memo">${esc(s.memo)}</span>`:''}
-      <span class="nums"><span>벽체 <b>${f(t.walls)}</b>개</span><span>석고보드 <b>${f(t.bd)}</b>매</span><span>실행금액 <b>${f(t.cost)}</b>원</span></span>
+      <span class="nums"><span>벽체 <b>${f(t.walls)}</b>개</span>${t.ceils?`<span>천장 <b>${f(t.ceils)}</b>개</span>`:''}<span>석고보드 <b>${f(t.bd)}</b>매</span><span>실행금액 <b>${f(t.cost)}</b>원</span></span>
       <span class="date">수정 ${when(s.updated)} · 생성 ${when(s.created).slice(0,10)}</span></button>
     <div class="acts"><button data-act="rename" data-id="${id}">이름 변경</button><button data-act="copySite" data-id="${id}">복제</button><button data-act="delSite" data-id="${id}">삭제</button></div></article>`}).join('')||`<p class="muted">${q?'검색 결과가 없습니다.':'현장이 없습니다.'}</p>`;
 }
@@ -1041,7 +1273,7 @@ async function newSite(){
 async function getPrice(){
   const l=recent().filter(s=>s.id!==CUR);
   if(!l.length){toast('단가를 가져올 다른 현장이 없습니다.');return}
-  const v=await ask({title:'단가 불러오기',text:`현재 현장 "${SITES.get(CUR).name}"의 단가가 선택한 현장의 단가로 모두 바뀝니다. 벽체와 산출 기준은 그대로입니다.`,ok:'불러오기',fields:[{label:'가져올 현장',value:l[0].id,options:l.map(s=>[s.id,`${s.name} (단가 ${Object.values(s.price).filter(x=>num(x)).length}개)`])}]});
+  const v=await ask({title:'단가 불러오기',text:`현재 현장 "${SITES.get(CUR).name}"의 단가가 선택한 현장의 단가로 모두 바뀝니다. 벽체·천장과 산출 기준은 그대로입니다.`,ok:'불러오기',fields:[{label:'가져올 현장',value:l[0].id,options:l.map(s=>[s.id,`${s.name} (단가 ${Object.values(s.price).filter(x=>num(x)).length}개)`])}]});
   if(!v||!SITES.has(v[0]))return;
   await checkpoint();const s=SITES.get(v[0]);
   S.price=clone(s.price);renderPrices();renderTotals();setSeg('price');nav('prices');toast(`"${s.name}"의 단가를 불러왔습니다.`);
@@ -1069,29 +1301,30 @@ async function saveVer(){
 }
 const findH=id=>HL.find(h=>h.id===id);
 function vView(h){return ()=>{
-  withData(h.snap,()=>{const g=group(),ps=PR.filter(([k])=>num(S.price[k]));
+  withData(h.snap,()=>{const g=group(),h2=cgroup(),n=S.ceilings.length,w=S.rows.length||!n,ps=PR.filter(([k])=>num(S.price[k]));
     paint('이력 보기',`<p class="ro">읽기 전용 · ${esc(hname(h))}</p>
-    <div class="nums big"><span>석고보드 <b>${f(sum(g.bo))}</b>매</span><span>스터드 <b>${f(sum(g.st))}</b>본</span><span>런너 <b>${f(sum(g.ru))}</b>본</span><span>피스 <b>${f(g.sc)}</b>개</span><span>실행금액 <b>${f(g.tot)}</b>원</span><span>m²당 <b>${f(g.per)}</b>원</span></div>
+    <div class="nums big"><span>석고보드 <b>${f(sum(g.bo)+sum(h2.bo))}</b>매</span><span>스터드 <b>${f(sum(g.st))}</b>본</span><span>런너 <b>${f(sum(g.ru))}</b>본</span>${n?`<span>캐링채널 <b>${f(h2.cB)}</b>본</span><span>M/T-bar <b>${f(h2.mB+h2.tB)}</b>본</span>`:''}<span>피스 <b>${f(g.sc+h2.sc)}</b>개</span><span>실행금액 <b>${f(g.tot+h2.tot)}</b>원</span>${n?`<span>벽체 <b>${f(g.tot)}</b>원</span><span>천장 <b>${f(h2.tot)}</b>원</span>`:`<span>m²당 <b>${f(g.per)}</b>원</span>`}</div>
     <h3>변경 내용</h3><ul class="chg">${h.sum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <h3>벽체별 산출표</h3><div class="tw scroll"><table>${tableHTML(g)}</table></div>
-    <h3>산출 기준</h3><p class="muted">${SETS.map(([k,l])=>`${esc(l)} ${esc(nv(S.set[k]))}`).join(' · ')}</p>
+    ${w?`<h3>벽체별 산출표</h3><div class="tw scroll"><table>${tableHTML(g)}</table></div>`:''}${n?`<h3>천장별 산출표</h3><div class="tw scroll"><table>${ceilTable(h2)}</table></div>`:''}
+    <h3>산출 기준</h3><p class="muted">${(n?ALLSETS:SETS).map(([k,l])=>`${esc(l)} ${esc(nv(S.set[k]))}`).join(' · ')}</p>
     <h3>단가</h3><p class="muted">${ps.length?ps.map(([k,l])=>`${esc(l)} ${esc(nv(S.price[k]))}`).join(' · '):'입력된 단가가 없습니다.'}</p>
     <div class="row2"><button data-act="cmpNow" data-id="${esc(h.id)}">현재와 비교</button><button class="pri" data-act="restore" data-id="${esc(h.id)}">이 버전으로 복원</button></div>`)});
 }}
 const perWall=d=>withData(d,()=>new Map(S.rows.map(r=>{const c=calc(r),p=cost(r,c);return [r.id,{name:r.name,v:[c.bd,p.tot,c.studs,c.runB,c.sc]}]})));
-function cmpTable(a,b){
-  const A=perWall(a),B=perWall(b),Z=[0,0,0,0,0];
+const perCeil=d=>withData(d,()=>new Map(S.ceilings.map(r=>{const c=calcCeil(r),p=costCeil(r,c);return [r.id,{name:r.name,v:[c.bd,p.tot,c.cB,c.mB,c.sc,c.tx]}]})));
+function cmpTable(A,B,H){
+  const Z=H.slice(1).map(()=>0);
   const cell=(x,y)=>{const n=Math.round(y)-Math.round(x);return `<td class="${n>0?'up':n<0?'dn':''}"><b>${n>0?'+'+f(n):n<0?'−'+f(-n):'0'}</b><small>${f(x)} → ${f(y)}</small></td>`};
   const ids=[...B.keys(),...[...A.keys()].filter(k=>!B.has(k))],ta=[...Z],tb=[...Z];
   const rows=ids.map(k=>{const x=A.get(k),y=B.get(k),u=x?x.v:Z,w=y?y.v:Z;u.forEach((q,i)=>{ta[i]+=q;tb[i]+=w[i]});
     return `<tr><td class="name">${esc((y||x).name)}${!x?'<small>추가</small>':!y?'<small>삭제</small>':''}</td>${u.map((q,i)=>cell(q,w[i])).join('')}</tr>`});
-  return `<thead><tr>${['벽체','보드 매','실행금액','스터드 본','런너 본','피스'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody><tfoot><tr><td class="name">합계</td>${ta.map((q,i)=>cell(q,tb[i])).join('')}</tr></tfoot>`;
+  return `<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody><tfoot><tr><td class="name">합계</td>${ta.map((q,i)=>cell(q,tb[i])).join('')}</tr></tfoot>`;
 }
 function vCmp(a,b){return ()=>{
   const opt=v=>`<option value="now"${v==='now'?' selected':''}>현재 상태</option>`+HL.map(h=>`<option value="${esc(h.id)}"${v===h.id?' selected':''}>${esc(hname(h))}</option>`).join('');
   paint('비교',`<div class="fld"><label for="cmpA">기준 (이전)</label><select id="cmpA">${opt(a)}</select></div><div class="fld"><label for="cmpB">비교 대상 (이후)</label><select id="cmpB">${opt(b)}</select></div><div id="cmpOut"></div>`);
-  const run=()=>{a=$('cmpA').value;b=$('cmpB').value;const g=v=>v==='now'?snapNow():findH(v).snap,x=g(a),y=g(b),d=diff(x,y);
-    $('cmpOut').innerHTML=`<div class="tw scroll"><table class="cmp">${cmpTable(x,y)}</table></div><h3>바뀐 내용</h3><ul class="chg">${(d.length?d:['차이가 없습니다.']).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`};
+  const run=()=>{a=$('cmpA').value;b=$('cmpB').value;const g=v=>v==='now'?snapNow():findH(v).snap,x=g(a),y=g(b),d=diff(x,y),w=x.rows.length+y.rows.length,c=(x.ceilings||[]).length+(y.ceilings||[]).length;
+    $('cmpOut').innerHTML=`${w||!c?`<div class="tw scroll"><table class="cmp">${cmpTable(perWall(x),perWall(y),['벽체','보드 매','실행금액','스터드 본','런너 본','피스'])}</table></div>`:''}${c?`<div class="tw scroll" style="margin-top:12px"><table class="cmp">${cmpTable(perCeil(x),perCeil(y),['천장','보드 매','실행금액','캐링 본','M/T-bar 본','피스','텍스 매'])}</table></div>`:''}<h3>바뀐 내용</h3><ul class="chg">${(d.length?d:['차이가 없습니다.']).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`};
   $('cmpA').onchange=$('cmpB').onchange=run;run();
 }}
 
@@ -1122,10 +1355,10 @@ const ACT={
   newSite,getPrice,saveVer,export:exportBackup,import:()=>$('bkFile').click(),
   async rename(id){const s=SITES.get(id),v=await ask({title:'이름 변경',ok:'저장',fields:[{label:'현장명 (필수)',value:s.name},{label:'메모',value:s.memo,max:200}],check:nameCheck(id)});
     if(!v)return;s.name=v[0];s.memo=v[1];s.updated=Date.now();s.demo=false;putSite(s);renderSite();siteRows();sync()},
-  async copySite(id){if(id===CUR)await checkpoint();const s=SITES.get(id),n=addSite(makeSite({name:uniqueName(s.name+' (복사본)'),memo:s.memo,set:clone(s.set),price:clone(s.price),rows:s.rows.map(r=>Object.assign(clone(r),{id:rid()}))}));
-    await addHist(n,clone({set:n.set,price:n.price,rows:n.rows}),{memo:`${s.name}에서 복제`});siteRows();sync();toast(`"${n.name}"을 만들었습니다.`)},
+  async copySite(id){if(id===CUR)await checkpoint();const s=SITES.get(id),n=addSite(makeSite({name:uniqueName(s.name+' (복사본)'),memo:s.memo,set:clone(s.set),price:clone(s.price),...Object.fromEntries(['rows','ceilings'].map(k=>[k,s[k].map(r=>Object.assign(clone(r),{id:rid()}))]))}));
+    await addHist(n,clone({set:n.set,price:n.price,rows:n.rows,ceilings:n.ceilings}),{memo:`${s.name}에서 복제`});siteRows();sync();toast(`"${n.name}"을 만들었습니다.`)},
   async delSite(id){const s=SITES.get(id),h=await DB.hist(s.key);
-    if(!await ask({title:'현장을 삭제할까요?',text:`"${s.name}"의 벽체 ${s.rows.length}개와 이력 ${h.length}건이 삭제되며 되돌릴 수 없습니다.${UID?' 로그인한 다른 기기에서도 삭제됩니다.':''}`,ok:'삭제',danger:true}))return;
+    if(!await ask({title:'현장을 삭제할까요?',text:`"${s.name}"의 벽체 ${s.rows.length}개${s.ceilings.length?`, 천장 ${s.ceilings.length}개`:''}와 이력 ${h.length}건이 삭제되며 되돌릴 수 없습니다.${UID?' 로그인한 다른 기기에서도 삭제됩니다.':''}`,ok:'삭제',danger:true}))return;
     await removeSite(id);siteRows()},
   view:id=>go(vView(findH(id))),cmpNow:id=>go(vCmp(id,'now')),
   cmp:()=>go(HL.length>1?vCmp(HL[1].id,HL[0].id):vCmp(HL[0].id,'now')),
@@ -1135,12 +1368,14 @@ const ACT={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)Promise.resolve(ACT[b.dataset.act](b.dataset.id)).catch(storeFail)});
 $('priceBtn').onclick=()=>getPrice().catch(storeFail);
 
-/* ==== 화면 이동: 해시 주소(#summary #walls #wall-<id> #prices #table #sites) ==== */
-const TABS=['summary','walls','prices','table','sites'],TABKEY='lgs-ui-tab';
+/* ==== 화면 이동: 해시 주소(#summary #walls #wall-<id> #ceils #ceil-<id> #prices #table #sites) ==== */
+const TABS=['summary','walls','ceils','prices','table','sites'],TABKEY='lgs-ui-tab';
 let view='',tab='',trail=[],pend=null,pendOk=null;
 const scrolls={},full=$('full'),icon=n=>`<svg><use href="#i-${n}"/></svg>`;
 const lifted=()=>full.open||sheet.open;
-const hashOf=()=>{const h=location.hash.slice(1);return TABS.includes(h)||/^wall-[\w-]+$/.test(h)?h:''};
+const hashOf=()=>{const h=location.hash.slice(1);return TABS.includes(h)||/^(wall|ceil)-[\w-]+$/.test(h)?h:''};
+// 상세 화면 2종(벽체·천장)의 목록, 자료, 선택 위치, 그리기
+const DET={wall:{list:'walls',arr:()=>S.rows,sel:'sel',show(){renderWall();draw()}},ceil:{list:'ceils',arr:()=>S.ceilings,sel:'csel',show(){renderCeil();drawCeil()}}};
 // 창을 닫으면서 되돌아가는 중이면 끝난 뒤에 이동한다
 async function nav(h,{replace=false,state=null}={}){
   if(pend)await pend;
@@ -1150,17 +1385,17 @@ async function nav(h,{replace=false,state=null}={}){
 }
 function route(dir){
   if(!hashOf())history.replaceState(null,'','#summary');
-  let h=hashOf(),id=h.startsWith('wall-')?h.slice(5):'';
-  if(id&&!S.rows.some(r=>r.id===id)){h='walls';id='';history.replaceState(null,'','#walls')}
-  const v=id?'wall':h,t=id?'walls':h,same=v===view&&(!id||S.rows[S.sel]?.id===id);
-  if(id){S.sel=S.rows.findIndex(r=>r.id===id)}
+  let h=hashOf(),D=DET[h.slice(0,5).replace('-','')],id=D&&h[4]==='-'?h.slice(5):'';
+  if(id&&!D.arr().some(r=>r.id===id)){h=D.list;id='';history.replaceState(null,'','#'+h)}
+  const v=id?h.slice(0,4):h,t=id?D.list:h,same=v===view&&(!id||D.arr()[S[D.sel]]?.id===id);
+  if(id)S[D.sel]=D.arr().findIndex(r=>r.id===id);
   if(!same){
     if(view)scrolls[view]=scrollY;
     document.querySelectorAll('.view').forEach(e=>{e.hidden=e.id!=='v-'+v});
     const el=$('v-'+v);el.classList.remove('in','inL','inR');void el.offsetWidth;el.classList.add(dir==='L'?'inL':dir==='R'?'inR':'in');
     view=v;
-    if(v==='wall'){renderWall();draw()}
-    scrollTo(0,v==='wall'?0:scrolls[v]||0);
+    if(id)D.show();
+    scrollTo(0,id?0:scrolls[v]||0);
   }
   if(t!==tab){tab=t;trail=trail.filter(x=>x!==t).concat(t);try{localStorage.setItem(TABKEY,t)}catch(e){}}
   document.querySelectorAll('#tabs a').forEach(a=>{a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
@@ -1178,12 +1413,12 @@ async function lift(el){if(pend)await pend;if(el.open)return;history.pushState({
 const dropped=()=>{if(history.state&&history.state.ov&&!lifted()&&!pend){pend=new Promise(r=>pendOk=r);history.back()}};
 $('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const h=a.hash.slice(1);if(h===view)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else nav(h)});
 $('siteBtn').onclick=()=>{setSeg('list');nav('sites')};
-// 안드로이드 뒤로가기: 대화상자 → 전체 화면·시트 → 벽체 상세 → 이전 탭 → (요약) 두 번 눌러 종료
+// 안드로이드 뒤로가기: 대화상자 → 전체 화면·시트 → 벽체·천장 상세 → 이전 탭 → (요약) 두 번 눌러 종료
 function goBack(){
   if($('dlg').open){$('dlg').close();return true}
   if(full.open){full.close();return true}
   if(sheet.open){back();return true}
-  if(view==='wall'){wallBack();return true}
+  if(DET[view]){detBack();return true}
   if(tab!=='summary'){trail=trail.filter(t=>t!==tab);const p=trail[trail.length-1]||'summary';nav(p);return true}
   return false;
 }
@@ -1203,7 +1438,7 @@ setSeg('price');setSeg('list');
 }
 
 /* ---- 벽체 상세 ---- */
-const wallHash=i=>'wall-'+S.rows[i].id;
+const wallHash=i=>'wall-'+S.rows[i].id,ceilHash=i=>'ceil-'+S.ceilings[i].id;
 function renderWall(){
   const i=S.sel,r=S.rows[i];if(!r){$('wallForm').innerHTML='';return}
   $('wPos').textContent=`${i+1} / ${S.rows.length}`;$('wPrev').disabled=i<1;$('wNext').disabled=i>=S.rows.length-1;
@@ -1224,20 +1459,26 @@ function renderWallRes(){
     <p class="muted">총 길이 ${f(c.L,2)}m${c.co?` · 코너 ${c.co}개소`:''}${c.tj?` · T자 ${c.tj}개소`:''} · 순면적 ${f(c.A,2)}m² · 보드 할증 전 ${f(c.bd0,1)}매 · 타정 ${f(c.an)}개${c.cb?` · 코너비드 ${f(c.cb,1)}m`:''}${c.ins?` · 단열재 ${f(c.ins,2)}m²`:''}</p>`;
 }
 function step(d){
-  const i=S.sel+d;if(view!=='wall'||i<0||i>=S.rows.length)return;
+  const D=DET[view];if(!D)return;const l=D.arr(),i=S[D.sel]+d;if(i<0||i>=l.length)return;
   if(document.activeElement)document.activeElement.blur();
-  history.replaceState(history.state,'','#'+wallHash(i));route(d>0?'R':'L');
+  history.replaceState(history.state,'','#'+view+'-'+l[i].id);route(d>0?'R':'L');
 }
-const wallBack=()=>history.state&&history.state.list?history.back():nav('walls',{replace:true});
-$('wPrev').onclick=()=>step(-1);$('wNext').onclick=()=>step(1);$('wBack').onclick=wallBack;
+const detBack=()=>history.state&&history.state.list?history.back():nav(DET[view]?DET[view].list:'summary',{replace:true});
+$('wPrev').onclick=()=>step(-1);$('wNext').onclick=()=>step(1);$('wBack').onclick=detBack;
+$('cPrev').onclick=()=>step(-1);$('cNext').onclick=()=>step(1);$('cBack').onclick=detBack;
 $('wDup').onclick=()=>{const i=S.sel,r=S.rows[i];S.rows.splice(i+1,0,newRow(Object.assign(clone(r),{id:rid(),name:r.name+' (복제)'})));renderCards();renderTotals();history.replaceState(history.state,'','#'+wallHash(i+1));route('R');toast('복제한 벽체입니다.')};
 $('wDel').onclick=async()=>{
   const id=S.rows[S.sel].id;if(!await ask({title:'벽체를 삭제할까요?',text:S.rows[S.sel].name,ok:'삭제',danger:true}))return;
-  const i=S.rows.findIndex(r=>r.id===id);if(i>=0){S.rows.splice(i,1);S.sel=Math.max(0,Math.min(S.sel,S.rows.length-1));wallBack();renderCards();renderTotals()}
+  const i=S.rows.findIndex(r=>r.id===id);if(i>=0){S.rows.splice(i,1);S.sel=Math.max(0,Math.min(S.sel,S.rows.length-1));detBack();renderCards();renderTotals()}
 };
-$('cards').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();nav(a.hash.slice(1),{state:{list:1}})}});
-{ // 좌우로 넘기기. 입력칸과 화면 가장자리(시스템 뒤로가기 제스처)에서 시작한 동작은 무시한다
-  let s=null;const w=$('v-wall');
+$('cDup').onclick=()=>{const i=S.csel,r=S.ceilings[i];S.ceilings.splice(i+1,0,newCeil(Object.assign(clone(r),{id:rid(),name:r.name+' (복제)'})));renderTotals();history.replaceState(history.state,'','#'+ceilHash(i+1));route('R');toast('복제한 천장입니다.')};
+$('cDel').onclick=async()=>{
+  const id=S.ceilings[S.csel].id;if(!await ask({title:'천장을 삭제할까요?',text:S.ceilings[S.csel].name,ok:'삭제',danger:true}))return;
+  const i=S.ceilings.findIndex(r=>r.id===id);if(i>=0){S.ceilings.splice(i,1);S.csel=Math.max(0,Math.min(S.csel,S.ceilings.length-1));detBack();renderCeil();renderTotals()}
+};
+for(const c of ['cards','cCards'])$(c).addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();nav(a.hash.slice(1),{state:{list:1}})}});
+for(const w of [$('v-wall'),$('v-ceil')]){ // 좌우로 넘기기. 입력칸과 화면 가장자리(시스템 뒤로가기 제스처)에서 시작한 동작은 무시한다
+  let s=null;
   w.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24&&!e.target.closest('input,select')?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
   w.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],x=t.clientX-s[0],y=t.clientY-s[1];if(Math.abs(x)>60&&Math.abs(x)>Math.abs(y)*2&&Date.now()-s[2]<800)step(x<0?1:-1);s=null},{passive:true});
 }
@@ -1245,20 +1486,21 @@ $('cards').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.pr
 /* ---- 전체 화면 패널 ---- */
 let fullKind='',Z=null;
 const FULL={
-  summary(){const g=group(),L=[['총 실행금액',f(g.tot),'원','hl'],['석고보드',f(sum(g.bo)),'매'],['스터드',f(sum(g.st)),'본'],['런너',f(sum(g.ru)),'본'],['피스',f(g.sc),'개'],['m²당 실행단가',f(g.per),'원']];
+  summary(){const g=group(),h=cgroup(),L=S.ceilings.length?[['총 실행금액 (벽체 + 천장)',f(g.tot+h.tot),'원','hl'],['벽체 실행금액',f(g.tot),'원'],['천장 실행금액',f(h.tot),'원'],['석고보드 (벽체 + 천장)',f(sum(g.bo)+sum(h.bo)),'매'],['스터드 (벽체)',f(sum(g.st)),'본'],['런너 (벽체)',f(sum(g.ru)),'본'],['캐링채널',f(h.cB),'본'],[h.mB||!h.tB?'M-bar':'T-bar',f(h.mB||h.tB),'본'],['달대',f(h.hang),'개']]:[['총 실행금액',f(g.tot),'원','hl'],['석고보드',f(sum(g.bo)),'매'],['스터드',f(sum(g.st)),'본'],['런너',f(sum(g.ru)),'본'],['피스',f(g.sc),'개'],['m²당 실행단가',f(g.per),'원']];
     return ['요약',`<div class="huge">${L.map(([l,n,u,h])=>`<div class="${h||''}" style="--n:${n.length+1}"><span>${l}</span><b>${n}<i>${u}</i></b></div>`).join('')}</div>`]},
   fig(){const r=S.rows[S.sel];return [r?r.name:'입면도',`<div id="zoom"><svg role="img" aria-label="입면도 확대"><g></g></svg></div><div class="zb"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div>`]},
-  table(){return ['벽체별 산출표',`<div class="scroll ft"><table>${tableHTML(group())}</table></div>`]},
+  cfig(){const r=S.ceilings[S.csel];return [r?r.name:'천장 평면',FULL.fig()[1].replace('입면도','천장 평면')]},
+  table(){const n=S.ceilings.length,w=`<table>${tableHTML(group())}</table>`;return ['산출표',`<div class="scroll ft">${!n?w:(S.rows.length?`<h3 class="secH">벽체</h3>${w}`:'')+`<h3 class="secH">천장</h3><table>${ceilTable(cgroup())}</table>`}</div>`]},
   scan(){return ['도면 스캔',`<div class="sc"><div id="zoom"><svg role="img" aria-label="스캔 도면"><g><image/><g id="scOv"></g></g></svg></div><div class="scz"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div><div id="scPanel"></div></div>`]},
   prices(){const P=k=>num(S.price[k])?f(S.price[k],num(S.price[k])%1?2:0):'–',T=(h,b)=>`<div class="tw scroll"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((x,j)=>`<td${j?'':' class="name"'}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,B=Object.keys(BOARDS);
-    return ['단가표',`<div class="fp"><p class="muted">${esc(SITES.get(CUR)?.name||'')} · 부가세 별도 · 수정은 단가 탭에서 합니다.</p><h3>스터드 · 런너 (원/m)</h3>${T(['규격','스터드','런너'],TYPES.map(t=>[t,P('s_'+t),P('r_'+t)]))}<h3>석고보드 (원/매)</h3>${T(['두께',...B],THK.map(h=>[h,...B.map(b=>P(`b_${h} ${b}`))]))}<h3>부자재 · 노무비</h3>${T(['항목','단가'],PR.filter(([k])=>!/^[srb]_/.test(k)).map(([k,l])=>[l,P(k)]))}</div>`]}
+    return ['단가표',`<div class="fp"><p class="muted">${esc(SITES.get(CUR)?.name||'')} · 부가세 별도 · 수정은 단가 탭에서 합니다.</p><h3>스터드 · 런너 (원/m)</h3>${T(['규격','스터드','런너'],TYPES.map(t=>[t,P('s_'+t),P('r_'+t)]))}<h3>석고보드 (원/매)</h3>${T(['두께',...B],THK.map(h=>[h,...B.map(b=>P(`b_${h} ${b}`))]))}<h3>부자재 · 노무비</h3>${T(['항목','단가'],PR.filter(([k])=>!/^[srbc]_/.test(k)).map(([k,l])=>[l,P(k)]))}<h3>천장</h3>${T(['항목','단가'],PR.filter(([k])=>/^c_/.test(k)).map(([k,l])=>[l,P(k)]))}</div>`]}
 };
 async function openFull(k){
-  const [t,h]=FULL[k]();fullKind=k;$('fTitle').textContent=t;$('fBody').className='k-'+k;$('fBody').innerHTML=h;
+  const [t,h]=FULL[k]();fullKind=k;$('fTitle').textContent=t;$('fBody').className='k-'+k.replace('cfig','fig');$('fBody').innerHTML=h;
   $('fTurn').hidden=!(k==='table'&&window.LGS&&window.LGS.native);
   await lift(full);$('fBody').scrollTop=0;
   if(k==='table')orient('free');
-  if(k==='fig')zoomSetup();
+  if(/fig/.test(k))zoomSetup();
   if(k==='scan')scanOpen();
 }
 let turned=false;
@@ -1271,8 +1513,8 @@ document.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>openFull(b.dat
 
 /* ---- 입면도 확대·축소·이동 ---- */
 function zoomSetup(){
-  const box=$('zoom'),r=S.rows[S.sel],W=box.clientWidth,H=box.clientHeight;if(!r||!W||!H)return;
-  const g=figure(r,W,H),s=box.querySelector('svg');
+  const box=$('zoom'),cf=fullKind==='cfig',r=cf?S.ceilings[S.csel]:S.rows[S.sel],W=box.clientWidth,H=box.clientHeight;if(!r||!W||!H)return;
+  const g=(cf?ceilFigure:figure)(r,W,H),s=box.querySelector('svg');
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('width',W);s.setAttribute('height',H);
   s.firstElementChild.innerHTML=g.html;Z={W,H,h:g.h,k:1,x:0,y:Math.max(0,(H-g.h)/2),p:new Map(),tap:0};zoomDraw();
 }
@@ -1298,7 +1540,7 @@ function zoomAt(q,cx,cy){const z=Z,k=Math.min(z.max||10,Math.max(1,z.k*q)),m=k/z
   on('pointerup',up);on('pointercancel',up);
   on('wheel',e=>{if(!Z)return;e.preventDefault();const p=at(e);zoomAt(Math.exp(-e.deltaY*.0015),p[0],p[1])});
   b.addEventListener('click',e=>{const i=e.target.id;if(!Z||!/^z(In|Out|Fit)$/.test(i))return;if(i==='zFit'&&Z.max){Z.k=1;Z.x=Z.y=0;zoomDraw()}else if(i==='zFit')zoomSetup();else zoomAt(i==='zIn'?1.5:1/1.5,Z.W/2,Z.H/2)});
-  addEventListener('resize',()=>{if(full.open&&fullKind==='fig')zoomSetup();if(full.open&&fullKind==='scan')scanView()});
+  addEventListener('resize',()=>{if(full.open&&/fig/.test(fullKind))zoomSetup();if(full.open&&fullKind==='scan')scanView()});
 }
 
 

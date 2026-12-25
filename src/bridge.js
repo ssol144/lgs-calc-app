@@ -58,7 +58,8 @@ if (cfg && (!native || Capacitor.isPluginAvailable('FirebaseAuthentication'))) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
   }
-  const ref = (uid, k) => doc(db, 'users', uid, 'v2', k);
+  // 천장 문서(c…, q…)는 별도 컬렉션. v1.4 이하 앱은 v2에서 모르는 문서를 지운다
+  const ref = (uid, k) => doc(db, 'users', uid, /^[cq]/.test(k) ? 'ceil' : 'v2', k);
   const loginWithIdToken = t => signInWithCredential(auth, GoogleAuthProvider.credential(t));
   LGS.fb = {
     onUser: cb => onAuthStateChanged(auth, u => cb(u && { uid: u.uid, email: u.email || '' })),
@@ -76,11 +77,15 @@ if (cfg && (!native || Capacitor.isPluginAvailable('FirebaseAuthentication'))) {
     set: (uid, k, data) => setDoc(ref(uid, k), data),
     del: (uid, k) => deleteDoc(ref(uid, k)),
     legacy: async uid => Object.fromEntries((await getDocs(collection(db, 'users', uid, 'data'))).docs.map(d => [d.id, d.data()])),
-    watch: (uid, cb, err) => onSnapshot(collection(db, 'users', uid, 'v2'), s => {
-      const docs = {};
-      s.docs.forEach(d => { docs[d.id] = d.data(); });
-      cb(docs, s.metadata.fromCache);
-    }, err),
+    // 두 컬렉션을 합쳐서 알린다. 둘 다 한 번씩 받은 뒤에 시작한다
+    watch(uid, cb, err) {
+      const got = {};
+      const stop = ['v2', 'ceil'].map(col => onSnapshot(collection(db, 'users', uid, col), s => {
+        got[col] = { docs: Object.fromEntries(s.docs.map(d => [d.id, d.data()])), cache: s.metadata.fromCache };
+        if (got.v2 && got.ceil) cb({ ...got.v2.docs, ...got.ceil.docs }, got.v2.cache || got.ceil.cache);
+      }, err));
+      return () => stop.forEach(f => f());
+    },
   };
 }
 window.LGS = LGS;
