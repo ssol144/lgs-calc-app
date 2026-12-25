@@ -224,11 +224,11 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .sc.nofile{grid-template-rows:0 1fr}.sc.nofile #zoom,.sc.nofile .scz{display:none}
 .scz{grid-area:1/1;align-self:end;justify-self:end;display:flex;gap:6px;padding:8px;z-index:1}
 .scz button{min-width:44px;padding:0 10px}
-#scPanel{overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 20px;grid-area:2/1}
-@media(min-width:900px),(orientation:landscape) and (min-width:600px){.sc{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(280px,min(400px,44%))}.sc #zoom{border:0;border-right:1px solid var(--line)}#scPanel{grid-area:1/2}.sc.nofile{grid-template:1fr/1fr}.sc.nofile #scPanel{grid-area:1/1}}
+.scP{overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 20px;grid-area:2/1}
+@media(min-width:900px),(orientation:landscape) and (min-width:600px){.sc{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(280px,min(400px,44%))}.sc #zoom{border:0;border-right:1px solid var(--line)}.scP{grid-area:1/2}.sc.nofile{grid-template:1fr/1fr}.sc.nofile .scP{grid-area:1/1}}
 .scIn{max-width:640px;margin:0 auto}
-#scPanel h3{font-size:16px;margin:0 0 6px}#scPanel p{margin:0 0 10px}
-#scPanel ol{margin:0 0 14px;padding-left:20px;font-size:15px}#scPanel li{margin:5px 0}
+.scP h3{font-size:16px;margin:0 0 6px}.scP p{margin:0 0 10px}
+.scP ol{margin:0 0 14px;padding-left:20px;font-size:15px}.scP li{margin:5px 0}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 12px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .steps button{border:0;background:none;padding:0 4px;font-size:14.5px;color:var(--mut)}.steps button[aria-current]{background:var(--ink);color:var(--card)}.steps button:disabled{opacity:.45}
 .scRow{display:flex;gap:8px;align-items:end;margin:0 0 10px}.scRow>div{flex:1}
@@ -241,11 +241,11 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .scCard p{font-size:13.5px;color:var(--mut);margin:8px 0 0!important}
 .scTools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.scTools button{padding:0 12px;font-size:15px}.scTools button[aria-pressed=true]{background:var(--y);color:var(--yk);border-color:var(--y)}
 .scGo{position:sticky;bottom:-20px;margin:12px -16px -20px;padding:10px 16px 14px;background:var(--bg);border-top:1px solid var(--line)}.scGo button{width:100%;min-height:50px}
-#scOv .wl{fill:none;stroke:#1546ff;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-#scOv .wl.on{stroke:#e0230f;stroke-width:6}#scOv .dr{fill:none;stroke:#e0230f;stroke-width:3;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}#scOv .dr.ok{stroke:#0a8a4a}
-#scOv .cal{stroke:#e0230f;stroke-width:2;vector-effect:non-scaling-stroke}
-#scOv .lb{transform:scale(calc(1/var(--k,1)))}#scOv .lb text{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}#scOv .lb circle{fill:#1546ff;stroke:#fff;stroke-width:1.5}#scOv .on .lb circle,#scOv .lb.pt circle{fill:#e0230f}
-#scOv .lb path{stroke:#e0230f;stroke-width:1.5;fill:none}
+.ov .wl{fill:none;stroke:#1546ff;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.ov .wl.on{stroke:#e0230f;stroke-width:6}.ov .dr{fill:none;stroke:#e0230f;stroke-width:3;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}.ov .dr.ok{stroke:#0a8a4a}
+.ov .cal{stroke:#e0230f;stroke-width:2;vector-effect:non-scaling-stroke}
+.ov .lb{transform:scale(calc(1/var(--k,1)))}.ov .lb text{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}.ov .lb circle{fill:#1546ff;stroke:#fff;stroke-width:1.5}.ov .on .lb circle,.ov .lb.pt circle{fill:#e0230f}
+.ov .lb path{stroke:#e0230f;stroke-width:1.5;fill:none}
 /* 전체 화면 패널 */
 #full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) var(--sb) env(safe-area-inset-left,0px)}
 #full[open]{display:flex;flex-direction:column;animation:fade .16s ease-out}
@@ -291,6 +291,28 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .fp .scroll th,.fp .scroll td{padding:10px 8px;min-width:0}.fp th:first-child,.fp td.name{padding-left:12px}
 @media(max-width:899.98px){body:not(.kb) #toast{margin-bottom:calc(var(--nav) + var(--sb) + 16px)}}
 .sync.act{cursor:pointer}.sync.act:hover{border-color:var(--mut)}
+/* 자유형·다각형 입력 */
+.imp{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:0 0 14px}.imp button{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px}
+#wallForm .ph{font-size:15px;margin:20px 0 6px}
+.poly>.muted{margin:0 0 10px}.pe{display:grid;grid-template-columns:22px minmax(0,1.15fr) 78px minmax(0,1fr) 44px;gap:6px;align-items:center;margin:0 0 6px;max-width:620px}
+.pe>span{display:none}.pe:has(>span){grid-template-columns:22px minmax(0,1fr) 78px 44px}
+@media(max-width:359.98px){.pe{grid-template-columns:18px minmax(0,1.1fr) 60px minmax(0,1fr) 38px;gap:4px}.pe:has(>span){grid-template-columns:18px minmax(0,1fr) 60px 38px}.pe input,.pe select{padding-left:6px!important;padding-right:4px!important}}
+.pe>b{text-align:center;font-weight:600}.pe>div{position:relative}.pe button{padding:0;font-size:20px;font-weight:400}.pe select{padding:8px 6px}.pe input{padding:8px 9px;appearance:textfield;-moz-appearance:textfield}.pe input::-webkit-inner-spin-button{display:none}
+.est{font-style:normal;font-size:12px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--y);color:var(--yk);white-space:nowrap}.pe .est{position:absolute;right:6px;top:50%;transform:translateY(-50%);pointer-events:none}
+.poly .btns{margin:10px 0 4px}.poly .warn,#ceilRes .warn{margin:8px 0 0}#ceilRes .warn{margin:0 0 8px}.poly p{margin:10px 0 0}
+/* 도면에서 따기 */
+#loupe{position:absolute;left:0;top:0;width:136px;border-radius:50%;pointer-events:none;z-index:2}
+#loupe svg{display:block;border-radius:50%;border:2px solid var(--ink);background:#d9d9d4;box-sizing:content-box}#loupe path:last-child{stroke:#e0230f;stroke-width:1.5}
+#loupe b{display:block;width:fit-content;margin:4px auto 0;padding:1px 10px;border-radius:999px;background:var(--ink);color:var(--card);font-size:15px;font-variant-numeric:tabular-nums}#loupe b:empty{display:none}
+.ov .zn{stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;fill-opacity:.14}.ov .zn.on{stroke-width:6}.ov .rub{fill:none;stroke:#e0230f;stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.ov .lb text.ln,.ov .lb text.nm{fill:#111;stroke:#fff;stroke-width:4;paint-order:stroke;font-size:13px}.ov .lb text.nm{font-size:14px}.ov .lb circle.vx,.ov .lb circle.v0{fill:#fff;stroke-width:2.5}.ov .lb circle.go{fill:var(--y)}
+.cs{min-width:44px;padding:0!important;display:grid;place-items:center}.scTools .cs[aria-pressed=true]{background:var(--ink)}
+.scGo.two{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}.scHd input{flex:1;font-weight:600}
+.scCard [data-zm] svg{display:block;width:100%;max-width:420px;margin:6px auto;color:var(--ink)}
+/* DXF */
+#dxBody{padding-bottom:20px}.dxl{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.dxl b{overflow-wrap:anywhere}.dxl small,.dxi small{display:block;font-size:13px;color:var(--mut)}
+#dxBody h3{margin:18px 0 6px}.dxv{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px}.dxv svg{display:block;width:100%;max-height:46dvh}
+.dxi{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.dxi>div{flex:1}.dxi>input{width:22px;min-height:22px;flex:none;accent-color:var(--ink)}.dxi>select{width:88px;flex:none;padding:8px 6px}.dxi.off{opacity:.6}
 </style>
 </head>
 <body>
@@ -303,6 +325,8 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 <symbol id="i-table" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14"/></symbol>
 <symbol id="i-sites" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6h8"/></symbol>
+<symbol id="i-trace" viewBox="0 0 24 24"><path d="M5 6h9v6h5v7H5z"/><path d="M5 6h.01M14 6h.01M14 12h.01M19 12h.01M19 19h.01M5 19h.01" stroke-width="5"/></symbol>
+<symbol id="i-dxf" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 15v5h16v-5"/></symbol>
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
 <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -349,6 +373,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
     </div>
   </div>
   <button id="scanBtn"><svg><use href="#i-scan"/></svg><span><b>도면 스캔으로 넣기 <i>시험 기능</i></b><small>형광펜으로 칠한 도면에서 벽 길이를 읽습니다.</small></span></button>
+  <div class="imp"><button data-open="plan"><svg><use href="#i-trace"/></svg>도면에서 따기</button><button data-open="dxf"><svg><use href="#i-dxf"/></svg>DXF 가져오기</button></div>
   <p class="muted" id="sampleNote" hidden>지금 보이는 벽체는 예시로 넣은 샘플 값입니다.</p>
   <div id="cards"></div>
 </div></section>
@@ -372,6 +397,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
       <button id="cClear">전체 비우기</button>
     </div>
   </div>
+  <div class="imp"><button data-open="plan"><svg><use href="#i-trace"/></svg>도면에서 따기</button><button data-open="dxf"><svg><use href="#i-dxf"/></svg>DXF 가져오기</button></div>
   <div id="cCards"></div>
 </div></section>
 
@@ -420,6 +446,7 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
   <h2>산출 방식</h2>
   <ul>
     <li><b>스터드</b>: 구간마다 ⌈구간 길이 ÷ 간격⌉ + 1을 더하고(코너에는 양쪽 구간 끝 스터드 2본이 자동으로 잡힘), 코너당 추가 스터드(기본 1본, 코너부 3본 박스), T자 접합부당 추가(기본 2본), 개구부당 보강 2본을 더한 뒤 할증 적용 후 올림. 주문 길이는 벽 높이로 봅니다. 개구부 위의 짧은 스터드도 1본으로 셉니다(보수적 산출).</li>
+    <li><b>자유형</b>: 방향이 같은 구간은 한 구간으로 합치고, 방향이 바뀌는 곳마다 코너 1개소로 봅니다. 폐합이면 꼭짓점 수가 코너 수입니다. 이후 계산은 ㄱ·ㄷ·ㅁ자와 같습니다.</li>
     <li><b>형태</b>: ㄱ자는 코너 1개소, ㄷ자는 2개소, ㅁ자(폐합)는 4개소로 계산합니다. 코너비드는 양면 마감일 때 코너당 1개(외부 코너) × 높이로 잡습니다. 단면 마감 벽의 외부 코너는 직접 더하세요.</li>
     <li><b>실행금액</b>: 스터드 = 본수 × 높이 × 원/m, 런너 = 본수 × 정척 × 원/m, 보드 = 매수 × 원/매, 부자재 = 피스·타정·코너비드·단열재 수량 × 단가. 노무비 = 벽 순면적 × 경량철골 설치 단가 + 보드 시공면적(겹수 포함) × 보드 붙임 단가. m²당 실행단가 = 실행금액 ÷ 벽 순면적.</li>
     <li><b>런너</b>: 상하부 길이 합(길이 × 2). 문 하부에서 잘라낸 런너는 개구부 상부 헤더로 쓴다고 보고 정척(기본 3m)으로 나눠 본수를 냅니다.</li>
@@ -435,7 +462,8 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
     <li><b>천장 석고보드</b>: (면적 − 점검구·등기구 + 단차 높이 × 단차 둘레) × 겹수 × (1 + 보드 할증) ÷ 보드 1장 면적 → 올림. 피스 = 보드 시공 면적(겹수 포함) × m²당 개수. 개구부 둘레 보강재는 넣지 않았습니다.</li>
     <li><b>단차(우물천장)</b>: 수직면 1면에 보드를 붙이고, 런너는 상하 2줄(단차 둘레 × 2 ÷ 런너 정척), 스터드는 ⌈단차 둘레 ÷ 단차 스터드 간격⌉ + 1본(길이 = 단차 높이)으로 봅니다. 둘 다 천장틀 할증을 넣고 벽체 스터드·런너 단가를 씁니다.</li>
     <li><b>T-bar(텍스)</b>: 주부재는 M-bar와 같은 식에 격자 크기를 간격으로 쓰고, 부부재는 (⌈세로 ÷ 격자⌉ + 1)줄 × 가로를 더합니다. 평면은 석고보드 대신 텍스(면적 − 개구부, 보드 할증 적용)로 세고 피스는 넣지 않습니다.</li>
-    <li><b>직접 입력(비정형)</b>: 면적이 같은 정사각형으로 바꿔 천장틀을 계산하는 추정값입니다. 길쭉하거나 꺾인 실은 실제와 차이가 나므로 직사각형 여러 개로 나눠 넣는 편이 정확합니다.</li>
+    <li><b>다각형</b>: 면적은 신발끈 공식, 둘레는 변 길이 합입니다. 외곽 상자의 끝에서부터 캐링 간격마다 줄을 긋고(마지막 줄은 반대쪽 끝) 다각형 안쪽 길이만 더합니다. M-bar도 같은 방식입니다. 달대는 캐링선 위 달대 간격 위치 중 안쪽에 있는 점, 클립은 캐링과 M-bar가 안쪽에서 만나는 점입니다. 꺾인 벽을 따라 추가로 넣는 캐링과 달대는 세지 않으니 필요하면 더하세요.</li>
+    <li><b>직접 입력(비정형)</b>: 면적이 같은 정사각형으로 바꿔 천장틀을 계산하는 추정값입니다. 길쭉하거나 꺾인 실은 실제와 차이가 나므로 모양을 알면 다각형으로 넣는 편이 정확합니다.</li>
     <li><b>천장 실행금액</b>: 캐링·M-bar·몰딩 = 본수 × 정척 × 원/m, 부속 = 개수 × 원/개. 노무비 = (천장 면적 + 단차 수직면) × 천장틀 설치 단가 + 보드(텍스) 시공 면적 × 보드 붙임 단가. m²당 실행단가 = 실행금액 ÷ 천장 면적(개구부를 빼지 않은 평면 면적).</li>
     <li>천장의 간격·정척·할증·피스 기본값은 회사 기준을 확인하기 전의 가정값입니다. 단가 탭 → 산출 기준에서 바꾸세요.</li>
   </ul>
@@ -460,11 +488,15 @@ button.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 <dialog id="dlg"></dialog>
 <div id="toast" popover="manual" role="status"></div>
 <input type="file" id="bkFile" hidden>
+<input type="file" id="plFile" accept="image/*,application/pdf" hidden>
+<input type="file" id="plCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="dxFile" hidden>
 <input type="file" id="scFile" accept="application/pdf,image/*" hidden>
 
 <script src="firebase-config.js"></script>
 <script src="bridge.js"></script>
 <script src="scan-core.js"></script>
+<script src="dxf-core.js"></script>
 <script>
 {
 const TYPES=['C-50','C-65','C-75','C-90','C-100'];
@@ -472,7 +504,7 @@ const BOARDS={'900×1800':[0.9,1.8],'900×2400':[0.9,2.4],'1200×2400':[1.2,2.4]
 const THK=['9.5T','12.5T','15T'];
 const SP=[300,406,450,600];
 const SETS=[['rl','런너 정척 길이 (m)',3],['ls','스터드 할증 (%)',5],['lr','런너 할증 (%)',5],['lb','석고보드 할증 (%)',5],['sc','피스 (개/m²·겹)',18],['an','타정 간격 (mm)',600],['ce','코너당 추가 스터드 (본)',1],['te','T자 접합부당 추가 스터드 (본)',2]];
-const SHAPES={I:['일자',1,0],L:['ㄱ자',2,1],U:['ㄷ자',3,2],O:['ㅁ자 (폐합)',4,4]};
+const SHAPES={I:['일자',1,0],L:['ㄱ자',2,1],U:['ㄷ자',3,2],O:['ㅁ자 (폐합)',4,4],P:['자유형',0,0]};
 const KEY='lgs-calc-v1',MKEY='lgs-calc-sync-v1'; // 이전 버전의 localStorage 키. 읽기만 하고 지우지 않는다
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const newRow=o=>Object.assign({id:rid(),name:'벽체',shape:'I',L:5,sg:[3,3,3,3],tj:0,H:2.7,t:'C-65',s:450,sd:2,ly:1,b:'900×1800',th:'9.5T',n:0,w:0.9,h:2.1,ins:false},o||{});
@@ -481,7 +513,7 @@ const SAMPLE=()=>[
   newRow({name:'복도 벽체',L:12.5,tj:2,H:2.9,t:'C-65',s:450,sd:2,ly:1,b:'900×2400',th:'9.5T',n:2,w:0.9,h:2.1}),
   newRow({name:'창고 칸막이',shape:'U',sg:[1.8,3.4,1.8,3],H:2.4,t:'C-50',s:300,sd:1,ly:1,b:'900×1800',th:'9.5T',n:1,w:0.8,h:2.0})
 ];
-const segs=r=>r.shape&&r.shape!=='I'?(r.sg||[]).slice(0,SHAPES[r.shape][1]).map(x=>num(x)):[num(r.L)];
+const segs=r=>r.shape==='P'?polyRuns(r).runs.map(x=>x.l):r.shape&&r.shape!=='I'?(r.sg||[]).slice(0,SHAPES[r.shape][1]).map(x=>num(x)):[num(r.L)];
 let S={set:{},price:{},rows:[],sel:0,ceilings:[],csel:0,sample:false};
 const PR=[...TYPES.map(t=>['s_'+t,`스터드 ${t} (원/m)`]),...TYPES.map(t=>['r_'+t,`런너 ${t} (원/m)`]),
   ...THK.flatMap(th=>Object.keys(BOARDS).map(b=>[`b_${th} ${b}`,`석고보드 ${th} ${b} (원/매)`])),
@@ -503,7 +535,7 @@ const num=x=>{const v=parseFloat(x);return isFinite(v)&&v>0?v:0};
 function calc(r){
   const st=S.set,sg=segs(r),L=sg.reduce((a,b)=>a+b,0),H=num(r.H),s=(num(r.s)||450)/1000,n=Math.floor(num(r.n)),ow=num(r.w),oh=Math.min(num(r.h),H);
   const [bw,bh]=BOARDS[r.b]||[0.9,1.8];
-  const co=(SHAPES[r.shape]||SHAPES.I)[2],tj=Math.floor(num(r.tj));
+  const co=r.shape==='P'?cornersOf(r):(SHAPES[r.shape]||SHAPES.I)[2],tj=Math.floor(num(r.tj));
   const base=sg.reduce((a,x)=>a+(x>0?Math.ceil(x/s-1e-9)+1:0),0);
   const sx=co*num(st.ce)+tj*num(st.te)+2*n;
   const s0=L>0?base+sx:0;
@@ -582,8 +614,9 @@ function figure(r,W,H){
   const c=calc(r);if(!c.L||!c.H)return {html:`<text x="${W/2}" y="60" text-anchor="middle" font-size="14" fill="var(--mut)">길이와 높이를 입력하면 그려집니다.</text>`,h:120};
   const ink='currentColor';let o='';
   // 평면 (ㄱ·ㄷ·ㅁ자일 때)
-  let top=0;
-  if(c.co){
+  let top=0;const PO=r.shape==='P',rn=PO?polyRuns(r).runs:null,nm=j=>PO?rn[j].n:'ABCD'[j];
+  if(PO){const g=polyWallPlan(r,W,H?Math.min(340,H*.45):Math.min(260,W*.62));o+=g.html;top=g.h+10}
+  else if(c.co){
     const P=H?Math.min(260,W*0.5,H*0.3):Math.min(140,W*0.32),D=[[1,0],[0,1],[-1,0],[0,-1]];
     const pts=[[0,0]];c.sg.forEach((v,j)=>{const [a,b]=pts[pts.length-1];pts.push([a+D[j][0]*v,b+D[j][1]*v])});
     const xs0=pts.map(p=>p[0]),ys0=pts.map(p=>p[1]),mx=Math.min(...xs0),my=Math.min(...ys0);
@@ -601,9 +634,9 @@ function figure(r,W,H){
   const w=c.L*k,h=c.H*k,x0=(W-w)/2,y0=top+pad,Ht=y0+h+pad;
   o+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="var(--con)"/>`;
   const [bw]=BOARDS[r.b]||[0.9,1.8];
-  if(!c.co)o+=`<text x="${x0}" y="14" font-size="12" fill="var(--mut)">평면</text><line x1="${x0}" y1="30" x2="${x0+w}" y2="30" stroke="${ink}" stroke-width="6"/>`;
+  if(!c.co&&!PO)o+=`<text x="${x0}" y="14" font-size="12" fill="var(--mut)">평면</text><line x1="${x0}" y1="30" x2="${x0+w}" y2="30" stroke="${ink}" stroke-width="6"/>`;
   const ops=[];for(let j=0;j<c.n;j++){const cx=c.L*(j+1)/(c.n+1);ops.push([Math.max(0,cx-c.ow/2),Math.min(c.L,cx+c.ow/2)])}
-  if(!c.co)ops.forEach(([a,b])=>{o+=`<rect x="${x0+a*k}" y="26" width="${(b-a)*k}" height="8" fill="var(--y)" stroke="#111" stroke-width="1"/>`});
+  if(!c.co&&!PO)ops.forEach(([a,b])=>{o+=`<rect x="${x0+a*k}" y="26" width="${(b-a)*k}" height="8" fill="var(--y)" stroke="#111" stroke-width="1"/>`});
   let off=0;const cx=[];
   c.sg.forEach((v,j)=>{
     for(let x=bw;x<v-1e-6;x+=bw)o+=`<line x1="${x0+(off+x)*k}" y1="${y0}" x2="${x0+(off+x)*k}" y2="${y0+h}" stroke="var(--mut)" stroke-dasharray="3 4" stroke-width="1"/>`;
@@ -616,12 +649,167 @@ function figure(r,W,H){
   ops.forEach(([a,b])=>{o+=`<line x1="${x0+a*k}" y1="${y0}" x2="${x0+a*k}" y2="${y0+h}" stroke="${ink}" stroke-width="2"/><line x1="${x0+b*k}" y1="${y0}" x2="${x0+b*k}" y2="${y0+h}" stroke="${ink}" stroke-width="2"/><rect x="${x0+a*k}" y="${y0+(c.H-c.oh)*k}" width="${(b-a)*k}" height="${c.oh*k}" fill="var(--y)" stroke="#111" stroke-width="1.5"/>`});
   cx.forEach(X=>{o+=`<line x1="${x0+X*k}" y1="${y0-6}" x2="${x0+X*k}" y2="${y0+h+6}" stroke="${ink}" stroke-width="1" stroke-dasharray="8 3"/><circle cx="${x0+X*k}" cy="${y0-12}" r="5" fill="var(--y)" stroke="#111" stroke-width="1.5"/>`});
   o+=`<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="${ink}" stroke-width="5"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="${ink}" stroke-width="5"/>`;
-  let o2=0;c.sg.forEach((v,j)=>{o+=`<text x="${x0+(o2+v/2)*k}" y="${y0+h+24}" text-anchor="middle" font-size="13" fill="${ink}">${c.co?'ABCD'[j]+' ':''}${f(v,2)} m</text>`;o2+=v});
+  let o2=0;c.sg.forEach((v,j)=>{o+=`<text x="${x0+(o2+v/2)*k}" y="${y0+h+24}" text-anchor="middle" font-size="13" fill="${ink}">${PO&&v*k<44?'':(c.co?nm(j)+' ':'')+f(v,2)+' m'}</text>`;o2+=v});
   o+=`<text x="${x0-10}" y="${y0+h/2}" text-anchor="middle" font-size="13" fill="${ink}" transform="rotate(-90 ${x0-10} ${y0+h/2})">${f(c.H,2)} m</text>`;
   o+=`<text x="${Math.max(4,Math.min(x0,W-(c.co?285:170)))}" y="${y0-(c.co?22:10)}" font-size="12" fill="var(--mut)">${c.co?'전개 입면 · 노란 점 = 코너 · ':''}점선 = 보드 이음(${esc(r.b)})</text>`;
   return {html:o,h:Ht};
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* ---- 자유형 벽체 · 다각형 천장: 변(길이 m, 방향°)을 이어 만든 외곽선 ----
+   poly=[{l:길이, a:각도, e:추정 여부, k:앞 변과 이어진 곡선}]. 각도는 CAD처럼 → 0°, ↑ 90°, 반시계 방향. 화면 좌표는 y가 아래로 커진다 */
+const DIRS=[[0,'→'],[270,'↓'],[180,'←'],[90,'↑']];
+const angOf=x=>{const v=parseFloat(x);return isFinite(v)?((v%360)+360)%360:0};
+const unitOf=a=>{a=angOf(a);const q=a/90;if(Number.isInteger(q))return [[1,0],[0,-1],[-1,0],[0,1]][q];const t=a*Math.PI/180;return [Math.cos(t),-Math.sin(t)]};
+const angTo=(p,q)=>angOf((Math.atan2(p[1]-q[1],q[0]-p[0])*180/Math.PI).toFixed(4)),dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),r4=x=>+x.toFixed(4);
+const turnOf=(a,b)=>{const d=Math.abs(angOf(a)-angOf(b));return Math.min(d,360-d)};
+const segL=i=>i<26?String.fromCharCode(65+i):String.fromCharCode(65+i%26)+Math.floor(i/26);
+const CLOSE=.01; // 폐합 허용 오차 10mm
+// 길이가 있는 변만 이어 꼭짓점을 구한다. gap = 마지막 점과 시작점의 거리
+function polyPts(r){
+  const es=(Array.isArray(r.poly)?r.poly:[]).map((e,i)=>({l:num(e.l),a:angOf(e.a),e:!!e.e,k:!!e.k,i})).filter(e=>e.l>0),p=[[0,0]];
+  es.forEach(e=>{const u=unitOf(e.a),q=p[p.length-1];p.push([q[0]+u[0]*e.l,q[1]+u[1]*e.l])});
+  const gap=es.length?dist(p[p.length-1],p[0]):0;return {es,p,gap};
+}
+// 자유형 벽체의 직선 구간. 방향이 같은 변은 한 구간이다(곧은 벽을 나눠 넣어도 스터드가 늘지 않게)
+function polyRuns(r){
+  const {es,p,gap}=polyPts(r),closed=!!r.cl&&es.length>1,list=es.map(e=>({...e,n:segL(e.i)}));
+  if(closed&&gap>CLOSE)list.push({l:gap,a:angTo(p[p.length-1],p[0]),n:'닫힘',auto:true});
+  const o=[];list.forEach(e=>{const q=o[o.length-1];if(q&&(e.k||turnOf(q.end,e.a)<.05)){q.l+=e.l;q.end=e.a;q.n+='+'+e.n}else o.push({l:e.l,a:e.a,end:e.a,k:e.k,n:e.n})});
+  if(closed&&o.length>2&&(o[0].k||turnOf(o[o.length-1].end,o[0].a)<.05)){const q=o.pop();o[0].l+=q.l;o[0].n=q.n+'+'+o[0].n}
+  return {runs:o,co:closed?o.length:Math.max(0,o.length-1),closed};
+}
+const cornersOf=r=>polyRuns(r).co;
+const shoelace=p=>{let a=0;p.forEach((q,i)=>{const n=p[(i+1)%p.length];a+=q[0]*n[1]-n[0]*q[1]});return Math.abs(a)/2};
+function polyCross(p){
+  const n=p.length;if(n>400)return false;const s=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(!i&&j===n-1)continue;const a=p[i],b=p[(i+1)%n],c=p[j],d=p[(j+1)%n];if(s(a,b,c)*s(a,b,d)<-1e-9&&s(c,d,a)*s(c,d,b)<-1e-9)return true}
+  return false;
+}
+function polyInfo(r){
+  const {es,p,gap}=polyPts(r),v=gap<=CLOSE&&p.length>3?p.slice(0,-1):p,ok=v.length>2;
+  return {es,v,gap,n:ok?v.length:0,A:ok?shoelace(v):0,P:es.reduce((a,e)=>a+e.l,0),cross:ok&&polyCross(v),est:es.filter(e=>e.e).length};
+}
+// 다각형 천장틀. 외곽 상자의 끝에서부터 간격마다 줄을 긋고(직사각형과 같은 규칙) 다각형 안쪽 구간만 센다
+function polyGrid(v,{cg,mg,hg,cross}){
+  // 10mm 안에서 어긋난 좌표는 같은 값으로 본다. 반올림 때문에 외곽선 위의 줄이 빠지지 않게 하기 위해서다
+  const snap=i=>{const m=new Map();let b=null;[...new Set(v.map(p=>p[i]))].sort((a,c)=>a-c).forEach(x=>{if(b==null||x-b>.01)b=x;m.set(x,b)});return m};
+  const sx=snap(0),sy=snap(1),x0=Math.min(...sx.values()),y0=Math.min(...sy.values()),q=v.map(p=>[sx.get(p[0])-x0,sy.get(p[1])-y0]),W=Math.max(...q.map(p=>p[0])),D=Math.max(...q.map(p=>p[1]));
+  const N=(len,g)=>Math.min(20000,Math.ceil(len/g-1e-9)+1),at=(i,n,g,len)=>i===n-1?len:Math.min(len,i*g);
+  const cut=(t,s)=>{const o=[];q.forEach((a,i)=>{const b=q[(i+1)%q.length];if((a[1-s]<=t)!==(b[1-s]<=t))o.push(a[s]+(t-a[1-s])*(b[s]-a[s])/(b[1-s]-a[1-s]))});return o.sort((a,b)=>a-b)};
+  // 줄이 외곽선과 겹치면 그 변도 포함하도록 바로 위와 아래를 합친다
+  const sec=(t,s)=>{const iv=[];[t-1e-6,t+1e-6].forEach(u=>{const c=cut(u,s);for(let i=0;i+1<c.length;i+=2)iv.push([c[i],c[i+1]])});iv.sort((a,b)=>a[0]-b[0]);const o=[];iv.forEach(x=>{const l=o[o.length-1];if(l&&x[0]<=l[1]+1e-5)l[1]=Math.max(l[1],x[1]);else o.push([...x])});return o.filter(x=>x[1]-x[0]>1e-3)};
+  const lines=(len,g,s)=>{const n=N(len,g),o=[];for(let i=0;i<n;i++){const t=at(i,n,g,len);sec(t,s).forEach(x=>o.push([t,x[0],x[1]]))}return o};
+  const cnt=(a,b,g,len)=>{const n=N(len,g),lo=Math.max(0,Math.ceil((a-1e-4)/g)),hi=Math.min(n-2,Math.floor((b+1e-4)/g));return Math.max(0,hi-lo+1)+(len>=a-1e-4&&len<=b+1e-4?1:0)};
+  const C=lines(D,cg,0),M=lines(W,mg,1),X=cross?lines(D,mg,0):[],len=l=>l.reduce((a,x)=>a+x[2]-x[1],0);
+  return {C,M,X,W,D,x0,y0,cM:len(C),mM:len(M),xM:len(X),hang:C.reduce((a,x)=>a+cnt(x[1],x[2],hg,W),0),clip:C.reduce((a,x)=>a+cnt(x[1],x[2],mg,W),0),
+    joint:(l,st)=>l.reduce((a,x)=>a+Math.max(0,Math.ceil((x[2]-x[1])/st-1e-6)-1),0)};
+}
+const flipXY=v=>v.map(p=>[p[1],p[0]]);
+
+/* 외곽선 그림. 변마다 이름과 길이를 바깥쪽에 적는다 */
+function polyMap(v,W,maxH,px=52,py=28){
+  const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,k=Math.min((W-px*2)/(w||1e-9),(maxH-py*2)/(h||1e-9)),n=x=>+x.toFixed(2);
+  const ox=(W-w*k)/2;return {k,H:h*k+py*2,X:x=>n(ox+(x-x0)*k),Y:y=>n(py+(y-y0)*k)};
+}
+const mapPath=(m,v,z)=>'M'+v.map(p=>m.X(p[0])+' '+m.Y(p[1])).join('L')+(z?'Z':'');
+function polyLabels(m,r,short){
+  const {es,p,gap}=polyPts(r),n=es.length;let o='',sg=0;p.forEach((q,i)=>{const z=p[(i+1)%p.length];sg+=q[0]*z[1]-z[0]*q[1]});const s=sg>=0?1:-1;
+  const lab=(a,b,t,c)=>{const l=dist(a,b)*m.k;if(l<(n>8?24:14))return;const dx=(b[0]-a[0])*m.k/l,dy=(b[1]-a[1])*m.k/l,nx=dy*s,ny=-dx*s,x=m.X((a[0]+b[0])/2)+nx*9,y=m.Y((a[1]+b[1])/2)+ny*11+4;
+    o+=`<text class="elen" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${nx>.4?'start':nx<-.4?'end':'middle'}" font-size="12" fill="${c||'currentColor'}" stroke="var(--card)" stroke-width="3" paint-order="stroke">${t}</text>`};
+  es.forEach((e,i)=>lab(p[i],p[i+1],short?segL(e.i):`${segL(e.i)} ${f(e.l,2)}`));
+  if(gap>CLOSE&&n>1&&(r.cl||'dir' in r))lab(p[n],p[0],`${r.cl?'':'열림 '}${f(gap,2)}`,'light-dark(#b3261e,#ff9a8f)');
+  return o;
+}
+function polyWallPlan(r,W,maxH){
+  const {p,gap}=polyPts(r),m=polyMap(p,W,maxH),n=p.length-1,z=r.cl&&n>1&&gap<=CLOSE;let o=`<path class="pwall" d="${mapPath(m,z?p.slice(0,-1):p,z)}" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/>`;
+  if(r.cl&&n>1&&gap>CLOSE)o+=`<path d="${mapPath(m,[p[n],p[0]])}" stroke="light-dark(#b3261e,#ff9a8f)" stroke-width="4" stroke-dasharray="7 4" fill="none"/>`;
+  if(p.length<60)p.slice(z?1:0).forEach((q,i)=>{o+=`<circle cx="${m.X(q[0])}" cy="${m.Y(q[1])}" r="4" fill="var(--y)" stroke="#111" stroke-width="1.2"/>`});
+  return {html:o+polyLabels(m,r),h:m.H};
+}
+function polyCeilFig(r,c,W,H){
+  const g=c.g,v=c.v,V=r.dir==='V',m=polyMap(v,W,H?H-46:Math.min(480,W*.85)),ink='currentColor',n1=x=>+x.toFixed(2);
+  // 격자는 캐링 방향을 가로로 놓고 계산했으므로 세로 방향이면 다시 뒤집는다
+  const pt=(a,t)=>V?[m.X(t+g.y0),m.Y(a+g.x0)]:[m.X(a+g.x0),m.Y(t+g.y0)],hl=l=>l.map(([t,a,b])=>`M${pt(a,t).join(' ')}L${pt(b,t).join(' ')}`).join(''),vl=l=>l.map(([t,a,b])=>`M${pt(t,a).join(' ')}L${pt(t,b).join(' ')}`).join('');
+  let o=`<path d="${mapPath(m,v,1)}" fill="var(--con)" stroke="${ink}" stroke-width="2"/>`;
+  o+=`<path class="mbar" d="${vl(g.M)}${hl(g.X)}" fill="none" stroke="var(--mut)" stroke-width="${Math.min(1,Math.max(.4,c.mg*m.k*.15))}"/><path class="carry" d="${hl(g.C)}" fill="none" stroke="${ink}" stroke-width="${Math.min(3.5,Math.max(1.2,c.cg*m.k*.12))}"/>`;
+  // 개구부 위치는 입력받지 않으므로 안쪽에 고르게 놓는다
+  const in_=p=>{let q=false;v.forEach((a,i)=>{const b=v[(i+1)%v.length];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<a[0]+(p[1]-a[1])*(b[0]-a[0])/(b[1]-a[1]))q=!q});return q};
+  const ox=Math.min(...v.map(p=>p[0])),oy=Math.min(...v.map(p=>p[1])),bw=Math.max(...v.map(p=>p[0]))-ox,bh=Math.max(...v.map(p=>p[1]))-oy;
+  const put=(n,ow,oh,sh)=>{if(!n||!ow||!oh)return;let k=Math.max(1,Math.ceil(Math.sqrt(n))),s=[];for(;k<80;k++){const nx=Math.max(1,Math.round(k*Math.sqrt(bw/bh))),ny=Math.max(1,Math.round(k*Math.sqrt(bh/bw)));s=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const q=[ox+bw*(i+sh)/nx,oy+bh*(j+sh)/ny];if(in_(q))s.push(q)}if(s.length>=n)break}
+    for(let i=0;i<Math.min(n,s.length);i++){const q=s[Math.floor(i*s.length/n)];o+=`<rect class="op" x="${n1(m.X(q[0])-ow*m.k/2)}" y="${n1(m.Y(q[1])-oh*m.k/2)}" width="${n1(ow*m.k)}" height="${n1(oh*m.k)}" fill="var(--y)" stroke="#111" stroke-width="1.2"/>`}};
+  put(c.ln,num(r.lw),num(r.lh),.5);put(c.an,num(r.aw),num(r.ah),.35);
+  if(c.sA){const cx=v.reduce((a,p)=>a+p[0],0)/v.length,cy=v.reduce((a,p)=>a+p[1],0)/v.length,q=Math.min(.9,c.sL/(c.P||1));o+=`<path class="stp" d="${mapPath(m,v.map(p=>[cx+(p[0]-cx)*q,cy+(p[1]-cy)*q]),1)}" fill="none" stroke="light-dark(#b3261e,#ff9a8f)" stroke-width="2.5" stroke-dasharray="8 4"/>`}
+  const n=Math.ceil(g.W/c.hg-1e-9)+1,dot=Math.max(2,Math.min(8,c.hg*m.k*.4,c.cg*m.k*.4));let d='';g.C.forEach(([t,a,b])=>{for(let i=0;i<n;i++){const x=i===n-1?g.W:i*c.hg;if(x>=a-1e-4&&x<=b+1e-4)d+=`M${pt(x,t).join(' ')}h0`}});
+  o+=`<path d="${d}" stroke="var(--card)" stroke-width="${n1(dot+2.5)}" stroke-linecap="round"/><path class="hang" d="${d}" stroke="light-dark(#1259b8,#8fbfff)" stroke-width="${n1(dot)}" stroke-linecap="round"/>`;
+  if(c.gap>CLOSE){const {p}=polyPts(r);o+=`<path d="${mapPath(m,[p[p.length-1],p[0]])}" stroke="light-dark(#b3261e,#ff9a8f)" stroke-width="3" stroke-dasharray="6 4"/>`}
+  const T=(y,t)=>`<text x="${W/2}" y="${n1(y)}" text-anchor="middle" font-size="${Math.min(12,n1(W/23))}" fill="var(--mut)">${t}</text>`;
+  o+=polyLabels(m,r)+T(m.H+12,`굵은 선 캐링 @${f(c.cg*1000)} · 얇은 선 ${sysName(r)} @${f(c.mg*1000)} · 파란 점 달대`);
+  if(c.op||c.sA)o+=T(m.H+30,`${[c.op&&'노란 사각형 개구부',c.sA&&'빨간 점선 단차'].filter(Boolean).join(' · ')} (위치는 개략)`);
+  return {html:o,h:m.H+(c.op||c.sA?38:20)};
+}
+
+/* 변 입력칸. pre = w(벽체) / k(천장) */
+function polyForm(r,pre){
+  const P=Array.isArray(r.poly)?r.poly:[];
+  return `<div class="poly"><p class="muted">${pre==='w'?'벽을 따라가며 구간 길이와 방향을 차례로 넣으세요.':'외곽선을 한 바퀴 돌며 변 길이와 방향을 넣으세요.'} 각도는 → 0°, ↑ 90°입니다(반시계 방향).</p>
+    ${P.map((e,i)=>{const a=angOf(e.a),c=!DIRS.some(d=>d[0]===a)||e.c,L=segL(i);return `<div class="pe"><b>${L}</b><div><input id="${pre}_pl${i}" data-pe="l" data-pi="${i}" type="number" inputmode="decimal" step="any" min="0" aria-label="${L} 길이 (m)" placeholder="길이 m" value="${esc(e.l)}">${e.e?'<i class="est">추정</i>':''}</div>
+      <select id="${pre}_pd${i}" data-pe="d" data-pi="${i}" aria-label="${L} 방향">${DIRS.map(([v,t])=>`<option value="${v}"${!c&&v===a?' selected':''}>${t}</option>`).join('')}<option value="x"${c?' selected':''}>각도</option></select>
+      ${c?`<input id="${pre}_pa${i}" data-pe="a" data-pi="${i}" type="number" inputmode="decimal" step="any" aria-label="${L} 각도 (°)" value="${esc(e.a)}">`:'<span></span>'}<button data-pact="del" data-pi="${i}" aria-label="${L} 삭제">×</button></div>`}).join('')}
+    <div class="btns"><button data-pact="add">+ ${pre==='w'?'구간':'변'} 추가</button>${pre==='k'?'<button data-pact="close">시작점까지 변 잇기</button>':''}</div>
+    ${pre==='w'?`<div class="chk"><input type="checkbox" id="w_pcl" data-pe="cl"${r.cl?' checked':''}><label for="w_pcl">폐합 (마지막 점을 시작점과 연결)</label></div>`:''}
+    <div id="${pre}_pmsg"></div></div>`;
+}
+function polyMsg(r,pre){
+  const e=$(pre+'_pmsg');if(!e)return;
+  if(r.shape!=='P'){e.innerHTML='';return}
+  const q=polyInfo(r),w=[];let h='';
+  if(pre==='k'){h=`면적 <b>${f(q.A,2)}m²</b> · 둘레 <b>${f(q.P,2)}m</b> · 꼭짓점 <b>${q.n}개</b> · 폐합 오차 <b>${f(q.gap*1000)}mm</b>`;if(q.es.length<3)w.push('변을 3개 이상 넣으세요.');else if(q.gap>CLOSE)w.push(gapText(q))}
+  else{const c=polyRuns(r);h=`총 길이 <b>${f(c.runs.reduce((a,x)=>a+x.l,0),2)}m</b> · 코너 <b>${c.co}개소</b>${r.cl&&q.es.length>1?q.gap>CLOSE?` · 닫는 구간 ${f(q.gap,2)}m 자동 추가`:' · 폐합됨':''}`}
+  if(q.cross)w.push('변이 서로 교차합니다. 방향을 확인하세요.');
+  if(q.est)w.push(`도면에서 잰 추정 길이가 ${q.est}개 있습니다. 도면 치수로 고치면 표시가 사라집니다.`);
+  e.innerHTML=`<p>${h}</p>${w.map(x=>`<p class="warn">${x}</p>`).join('')}`;
+}
+const gapText=q=>`<b>폐합 오차 ${f(q.gap*1000)}mm</b> · 마지막 점이 시작점과 만나지 않습니다. 빠진 변이나 잘못된 길이가 있는지 확인하세요. 면적은 두 점을 직선으로 이은 값입니다.`;
+const polyRow=()=>view==='ceil'?[S.ceilings[S.csel],'k']:[S.rows[S.sel],'w'];
+const polyDraw=pre=>{if(pre==='k')renderCeil();else renderWall();renderTotals()};
+function polyInput(t){
+  const [r,pre]=polyRow(),k=t.dataset.pe;if(!r)return;
+  if(k==='cl'){r.cl=t.checked;S.sample=false;renderTotals();return}
+  const e=r.poly[+t.dataset.pi];if(!e)return;if(pre==='w')S.sample=false;
+  if(k==='l'){e.l=t.value;if(e.e){delete e.e;t.nextElementSibling?.remove()}renderTotals();return}
+  delete e.k;
+  if(k==='a'){e.a=t.value;e.c=true;renderTotals();return}
+  if(t.value==='x')e.c=true;else{e.a=+t.value;delete e.c}
+  polyDraw(pre);$(`${pre}_pd${t.dataset.pi}`)?.focus();
+}
+function polyAct(b){
+  const [r,pre]=polyRow();if(!r)return;const k=b.dataset.pact;
+  if(k==='del')r.poly.splice(+b.dataset.pi,1);
+  else if(k==='add'){const l=r.poly[r.poly.length-1];r.poly.push({l:'',a:l?angOf(angOf(l.a)-90):0})}
+  else{const {p,gap,es}=polyPts(r);if(es.length<2||gap<=CLOSE){toast(es.length<2?'변을 2개 이상 넣은 뒤에 이을 수 있습니다.':'이미 시작점과 만납니다.');return}r.poly=r.poly.filter(e=>num(e.l));r.poly.push({l:r4(gap),a:angTo(p[p.length-1],p[0])})}
+  if(pre==='w')S.sample=false;polyDraw(pre);if(k==='add')$(`${pre}_pl${r.poly.length-1}`)?.focus();
+}
+// 형태를 바꿀 때 지금 치수를 외곽선으로 옮긴다. 다른 형태로 갔다가 돌아오면 넣었던 외곽선을 되살린다
+const polyKeep=new Map();
+function toShape(r,to,isCeil){
+  if(r.shape==='P'){polyKeep.set(r.id,{poly:r.poly,cl:r.cl,dir:r.dir});delete r.poly;delete r.cl;delete r.dir}
+  const from=r.shape;r.shape=to;if(to!=='P')return;
+  const k=polyKeep.get(r.id);let D=[0,270,180,90],l;
+  if(isCeil)l=from==='F'?[1,1,1,1].map(()=>r4(Math.sqrt(num(r.area)))):[r.w,r.d,r.w,r.d];
+  else l=from==='I'||!from?[r.L]:(r.sg||[]).slice(0,SHAPES[from][1]);
+  Object.assign(r,k?{poly:k.poly}:{poly:l.map((x,i)=>({l:x,a:D[i]}))});
+  if(isCeil)r.dir=k&&k.dir||'H';else r.cl=k?!!k.cl:from==='O';
+}
+const cleanPoly=a=>(Array.isArray(a)?a:[]).slice(0,5000).map(e=>{e=obj(e);const o={l:prim(e.l,''),a:prim(e.a,0)};if(e.e)o.e=true;if(e.k)o.k=true;if(e.c)o.c=true;return o});
+const polyText=r=>(r.poly||[]).filter(e=>num(e.l)).map(e=>{const d=DIRS.find(x=>x[0]===angOf(e.a));return (d?d[1]:nv(angOf(e.a))+'° ')+nv(e.l)});
+function polyDiff(p,r,out){
+  const x=p.shape==='P'?polyText(p):null,y=r.shape==='P'?polyText(r):null;
+  if(!y){return}if(!x){out.push(`${r.name} 외곽선 ${y.length}변 (${y.slice(0,8).join(' ')}${y.length>8?' …':''})`);return}
+  if(x.length!==y.length)out.push(`${r.name} 외곽선 ${x.length}변 → ${y.length}변`);else y.forEach((v,i)=>{if(v!==x[i])out.push(`${r.name} 변 ${segL(i)} ${x[i]} → ${v}`)});
+  if(!!p.cl!==!!r.cl)out.push(`${r.name} 폐합 ${p.cl?'예':'아니오'} → ${r.cl?'예':'아니오'}`);
+  if(r.dir&&(p.dir||'H')!==r.dir)out.push(`${r.name} 캐링 방향 ${p.dir==='V'?'세로':'가로'} → ${r.dir==='V'?'세로':'가로'}`);
+}
 
 /* ==== 경량철골 천장: 벽체 계산(calc·cost)과 별도로 계산한다 ==== */
 // 천장 산출 기준. 기본값은 회사 기준을 확인하기 전의 가정값
@@ -635,21 +823,24 @@ PR.push(['c_cc','캐링채널 (원/m)'],['c_mb','M-bar (원/m)'],['c_tb','T-bar 
 const newCeil=o=>Object.assign({id:rid(),name:'천장',shape:'R',w:4,d:3,area:12,peri:14,ph:0.5,sys:'M',th:'9.5T',b:'900×1800',ly:1,mold:true,an:0,aw:0.45,ah:0.45,ln:0,lw:0.6,lh:0.6,st:false,sh:0.2,sl:10,t:'C-50'},o||{});
 function calcCeil(r){
   const st=S.set,up=x=>Math.ceil(x-1e-9),v=k=>num(st[k])||DEF[k],pc=k=>1+num(st[k])/100;
-  const est=r.shape==='F',T=r.sys==='T',ly=num(r.ly)||1;
-  const A=est?num(r.area):num(r.w)*num(r.d),w=est?Math.sqrt(A):num(r.w),d=est?w:num(r.d),P=est?num(r.peri):2*(w+d),on=A>0;
+  const est=r.shape==='F',T=r.sys==='T',ly=num(r.ly)||1,pi=r.shape==='P'?polyInfo(r):null;
+  const A=pi?pi.A:est?num(r.area):num(r.w)*num(r.d),on=A>0;
   const cg=v('c_cg')/1000,hg=v('c_hg')/1000,mg=v(T?'c_tg':'c_mg')/1000,cl=v('c_cl'),ml=v('c_ml'),wl=v('c_wl'),fw=pc('c_fw'),bw=pc('c_bw');
-  const cN=on?up(d/cg)+1:0,cM=cN*w;            // 캐링채널: 가로 방향
-  const mN=on?up(w/mg)+1:0,mM=mN*d;            // M-bar(또는 T-bar 주부재): 세로 방향
-  const xN=on&&T?up(d/mg)+1:0,xM=xN*w;         // T-bar 부부재: 가로 방향
-  const hN=on?up(w/hg)+1:0,hang=cN*hN,clip=cN*mN;
-  const jc=cN*Math.max(0,up(w/cl)-1),jm=mN*Math.max(0,up(d/ml)-1);
+  // 다각형은 실제 형상으로 줄을 긋는다. 캐링이 세로 방향이면 가로·세로를 바꿔 계산한다
+  const g=pi&&on?polyGrid(r.dir==='V'?flipXY(pi.v):pi.v,{cg,mg,hg,cross:T}):null;
+  const w=pi?(g?g.W:0):est?Math.sqrt(A):num(r.w),d=pi?(g?g.D:0):est?w:num(r.d),P=pi?pi.P:est?num(r.peri):2*(w+d);
+  const cN=g?g.C.length:on?up(d/cg)+1:0,cM=g?g.cM:cN*w;            // 캐링채널: 가로 방향
+  const mN=g?g.M.length:on?up(w/mg)+1:0,mM=g?g.mM:mN*d;            // M-bar(또는 T-bar 주부재): 세로 방향
+  const xN=g?g.X.length:on&&T?up(d/mg)+1:0,xM=g?g.xM:xN*w;         // T-bar 부부재: 가로 방향
+  const hN=on?up(w/hg)+1:0,hang=g?g.hang:cN*hN,clip=g?g.clip:cN*mN;
+  const jc=g?g.joint(g.C,cl):cN*Math.max(0,up(w/cl)-1),jm=g?g.joint(g.M,ml):mN*Math.max(0,up(d/ml)-1);
   const cB=up(cM*fw/cl),mB=up((mM+xM)*fw/ml),wM=r.mold&&on?P:0,wB=up(wM*fw/wl);
   const an=Math.floor(num(r.an)),ln=Math.floor(num(r.ln)),op=Math.min(A,an*num(r.aw)*num(r.ah)+ln*num(r.lw)*num(r.lh)),net=A-op;
   const sH=r.st&&on?num(r.sh):0,sL=r.st&&on?num(r.sl):0,sA=sH*sL;
   const sN=sA>0?up((up(sL/(v('c_sg')/1000))+1)*fw):0,rl=num(st.rl)||3,sR=sA>0?up(2*sL*fw/rl):0;
   const work=((T?0:net)+sA)*ly,[bx,by]=BOARDS[r.b]||[0.9,1.8],bd=up(work*bw/(bx*by)),sc=Math.ceil(work*num(st.c_sc)-1e-9);
   const tx=T?up(net*bw/(mg*mg)):0;
-  return {est,T,A,w,d,P,cg,hg,mg,cN,cM,cB,mN,mM,mB,xN,xM,hN,hang,bolt:hang*num(r.ph),clip,jc,jm,wM,wB,an,ln,op,net,sH,sL,sA,sN,sR,work,bd,bd0:work/(bx*by),sc,tx,txA:T?net:0};
+  return {est,g,v:pi?pi.v:null,n:pi?pi.n:0,gap:pi?pi.gap:0,crossed:!!pi&&pi.cross,T,A,w,d,P,cg,hg,mg,cN,cM,cB,mN,mM,mB,xN,xM,hN,hang,bolt:hang*num(r.ph),clip,jc,jm,wM,wB,an,ln,op,net,sH,sL,sA,sN,sR,work,bd,bd0:work/(bx*by),sc,tx,txA:T?net:0};
 }
 function costCeil(r,c){
   const P=k=>num(S.price[k]),st=S.set,cl=num(st.c_cl)||DEF.c_cl,ml=num(st.c_ml)||DEF.c_ml,wl=num(st.c_wl)||DEF.c_wl,rl=num(st.rl)||3;
@@ -668,11 +859,11 @@ function cgroup(){
   g.tot=g.mat+g.lab;g.per=g.A>0?g.tot/g.A:0;return g;
 }
 const merge=(a,b)=>{const o=Object.assign({},a);for(const k in b)o[k]=(o[k]||0)+b[k];return o};
-const ceilDim=(r,c)=>c.est?`추정 · ${f(c.A,2)} m²`:`${f(c.w,2)} × ${f(c.d,2)} m`;
+const ceilDim=(r,c)=>r.shape==='P'?`다각형 ${c.n}변 · ${f(c.A,2)} m²`:c.est?`추정 · ${f(c.A,2)} m²`:`${f(c.w,2)} × ${f(c.d,2)} m`;
 const sysName=r=>r.sys==='T'?'T-bar':'M-bar';
 const CH=['천장','형태','방식','면적 m²','둘레 m','천장 속 m','캐링 줄','캐링 m','캐링 본','M/T-bar 줄','M/T-bar m','M/T-bar 본','달대 개','클립 개','조인트 개','몰딩 m','몰딩 본','개구부 m²','단차 m²','단차 스터드 본','단차 런너 본','보드','보드 매','텍스 매','피스','자재비','노무비','실행금액','m²당 단가'];
 // 화면 표와 엑셀 복사가 같은 값을 쓴다. n(값, 소수 자릿수)이 숫자 표기를 정한다
-const ceilRow=(r,n)=>{const c=calcCeil(r),p=costCeil(r,c);return [r.name,c.est?'직접 입력(추정)':`${n(c.w,2)}×${n(c.d,2)}`,sysName(r),n(c.A,2),n(c.P,2),n(num(r.ph),2),n(c.cN),n(c.cM,1),n(c.cB),c.xN?`${n(c.mN)}+${n(c.xN)}`:n(c.mN),n(c.mM+c.xM,1),n(c.mB),n(c.hang),n(c.clip),n(c.jc+c.jm),n(c.wM,1),n(c.wB),n(c.op,2),n(c.sA,2),n(c.sN),n(c.sR),c.bd?`${r.th} ${r.b}`:'-',n(c.bd),n(c.tx),n(c.sc),n(p.mat),n(p.lab),n(p.tot),n(p.per)]};
+const ceilRow=(r,n)=>{const c=calcCeil(r),p=costCeil(r,c);return [r.name,r.shape==='P'?`다각형 ${c.n}변`:c.est?'직접 입력(추정)':`${n(c.w,2)}×${n(c.d,2)}`,sysName(r),n(c.A,2),n(c.P,2),n(num(r.ph),2),n(c.cN),n(c.cM,1),n(c.cB),c.xN?`${n(c.mN)}+${n(c.xN)}`:n(c.mN),n(c.mM+c.xM,1),n(c.mB),n(c.hang),n(c.clip),n(c.jc+c.jm),n(c.wM,1),n(c.wB),n(c.op,2),n(c.sA,2),n(c.sN),n(c.sR),c.bd?`${r.th} ${r.b}`:'-',n(c.bd),n(c.tx),n(c.sc),n(p.mat),n(p.lab),n(p.tot),n(p.per)]};
 function ceilTable(g){
   const ft=['합계','','',f(g.A,2),'','','',f(g.cM,1),f(g.cB),'',f(g.mM+g.tM,1),f(g.mB+g.tB),f(g.hang),f(g.clip),f(g.joint),f(g.wM,1),f(g.wB),'','',f(sum(g.st)),f(sum(g.ru)),'',f(sum(g.bo)),f(g.tx),f(g.sc),f(g.mat),f(g.lab),f(g.tot),f(g.per)];
   const row=(r,t='td')=>`<tr>${r.map((v,j)=>`<${t}${j||t==='th'?'':' class="name"'}>${esc(v)}</${t}>`).join('')}</tr>`;
@@ -709,23 +900,24 @@ function renderCeil(){
   const i=S.csel,r=S.ceilings[i];if(!r){$('ceilForm').innerHTML='';return}
   $('cPos').textContent=`${i+1} / ${S.ceilings.length}`;$('cPrev').disabled=i<1;$('cNext').disabled=i>=S.ceilings.length-1;
   $('ceilForm').innerHTML=`<div class="fld"><label for="k_name">실명</label><input id="k_name" data-c="name" value="${esc(r.name)}"></div>
-    <div class="g">${cfield(r,'shape','형태',[['R','직사각형'],['F','직접 입력 (면적·둘레)']])}${r.shape==='F'?cfield(r,'area','면적 (m²)')+cfield(r,'peri','둘레 (m)'):cfield(r,'w','가로 (m)')+cfield(r,'d','세로 (m)')}
-    ${cfield(r,'ph','천장 속 높이 (m)')}${cfield(r,'sys','천장틀 방식',[['M','M-bar 시스템'],['T','T-bar (텍스) 시스템']])}${ccheck(r,'mold','몰딩(월앵글)')}</div>
+    <div class="g">${cfield(r,'shape','형태',[['R','직사각형'],['P','다각형 (변 입력)'],['F','직접 입력 (면적·둘레)']])}${r.shape==='P'?cfield(r,'dir','캐링 방향',[['H','가로'],['V','세로']]):r.shape==='F'?cfield(r,'area','면적 (m²)')+cfield(r,'peri','둘레 (m)'):cfield(r,'w','가로 (m)')+cfield(r,'d','세로 (m)')}
+    ${cfield(r,'ph','천장 속 높이 (m)')}${cfield(r,'sys','천장틀 방식',[['M','M-bar 시스템'],['T','T-bar (텍스) 시스템']])}${ccheck(r,'mold','몰딩(월앵글)')}</div>${r.shape==='P'?`<h3>외곽선</h3>${polyForm(r,'k')}`:''}
     <h3>${r.sys==='T'?'단차 수직면 보드 (평면은 텍스)':'석고보드'}</h3><div class="g">${cfield(r,'th','보드 두께',THK)}${cfield(r,'b','보드 규격',Object.keys(BOARDS))}${cfield(r,'ly','겹수',[[1,'1겹'],[2,'2겹']])}</div>
     <h3>개구부</h3><div class="g g3">${cfield(r,'an','점검구 수 (개)')}${cfield(r,'aw','점검구 가로 (m)')}${cfield(r,'ah','점검구 세로 (m)')}${cfield(r,'ln','등기구 수 (개)')}${cfield(r,'lw','등기구 가로 (m)')}${cfield(r,'lh','등기구 세로 (m)')}</div>
     <h3>단차(우물천장)</h3><div class="g">${ccheck(r,'st','단차 있음')}${r.st?cfield(r,'sh','단차 높이 (m)')+cfield(r,'sl','단차 둘레 (m)')+cfield(r,'t','단차 스터드·런너 규격',TYPES):''}</div>`;
+  polyMsg(r,'k');
 }
 function renderCeilRes(){
   const r=S.ceilings[S.csel];if(!r){$('ceilRes').innerHTML='';return}
-  const c=calcCeil(r),p=costCeil(r,c),B=sysName(r),L=[
+  const c=calcCeil(r),p=costCeil(r,c),B=sysName(r);polyMsg(r,'k');const L=[
     ['캐링채널',`${f(c.cN)}줄 · ${f(c.cM,1)}m`,`${f(c.cB)}본`],[B,`${c.xN?`주 ${f(c.mN)}줄 + 부 ${f(c.xN)}줄`:`${f(c.mN)}줄`} · ${f(c.mM+c.xM,1)}m`,`${f(c.mB)}본`],
-    ['달대 (인서트·볼트·행거)',`${f(c.cN)}줄 × ${f(c.hN)}개 · 볼트 L=${f(num(r.ph),2)}m`,`${f(c.hang)}개`],['클립',`${f(c.cN)} × ${f(c.mN)}`,`${f(c.clip)}개`],
+    ['달대 (인서트·볼트·행거)',`${c.g?`캐링선 위 @${f(c.hg*1000)}`:`${f(c.cN)}줄 × ${f(c.hN)}개`} · 볼트 L=${f(num(r.ph),2)}m`,`${f(c.hang)}개`],['클립',c.g?'캐링과 M-bar 교차점'.replace('M-bar',B):`${f(c.cN)} × ${f(c.mN)}`,`${f(c.clip)}개`],
     ['조인트',`캐링 ${f(c.jc)} + ${B} ${f(c.jm)}`,`${f(c.jc+c.jm)}개`]];
   if(r.mold)L.push(['몰딩',`${f(c.wM,1)}m`,`${f(c.wB)}본`]);
   if(c.T)L.push(['텍스',`${f(c.txA,2)}m²`,`${f(c.tx)}매`]);
   if(!c.T||c.sA)L.push(['석고보드',`시공 ${f(c.work,2)}m² · 할증 전 ${f(c.bd0,1)}매`,`${f(c.bd)}매`],['피스','',`${f(c.sc)}개`]);
   if(c.sA)L.push(['단차 스터드',`${r.t} · L=${f(c.sH,2)}m`,`${f(c.sN)}본`],['단차 런너',`${r.t} · ${f(2*c.sL,1)}m`,`${f(c.sR)}본`]);
-  $('ceilRes').innerHTML=`${c.est?'<p class="warn"><b>추정</b> 면적이 같은 정사각형으로 보고 천장틀 수량을 계산했습니다. 몰딩은 입력한 둘레를 씁니다.</p>':''}
+  $('ceilRes').innerHTML=`${c.gap>CLOSE?`<p class="warn">${gapText(c)}</p>`:''}${c.est?'<p class="warn"><b>추정</b> 면적이 같은 정사각형으로 보고 천장틀 수량을 계산했습니다. 몰딩은 입력한 둘레를 씁니다.</p>':''}
     <div class="wres">${[c.T?['텍스',c.tx,'매',1]:['석고보드',c.bd,'매',1],['캐링채널',c.cB,'본'],[B,c.mB,'본'],['달대',c.hang,'개']].map(([l,n,u,h])=>`<div${h?' class="hl"':''}><span>${l}</span><b>${f(n)}<i>${u}</i></b></div>`).join('')}</div>
     <div class="wcost"><span>실행금액 <b>${f(p.tot)}원</b></span><span>m²당 <b>${f(p.per)}원</b></span><span>자재비 <b>${f(p.mat)}원</b></span><span>노무비 <b>${f(p.lab)}원</b></span></div>
     <div class="panel lst"><table class="mini"><tbody>${L.map(([a,b,v])=>`<tr><td>${a}<small>${b}</small></td><td><b>${v}</b></td></tr>`).join('')}</tbody></table>
@@ -742,8 +934,9 @@ function drawCeil(){
 // 천장 평면. 개구부와 단차의 위치는 입력받지 않으므로 개략으로 놓는다
 function ceilFigure(r,W,H){
   const c=calcCeil(r),msg=t=>({html:`<text x="${W/2}" y="60" text-anchor="middle" font-size="14" fill="var(--mut)">${t}</text>`,h:120});
-  if(!c.A)return msg(c.est?'면적을 입력하면 그려집니다.':'가로와 세로를 입력하면 그려집니다.');
+  if(!c.A)return msg(r.shape==='P'?'변을 3개 이상 넣으면 그려집니다.':c.est?'면적을 입력하면 그려집니다.':'가로와 세로를 입력하면 그려집니다.');
   if(c.hang>20000||c.mN+c.xN>2000||c.an+c.ln>2000)return msg('수량이 너무 많아 그림을 생략했습니다. 치수를 확인하세요.');
+  if(c.g)return polyCeilFig(r,c,W,H);
   const ink='currentColor',padX=34,top=22,bot=78,maxH=H?H-top-bot:Math.min(440,W*.8),k=Math.min((W-padX*2)/c.w,maxH/c.d),w=c.w*k,h=c.d*k,x0=(W-w)/2+4,y0=top,n1=v=>+v.toFixed(2);
   const at=(len,s,n)=>Array.from({length:n},(_,i)=>Math.min(len,i*s)),X=v=>n1(x0+v*k),Y=v=>n1(y0+v*k);
   const cy=at(c.d,c.cg,c.cN),mx=at(c.w,c.mg,c.mN),hx=at(c.w,c.hg,c.hN),xy=at(c.d,c.mg,c.xN),dot=Math.max(2,Math.min(8,c.hg*k*.4,c.cg*k*.4));
@@ -803,14 +996,14 @@ function cleanRow(x){
   for(const k in d)o[k]=k==='sg'?(Array.isArray(x.sg)?d.sg.map((v,j)=>prim(x.sg[j],v)):[num(x.L)||3,3,3,3]):prim(x[k],d[k]);
   if(!goodId(o.id))o.id=rid();
   if(!SHAPES[o.shape])o.shape='I';if(!TYPES.includes(o.t))o.t=d.t;if(!BOARDS[o.b])o.b=d.b;if(!THK.includes(o.th))o.th=d.th;
-  o.name=String(o.name);o.ins=!!o.ins;return o;
+  o.name=String(o.name);o.ins=!!o.ins;if(o.shape==='P'){o.poly=cleanPoly(x.poly);o.cl=!!x.cl}return o;
 }
 const cleanRows=a=>(Array.isArray(a)?a:[]).map(cleanRow);
 // 천장이 없던 버전의 현장·백업·이력은 빈 배열이 된다
 function cleanCeil(x){
   x=obj(x);const d=newCeil(),o={};for(const k in d)o[k]=prim(x[k],d[k]);
   if(!goodId(o.id))o.id=rid();
-  if(o.shape!=='F')o.shape='R';if(o.sys!=='T')o.sys='M';if(!BOARDS[o.b])o.b=d.b;if(!THK.includes(o.th))o.th=d.th;if(!TYPES.includes(o.t))o.t=d.t;
+  if(!['F','P'].includes(o.shape))o.shape='R';if(o.shape==='P'){o.poly=cleanPoly(x.poly);o.dir=x.dir==='V'?'V':'H'}if(o.sys!=='T')o.sys='M';if(!BOARDS[o.b])o.b=d.b;if(!THK.includes(o.th))o.th=d.th;if(!TYPES.includes(o.t))o.t=d.t;
   o.ly=num(o.ly)>=2?2:1;o.name=String(o.name);o.mold=!!o.mold;o.st=!!o.st;return o;
 }
 const cleanCeils=a=>(Array.isArray(a)?a:[]).map(cleanCeil);
@@ -861,7 +1054,7 @@ function renderSite(){const s=SITES.get(CUR);$('siteName').textContent=s?s.name:
 async function removeSite(id){
   const s=SITES.get(id);if(!s)return;
   SITES.delete(id);
-  try{const h=await DB.hist(s.key);await DB.del('hist',h.map(x=>x.id));await DB.del('sites',[s.key]);await DB.del('kv',['scan:'+s.key])}catch(e){storeFail(e)}
+  try{const h=await DB.hist(s.key);await DB.del('hist',h.map(x=>x.id));await DB.del('sites',[s.key]);await plansDel(s.key)}catch(e){storeFail(e)}
   if(id===CUR)fallback();
   sync();
 }
@@ -883,7 +1076,7 @@ const snapNow=()=>clone({set:S.set,price:S.price,rows:S.rows,ceilings:S.ceilings
 const nv=x=>f(num(x),2).replace(/\.?0+$/,'')||'0';
 const FIELDS=[['shape','형태',v=>(SHAPES[v]||SHAPES.I)[0]],['L','길이',nv],['H','높이',nv],['tj','T자 접합부',nv],['t','스터드 규격',String],['s','스터드 간격',v=>'@'+v],['sd','마감 면수',v=>v==2?'양면':'단면'],['ly','면당 겹수',v=>v+'겹'],['th','보드 두께',String],['b','보드 규격',String],['n','개구부 수',nv],['w','개구부 폭',nv],['h','개구부 높이',nv],['ins','단열재',v=>v?'포함':'없음']];
 // 천장 항목. 마지막 함수가 거짓이면 그 천장의 계산에 쓰이지 않는 값이라 이력에서 뺀다
-const CFIELDS=[['shape','형태',v=>v==='F'?'직접 입력':'직사각형'],['w','가로',nv,r=>r.shape!=='F'],['d','세로',nv,r=>r.shape!=='F'],['area','면적',nv,r=>r.shape==='F'],['peri','둘레',nv,r=>r.shape==='F'],['ph','천장 속 높이',nv],['sys','천장틀 방식',v=>v==='T'?'T-bar':'M-bar'],
+const CFIELDS=[['shape','형태',v=>v==='P'?'다각형':v==='F'?'직접 입력':'직사각형'],['w','가로',nv,r=>r.shape==='R'],['d','세로',nv,r=>r.shape==='R'],['area','면적',nv,r=>r.shape==='F'],['peri','둘레',nv,r=>r.shape==='F'],['ph','천장 속 높이',nv],['sys','천장틀 방식',v=>v==='T'?'T-bar':'M-bar'],
   ['th','보드 두께',String],['b','보드 규격',String],['ly','겹수',v=>v+'겹'],['mold','몰딩',v=>v?'사용':'없음'],['an','점검구 수',nv],['aw','점검구 가로',nv,r=>num(r.an)],['ah','점검구 세로',nv,r=>num(r.an)],['ln','등기구 수',nv],['lw','등기구 가로',nv,r=>num(r.ln)],['lh','등기구 세로',nv,r=>num(r.ln)],
   ['st','단차',v=>v?'있음':'없음'],['sh','단차 높이',nv,r=>r.st],['sl','단차 둘레',nv,r=>r.st],['t','단차 스터드 규격',String,r=>r.st]];
 const priceName=k=>{const l=(PR.find(p=>p[0]===k)||[k,k])[1].replace(/ \(원.*$/,'');return /노무비$/.test(l)?l:l+' 단가'};
@@ -897,7 +1090,8 @@ function diff(a,b){
     FIELDS.forEach(([k,lab,fm])=>{
       if(k==='L'&&(p.shape!=='I'||r.shape!=='I'))return;
       const x=fm(p[k]),y=fm(r[k]);if(x!==y)out.push(`${r.name} ${lab} ${x} → ${y}`)});
-    if(r.shape!=='I'){const x=segs(p),y=segs(r);if(p.shape==='I')out.push(`${r.name} 구간 ${y.map(nv).join('+')}`);else y.forEach((v,j)=>{const u=x[j];if(u==null)out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(v)}`);else if(nv(u)!==nv(v))out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(u)} → ${nv(v)}`)})}
+    if(r.shape==='P')polyDiff(p,r,out);
+    else if(r.shape!=='I'){const x=segs(p),y=segs(r);if(p.shape==='I')out.push(`${r.name} 구간 ${y.map(nv).join('+')}`);else y.forEach((v,j)=>{const u=x[j];if(u==null)out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(v)}`);else if(nv(u)!==nv(v))out.push(`${r.name} 구간 ${'ABCD'[j]} ${nv(u)} → ${nv(v)}`)})}
     else if(p.shape!=='I')out.push(`${r.name} 길이 ${nv(r.L)}`);
   });
   const ca=a.ceilings||[],cb=b.ceilings||[],C=new Map(ca.map(r=>[r.id,r])),D=new Set(cb.map(r=>r.id));
@@ -905,6 +1099,7 @@ function diff(a,b){
   ca.forEach(r=>{if(!D.has(r.id))out.push('천장 삭제: '+r.name)});
   cb.forEach(r=>{const p=C.get(r.id);if(!p)return;
     if(p.name!==r.name)out.push(`천장 이름 ${p.name} → ${r.name}`);
+    polyDiff(p,r,out);
     CFIELDS.forEach(([k,lab,fm,on])=>{if(on&&!on(r))return;const x=fm(p[k]),y=fm(r[k]);if(on&&!on(p))out.push(`${r.name} ${lab} ${y}`);else if(x!==y)out.push(`${r.name} ${lab} ${x} → ${y}`)})});
   ALLSETS.forEach(([k,lab])=>{const x=nv(a.set[k]??DEF[k]),y=nv(b.set[k]??DEF[k]);if(x!==y)out.push(`${lab.replace(/ \([^)]*\)$/,'')} ${x} → ${y}`)});
   PR.forEach(([k])=>{const x=nv(a.price[k]),y=nv(b.price[k]);if(x!==y)out.push(`${priceName(k)} ${x} → ${y}`)});
@@ -944,16 +1139,16 @@ async function restore(h){
 }
 
 /* ---- 백업 ---- */
-const BK_VER=2; // 2: 천장(ceilings) 추가
+const BK_VER=3; // 2: 천장(ceilings) 추가, 3: 자유형·다각형과 도면(plans) 추가
 async function makeBackup(){
-  await checkpoint();
+  await checkpoint();if(plT)await plWrite();
   const sites=[];
   for(const s of SITES.values()){if(s.demo)continue;
-    sites.push({id:s.id,name:s.name,memo:s.memo,created:s.created,updated:s.updated,set:s.set,price:s.price,rows:s.rows,ceilings:s.ceilings,history:(await histOf(s)).map(({t,star,memo,sum,snap})=>({t,star,memo,sum,snap}))})}
+    sites.push({id:s.id,name:s.name,memo:s.memo,created:s.created,updated:s.updated,set:s.set,price:s.price,rows:s.rows,ceilings:s.ceilings,plans:await plansOut(s.key),history:(await histOf(s)).map(({t,star,memo,sum,snap})=>({t,star,memo,sum,snap}))})}
   return {app:'lgs-calc',version:BK_VER,exportedAt:new Date().toISOString(),sites};
 }
 // 구조가 바뀌면 BK_VER를 올리고 여기에 {이전버전: 다음 버전으로 바꾸는 함수}를 추가한다
-const BK_UP={1:d=>Object.assign({},d,{version:2})}; // 천장은 아래 cleanCeils가 빈 배열로 채운다
+const BK_UP={1:d=>Object.assign({},d,{version:2}),2:d=>Object.assign({},d,{version:3})}; // 천장은 아래 cleanCeils가 빈 배열로 채운다
 function readBackup(text){
   let d;try{d=JSON.parse(text)}catch(e){throw new Error('JSON 파일이 아니거나 내용이 손상되었습니다.')}
   if(!d||d.app!=='lgs-calc'||!Array.isArray(d.sites)||!Number.isInteger(d.version)||d.version<1)throw new Error('이 앱에서 만든 백업 파일이 아닙니다.');
@@ -961,7 +1156,7 @@ function readBackup(text){
   while(d.version<BK_VER)d=BK_UP[d.version](d);
   const time=x=>Number.isFinite(x)&&x>0&&x<8e15?x:Date.now();
   const data=x=>({set:cleanSet(obj(x).set),price:flat(obj(x).price),rows:cleanRows(obj(x).rows),ceilings:cleanCeils(obj(x).ceilings)});
-  return d.sites.map(obj).map(x=>Object.assign(data(x),{id:x.id,name:oneLine(x.name)||'이름 없는 현장',memo:oneLine(x.memo),created:time(x.created),updated:time(x.updated),
+  return d.sites.map(obj).map(x=>Object.assign(data(x),{id:x.id,name:oneLine(x.name)||'이름 없는 현장',memo:oneLine(x.memo),created:time(x.created),updated:time(x.updated),plans:cleanPlans(x.plans),
     history:(Array.isArray(x.history)?x.history:[]).map(obj).map(h=>({t:time(h.t),star:!!h.star,memo:oneLine(h.memo),sum:(Array.isArray(h.sum)?h.sum:[]).map(String),snap:data(h.snap)}))}));
 }
 // mode: 같은 이름의 현장이 있을 때 'over'(덮어쓰기) 또는 'copy'(사본으로 추가)
@@ -977,7 +1172,7 @@ async function importSites(list,modeOf){
       s=same;await addHist(s,clone({set:s.set,price:s.price,rows:s.rows,ceilings:s.ceilings}),{memo:'백업으로 덮어쓰기 전 자동 저장',force:true});
       Object.assign(s,{memo:x.memo,set:x.set,price:x.price,...L,ord:{},updated:Date.now(),sample:false});
     }else s=makeSite({id:goodId(x.id)&&!SITES.has(x.id)?x.id:rid(),name:same?uniqueName(x.name+' (사본)'):x.name,memo:x.memo,created:x.created,updated:x.updated,set:x.set,price:x.price,...L});
-    addSite(s);first=first||s;
+    addSite(s);first=first||s;await plansIn(s.key,x.plans,map);
     const have=new Set(over?(await histOf(s)).map(h=>h.t+h.memo):[]);
     let hs=x.history.map(h=>({id:rid(),site:s.key,t:h.t,star:h.star,memo:h.memo,sum:h.sum,snap:Object.assign({},h.snap,re(h.snap))})).filter(h=>!have.has(h.t+h.memo));
     hs.forEach(h=>h.tot=totals(h.snap));
@@ -991,7 +1186,8 @@ async function importSites(list,modeOf){
 }
 
 /* ---- 계정 동기화 (폰 ↔ PC) · Firebase: users/{uid}/v2/ 아래에 p{현장id} 현장정보·단가·산출기준, u{현장id} 최종 수정일, w{벽체id} 벽체. 이력은 동기화하지 않는다
-   천장은 users/{uid}/ceil/ 아래에 c{천장id} 천장, q{현장id} 천장 산출기준(기본값과 다를 때만). v1.4 이하 앱은 v2에서 모르는 문서를 지우므로 따로 둔다 ---- */
+   천장은 users/{uid}/ceil/ 아래에 c{천장id} 천장, q{현장id} 천장 산출기준(기본값과 다를 때만).
+   자유형 벽체 x{벽체id}, 다각형 천장 y{천장id}는 users/{uid}/poly/에 둔다. v1.5 이하 앱이 모르는 형태를 일자·직사각형으로 바꿔 되쓰지 않게 하기 위해서다. v1.4 이하 앱은 v2에서 모르는 문서를 지우므로 따로 둔다 ---- */
 const FB=window.LGS&&window.LGS.fb;
 let UID=null,EMAIL='',unsub=null,ready=false,remoteNow={},sent={},inflight=new Set(),timer=null,failed=false;
 const stat=(t,c)=>{const e=$('sync');e.textContent=t;e.className='sync '+(FB?'act ':'')+(c||'')};
@@ -999,12 +1195,13 @@ const stat=(t,c)=>{const e=$('sync');e.textContent=t;e.className='sync '+(FB?'ac
 const saveMeta=()=>{if(UID&&ready)DB.put('kv',{key:'sync:'+UID,v:Object.assign({},sent)}).catch(()=>{})};
 const part=(set,l)=>Object.fromEntries(l.map(([k])=>[k,set[k]]));
 const siteDoc=s=>({kind:'site',name:s.name,memo:s.memo,created:s.created,set:part(s.set,SETS),price:clone(s.price)});
+const wKey=r=>(r.shape==='P'?'x':'w')+r.id,cKey=r=>(r.shape==='P'?'y':'c')+r.id;
 function desired(){
   const m={};
   for(const s of SITES.values()){if(s.demo)continue;
     const o=ords(s);m['p'+s.id]=siteDoc(s);m['u'+s.id]={kind:'touch',pid:s.id,t:s.updated};
-    s.rows.forEach(r=>{m['w'+r.id]={kind:'wall',pid:s.id,ord:o[r.id],r:clone(r)}});
-    s.ceilings.forEach(r=>{m['c'+r.id]={kind:'ceil',pid:s.id,ord:o[r.id],r:clone(r)}});
+    s.rows.forEach(r=>{m[wKey(r)]={kind:'wall',pid:s.id,ord:o[r.id],r:clone(r)}});
+    s.ceilings.forEach(r=>{m[cKey(r)]={kind:'ceil',pid:s.id,ord:o[r.id],r:clone(r)}});
     const q=part(s.set,CSETS);if(canon(q)!==canon(part(DEF,CSETS)))m['q'+s.id]={kind:'cset',pid:s.id,set:q}}
   return m;
 }
@@ -1033,7 +1230,7 @@ function reconcile(){
   for(const k in remoteNow){const x=remoteNow[k];if(x.kind==='site'||('p'+x.pid) in remoteNow)remote[k]=x}
   // 다른 기기가 지운 현장을 이 기기에서 고친 상태라면 현장 전체를 살려 다시 올린다
   for(const s of SITES.values()){const p='p'+s.id;if(p in remote||!(p in sent))continue;
-    const ks=[p,'u'+s.id,'q'+s.id,...s.rows.map(r=>'w'+r.id),...s.ceilings.map(r=>'c'+r.id)];if(ks.some(k=>dirty(k,d)))ks.forEach(k=>delete sent[k])}
+    const ks=[p,'u'+s.id,'q'+s.id,...s.rows.map(wKey),...s.ceilings.map(cKey)];if(ks.some(k=>dirty(k,d)))ks.forEach(k=>delete sent[k])}
   for(const k in remote){const j=canon(remote[k]);if(sent[k]===j)continue;if(k in d&&canon(d[k])===j)sent[k]=j;else if(!dirty(k,d))acc.add(k)}
   for(const k in sent)if(!(k in remote)&&!dirty(k,d))acc.add(k);
   acc.forEach(k=>{if(k in remote)sent[k]=canon(remote[k]);else delete sent[k]});
@@ -1042,25 +1239,26 @@ function reconcile(){
 }
 function adopt(remote,acc){
   const hit=new Set(),gone=[],byWall=new Map();
-  for(const s of SITES.values()){s.rows.forEach(r=>byWall.set('w'+r.id,s));s.ceilings.forEach(r=>byWall.set('c'+r.id,s))}
+  for(const s of SITES.values()){s.rows.forEach(r=>byWall.set(wKey(r),s));s.ceilings.forEach(r=>byWall.set(cKey(r),s))}
   acc.forEach(k=>{if(k[0]!=='p')return;const id=k.slice(1),x=remote[k];
     if(!x){const s=SITES.get(id);if(s){SITES.delete(id);gone.push(s);hit.delete(id)}return}
     let s=SITES.get(id);if(!s){s=makeSite({id,updated:x.created});SITES.set(id,s)}
     s.name=oneLine(x.name)||'이름 없는 현장';s.memo=oneLine(x.memo);s.created=x.created;s.set=Object.assign(cleanSet(x.set),part(s.set,CSETS));s.price=flat(x.price);hit.add(id)});
-  acc.forEach(k=>{const x=remote[k];
+  // 지운 문서를 먼저 처리한다. 형태를 자유형으로 바꾸면 w 문서가 지워지고 x 문서가 생긴다
+  [...acc].sort((a,b)=>(a in remote)-(b in remote)).forEach(k=>{const x=remote[k];
     if(k[0]==='u'){const s=x&&SITES.get(x.pid);if(s){s.updated=x.t;hit.add(s.id)}}
     if(k[0]==='q'){const s=SITES.get(k.slice(1));if(s){s.set=Object.assign({},s.set,part(cleanSet(x&&x.set),CSETS));hit.add(s.id)}}
-    if(k[0]==='w'||k[0]==='c'){const at=k[0]==='w'?'rows':'ceilings',was=byWall.get(k),id=k.slice(1);
+    if('wxcy'.includes(k[0])){const at='wx'.includes(k[0])?'rows':'ceilings',was=byWall.get(k),id=k.slice(1);
       if(was&&SITES.has(was.id)&&(!x||x.pid!==was.id)){was[at]=was[at].filter(r=>r.id!==id);hit.add(was.id)}
       const s=x&&SITES.get(x.pid);if(!s)return;
       ords(s);const r=(at==='rows'?cleanRow:cleanCeil)(Object.assign({},x.r,{id})),l=s[at]=s[at].slice(),i=l.findIndex(y=>y.id===id);
       if(i<0)l.push(r);else l[i]=r;s.ord[id]=x.ord;hit.add(s.id)}});
   hit.forEach(id=>{const s=SITES.get(id);if(!s)return;const o=s.ord||{};[s.rows,s.ceilings].forEach(l=>l.sort((a,b)=>(o[a.id]??1e9)-(o[b.id]??1e9)||(a.id<b.id?-1:1)));putSite(s)});
-  gone.forEach(async s=>{try{await DB.del('hist',(await DB.hist(s.key)).map(h=>h.id));await DB.del('sites',[s.key]);await DB.del('kv',['scan:'+s.key])}catch(e){}});
+  gone.forEach(async s=>{try{await DB.del('hist',(await DB.hist(s.key)).map(h=>h.id));await DB.del('sites',[s.key]);await plansDel(s.key)}catch(e){}});
   const had=SITES.has(CUR);if(hit.size)dropDemo(true);
   if(!SITES.has(CUR)){fallback();if(!had)toast('보고 있던 현장이 다른 기기에서 삭제되었습니다.')}
   else if(hit.has(CUR)){
-    const s=SITES.get(CUR),sig=()=>S.rows.map(r=>r.id+r.shape).join()+'|'+S.ceilings.map(r=>r.id+r.shape+r.sys+r.st).join(),before=sig(),selId=S.rows[S.sel]?.id,cId=S.ceilings[S.csel]?.id;
+    const s=SITES.get(CUR),sig=()=>S.rows.map(r=>r.id+r.shape+(r.poly?canon([r.poly,r.cl]):'')).join()+'|'+S.ceilings.map(r=>r.id+r.shape+r.sys+r.st+(r.poly?canon(r.poly):'')).join(),before=sig(),selId=S.rows[S.sel]?.id,cId=S.ceilings[S.csel]?.id;
     S.set=s.set;S.price=s.price;S.rows=s.rows;S.ceilings=s.ceilings;seen=content();lastRows=S.rows;
     const at=S.rows.findIndex(r=>r.id===selId);S.sel=at>=0?at:Math.max(0,Math.min(S.sel,S.rows.length-1));
     const ac=S.ceilings.findIndex(r=>r.id===cId);S.csel=ac>=0?ac:Math.max(0,Math.min(S.csel,S.ceilings.length-1));
@@ -1112,6 +1310,8 @@ async function enter(uid){
     for(const s of mine)(await DB.hist(s.key)).forEach(h=>hs.push(Object.assign(h,{site:uid+'/'+s.id})));
     OWN=uid;mine.forEach(s=>{s.own=uid;s.key=siteKey(s.id)});
     await DB.put('hist',hs);await DB.put('sites',mine);await DB.del('sites',oldKeys);
+    for(let i=0;i<mine.length;i++)for(const p of ['scan:','plan:']){const x=await DB.get('kv',p+oldKeys[i]);if(x){await DB.put('kv',{key:p+mine[i].key,v:x.v});await DB.del('kv',[p+oldKeys[i]])}}
+    plKey=scKey='';PL=PC=null;
     await DB.put('kv',[{key:'own',v:uid},{key:'cur:'+uid,v:CUR}]);
   }else{
     OWN=uid;await DB.put('kv',{key:'own',v:uid});await loadSites();
@@ -1184,19 +1384,22 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.s){S.set[t.dataset.s]=t.value;renderTotals();return}
   if(t.dataset.p){S.price[t.dataset.p]=t.value;renderTotals();return}
+  if(t.dataset.pe){polyInput(t);return}
   if(t.dataset.c){const r=S.ceilings[S.csel],k=t.dataset.c;if(!r)return;
-    r[k]=t.type==='checkbox'?t.checked:k==='ly'?+t.value:t.value;
+    if(k==='shape'){if(t.value===r.shape)return;toShape(r,t.value,true)}else r[k]=t.type==='checkbox'?t.checked:k==='ly'?+t.value:t.value;
     if(['shape','sys','st'].includes(k)){renderCeil();renderTotals();$('k_'+k)?.focus();return}
     renderTotals();return}
   if(t.dataset.k==null)return;
   const i=+t.dataset.i,k=t.dataset.k,r=S.rows[i];if(!r)return;
-  if(k.startsWith('sg')){r.sg=r.sg||[3,3,3,3];r.sg[+k.slice(2)]=t.value}
+  if(k==='shape'){if(t.value===r.shape)return;toShape(r,t.value,false)}
+  else if(k.startsWith('sg')){r.sg=r.sg||[3,3,3,3];r.sg[+k.slice(2)]=t.value}
   else r[k]=k==='ins'?t.checked:(['name','t','b','th','shape'].includes(k))?t.value:(['s','sd','ly'].includes(k)?+t.value:t.value);
   if(k==='shape'){renderCards();renderTotals();$('w_shape')?.focus();return}
   S.sample=false;$('sampleNote').hidden=true;
   renderTotals();
 });
 document.addEventListener('change',e=>{if(e.target.dataset.k==='ins'||e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pact]');if(b)polyAct(b)});
 $('add').onclick=()=>{S.rows.push(newRow({name:'벽체 '+(S.rows.length+1)}));S.sel=S.rows.length-1;S.sample=false;renderCards();renderTotals();nav(wallHash(S.sel),{state:{list:1}}).then(()=>{$('w_name').focus();$('w_name').select()})};
 $('sample').onclick=async()=>{await checkpoint();S.rows=SAMPLE();S.sel=0;S.sample=true;renderCards();renderTotals()};
 $('clear').onclick=async()=>{await checkpoint();S.rows=[];S.sel=0;S.sample=false;renderCards();renderTotals()};
@@ -1355,7 +1558,7 @@ const ACT={
   newSite,getPrice,saveVer,export:exportBackup,import:()=>$('bkFile').click(),
   async rename(id){const s=SITES.get(id),v=await ask({title:'이름 변경',ok:'저장',fields:[{label:'현장명 (필수)',value:s.name},{label:'메모',value:s.memo,max:200}],check:nameCheck(id)});
     if(!v)return;s.name=v[0];s.memo=v[1];s.updated=Date.now();s.demo=false;putSite(s);renderSite();siteRows();sync()},
-  async copySite(id){if(id===CUR)await checkpoint();const s=SITES.get(id),n=addSite(makeSite({name:uniqueName(s.name+' (복사본)'),memo:s.memo,set:clone(s.set),price:clone(s.price),...Object.fromEntries(['rows','ceilings'].map(k=>[k,s[k].map(r=>Object.assign(clone(r),{id:rid()}))]))}));
+  async copySite(id){if(id===CUR)await checkpoint();const map={},s=SITES.get(id),n=addSite(makeSite({name:uniqueName(s.name+' (복사본)'),memo:s.memo,set:clone(s.set),price:clone(s.price),...Object.fromEntries(['rows','ceilings'].map(k=>[k,s[k].map(r=>Object.assign(clone(r),{id:map[r.id]=rid()}))]))}));if(plKey==='plan:'+s.key)await plWrite();await plansIn(n.key,cleanPlans(await plansOut(s.key)),map);
     await addHist(n,clone({set:n.set,price:n.price,rows:n.rows,ceilings:n.ceilings}),{memo:`${s.name}에서 복제`});siteRows();sync();toast(`"${n.name}"을 만들었습니다.`)},
   async delSite(id){const s=SITES.get(id),h=await DB.hist(s.key);
     if(!await ask({title:'현장을 삭제할까요?',text:`"${s.name}"의 벽체 ${s.rows.length}개${s.ceilings.length?`, 천장 ${s.ceilings.length}개`:''}와 이력 ${h.length}건이 삭제되며 되돌릴 수 없습니다.${UID?' 로그인한 다른 기기에서도 삭제됩니다.':''}`,ok:'삭제',danger:true}))return;
@@ -1443,17 +1646,18 @@ function renderWall(){
   const i=S.sel,r=S.rows[i];if(!r){$('wallForm').innerHTML='';return}
   $('wPos').textContent=`${i+1} / ${S.rows.length}`;$('wPrev').disabled=i<1;$('wNext').disabled=i>=S.rows.length-1;
   $('wallForm').innerHTML=`<div class="fld"><label for="w_name">벽체명</label><input id="w_name" data-i="${i}" data-k="name" value="${esc(r.name)}"></div><div class="g">${field(i,'shape','벽체 형태','',Object.entries(SHAPES).map(([k,v])=>[k,v[0]]))}
-      ${(!r.shape||r.shape==='I')?field(i,'L','길이 (m)'):Array.from({length:SHAPES[r.shape][1]},(_,j)=>`<div><label for="w_sg${j}">구간 ${'ABCD'[j]} (m)</label><input id="w_sg${j}" data-i="${i}" data-k="sg${j}" type="number" inputmode="decimal" step="any" min="0" value="${esc((r.sg||[])[j]??'')}"></div>`).join('')}
+      ${r.shape==='P'?'':(!r.shape||r.shape==='I')?field(i,'L','길이 (m)'):Array.from({length:SHAPES[r.shape][1]},(_,j)=>`<div><label for="w_sg${j}">구간 ${'ABCD'[j]} (m)</label><input id="w_sg${j}" data-i="${i}" data-k="sg${j}" type="number" inputmode="decimal" step="any" min="0" value="${esc((r.sg||[])[j]??'')}"></div>`).join('')}
       ${field(i,'H','높이 (m)')}${field(i,'tj','T자 접합부 (개소)')}
       ${field(i,'t','스터드 규격','',TYPES)}${field(i,'s','스터드 간격 (mm)','',SP.map(x=>[x,'@'+x]))}
       ${field(i,'sd','마감 면수','',[[1,'단면'],[2,'양면']])}${field(i,'ly','면당 겹수','',[[1,'1겹'],[2,'2겹'],[3,'3겹']])}
       ${field(i,'th','보드 두께','',THK)}${field(i,'b','보드 규격','',Object.keys(BOARDS))}
       ${field(i,'n','개구부 수 (개)')}${field(i,'w','개구부 폭 (m)')}${field(i,'h','개구부 높이 (m)')}
-      <div class="chk"><input type="checkbox" id="w_ins" data-i="${i}" data-k="ins"${r.ins?' checked':''}><label for="w_ins">단열재 포함</label></div></div>`;
+      <div class="chk"><input type="checkbox" id="w_ins" data-i="${i}" data-k="ins"${r.ins?' checked':''}><label for="w_ins">단열재 포함</label></div></div>${r.shape==='P'?`<h3 class="ph">구간</h3>${polyForm(r,'w')}`:''}`;
+  polyMsg(r,'w');
 }
 function renderWallRes(){
   const r=S.rows[S.sel];if(!r){$('wallRes').innerHTML='';return}
-  const c=calc(r),p=cost(r,c);
+  const c=calc(r),p=cost(r,c);polyMsg(r,'w');
   $('wallRes').innerHTML=`<div class="wres">${[['석고보드',c.bd,'매',1],['스터드',c.studs,'본'],['런너',c.runB,'본'],['피스',c.sc,'개']].map(([l,n,u,h])=>`<div${h?' class="hl"':''}><span>${l}</span><b>${f(n)}<i>${u}</i></b></div>`).join('')}</div>
     <div class="wcost"><span>실행금액 <b>${f(p.tot)}원</b></span><span>m²당 <b>${f(p.per)}원</b></span></div>
     <p class="muted">총 길이 ${f(c.L,2)}m${c.co?` · 코너 ${c.co}개소`:''}${c.tj?` · T자 ${c.tj}개소`:''} · 순면적 ${f(c.A,2)}m² · 보드 할증 전 ${f(c.bd0,1)}매 · 타정 ${f(c.an)}개${c.cb?` · 코너비드 ${f(c.cb,1)}m`:''}${c.ins?` · 단열재 ${f(c.ins,2)}m²`:''}</p>`;
@@ -1491,17 +1695,21 @@ const FULL={
   fig(){const r=S.rows[S.sel];return [r?r.name:'입면도',`<div id="zoom"><svg role="img" aria-label="입면도 확대"><g></g></svg></div><div class="zb"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div>`]},
   cfig(){const r=S.ceilings[S.csel];return [r?r.name:'천장 평면',FULL.fig()[1].replace('입면도','천장 평면')]},
   table(){const n=S.ceilings.length,w=`<table>${tableHTML(group())}</table>`;return ['산출표',`<div class="scroll ft">${!n?w:(S.rows.length?`<h3 class="secH">벽체</h3>${w}`:'')+`<h3 class="secH">천장</h3><table>${ceilTable(cgroup())}</table>`}</div>`]},
-  scan(){return ['도면 스캔',`<div class="sc"><div id="zoom"><svg role="img" aria-label="스캔 도면"><g><image/><g id="scOv"></g></g></svg></div><div class="scz"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div><div id="scPanel"></div></div>`]},
+  plan(){return ['도면에서 따기',`<div class="sc"><div id="zoom"><svg role="img" aria-label="도면"><g id="plView"><image/><g id="plOv" class="ov"></g></g></svg><div id="loupe" hidden><svg width="${LP}" height="${LP}" aria-hidden="true"><g id="lpG"><use href="#plView"/></g><path d="M${LP/2-16} ${LP/2}h32M${LP/2} ${LP/2-16}v32"/></svg><b id="lpT"></b></div></div><div class="scz"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div><div id="plPanel" class="scP"></div></div>`]},
+  dxf(){return ['DXF 가져오기','<div id="dxBody" class="scP"></div>']},
+  scan(){return ['도면 스캔',`<div class="sc"><div id="zoom"><svg role="img" aria-label="스캔 도면"><g><image/><g id="scOv" class="ov"></g></g></svg></div><div class="scz"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button></div><div id="scPanel" class="scP"></div></div>`]},
   prices(){const P=k=>num(S.price[k])?f(S.price[k],num(S.price[k])%1?2:0):'–',T=(h,b)=>`<div class="tw scroll"><table><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((x,j)=>`<td${j?'':' class="name"'}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,B=Object.keys(BOARDS);
     return ['단가표',`<div class="fp"><p class="muted">${esc(SITES.get(CUR)?.name||'')} · 부가세 별도 · 수정은 단가 탭에서 합니다.</p><h3>스터드 · 런너 (원/m)</h3>${T(['규격','스터드','런너'],TYPES.map(t=>[t,P('s_'+t),P('r_'+t)]))}<h3>석고보드 (원/매)</h3>${T(['두께',...B],THK.map(h=>[h,...B.map(b=>P(`b_${h} ${b}`))]))}<h3>부자재 · 노무비</h3>${T(['항목','단가'],PR.filter(([k])=>!/^[srbc]_/.test(k)).map(([k,l])=>[l,P(k)]))}<h3>천장</h3>${T(['항목','단가'],PR.filter(([k])=>/^c_/.test(k)).map(([k,l])=>[l,P(k)]))}</div>`]}
 };
 async function openFull(k){
-  const [t,h]=FULL[k]();fullKind=k;$('fTitle').textContent=t;$('fBody').className='k-'+k.replace('cfig','fig');$('fBody').innerHTML=h;
+  const [t,h]=FULL[k]();fullKind=k;$('fTitle').textContent=t;$('fBody').className='k-'+({cfig:'fig',plan:'scan'}[k]||k);$('fBody').innerHTML=h;
   $('fTurn').hidden=!(k==='table'&&window.LGS&&window.LGS.native);
   await lift(full);$('fBody').scrollTop=0;
   if(k==='table')orient('free');
   if(/fig/.test(k))zoomSetup();
   if(k==='scan')scanOpen();
+  if(k==='plan')planOpen().catch(storeFail);
+  if(k==='dxf')dxOpen();
 }
 let turned=false;
 const orient=m=>{if(window.LGS&&window.LGS.orient)window.LGS.orient(m)};
@@ -1523,24 +1731,27 @@ function zoomDraw(){
   z.x=Math.min(0,Math.max(z.W-z.W*z.k,z.x));
   const free=z.H-z.h*z.k;z.y=free>=0?free/2:Math.min(0,Math.max(free,z.y));
   $('zoom').querySelector('g').setAttribute('transform',`translate(${z.x} ${z.y}) scale(${z.k})`);
-  if(z.max)$('zoom').style.setProperty('--k',z.k);
+  if(z.max)$('zoom').style.setProperty('--k',z.k);if(z.aim&&z.lk!==z.k){z.lk=z.k;plOver()}
 }
 function zoomAt(q,cx,cy){const z=Z,k=Math.min(z.max||10,Math.max(1,z.k*q)),m=k/z.k;z.x=cx-(cx-z.x)*m;z.y=cy-(cy-z.y)*m;z.k=k;zoomDraw()}
 {
   const b=$('fBody'),on=(t,fn)=>b.addEventListener(t,fn,{passive:false}),at=e=>{const r=$('zoom').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
   const mid=()=>{const [a,c]=[...Z.p.values()];return [(a[0]+c[0])/2,(a[1]+c[1])/2,Math.hypot(a[0]-c[0],a[1]-c[1])]};
-  on('pointerdown',e=>{if(!Z||!e.target.closest('#zoom'))return;try{$('zoom').setPointerCapture(e.pointerId)}catch(x){}const p=at(e);Z.p.set(e.pointerId,p);Z.moved=Z.p.size>1;Z.from=p});
+  on('pointerdown',e=>{if(!Z||!e.target.closest('#zoom'))return;try{$('zoom').setPointerCapture(e.pointerId)}catch(x){}const p=at(e);Z.p.set(e.pointerId,p);Z.moved=Z.p.size>1;Z.from=p;
+    if(Z.aim){clearTimeout(Z.ht);Z.hold=false;if(Z.p.size===1){Z.aim('move',p);const z=Z;z.ht=setTimeout(()=>{if(Z===z&&z.p.size===1&&!z.moved)z.hold=true},260)}else Z.aim('end')}});
   on('pointermove',e=>{if(!Z||!Z.p.has(e.pointerId))return;const o=Z.p.get(e.pointerId),n=at(e);
+    if(Z.aim&&Z.p.size===1){if(Z.hold){Z.p.set(e.pointerId,n);Z.aim('move',n);return}if(!Z.moved&&Math.hypot(n[0]-Z.from[0],n[1]-Z.from[1])<=8)return;if(!Z.moved){Z.moved=true;Z.aim('end')}}
     if(Z.p.size===1){Z.x+=n[0]-o[0];Z.y+=n[1]-o[1];Z.p.set(e.pointerId,n);if(Math.hypot(n[0]-Z.from[0],n[1]-Z.from[1])>8)Z.moved=true;zoomDraw()}
     else if(Z.p.size===2){const a=mid();Z.p.set(e.pointerId,n);const c=mid();Z.x+=c[0]-a[0];Z.y+=c[1]-a[1];if(a[2]>0)zoomAt(c[2]/a[2],c[0],c[1])}
     else Z.p.set(e.pointerId,n)});
-  const up=e=>{if(!Z||!Z.p.delete(e.pointerId)||e.type!=='pointerup')return;
+  const up=e=>{if(!Z||!Z.p.has(e.pointerId))return;if(Z.aim){clearTimeout(Z.ht);Z.aim('end');Z.hold=false}
+    if(!Z.p.delete(e.pointerId)||e.type!=='pointerup')return;
     if(!Z.p.size&&!Z.moved&&Z.onTap){const p=at(e);Z.onTap([(p[0]-Z.x)/Z.k,(p[1]-Z.y)/Z.k])}
     else if(!Z.p.size&&!Z.moved){const t=Date.now(),p=at(e);if(t-Z.tap<320){zoomAt(Z.k>1.05?1/Z.k:2.5,p[0],p[1]);Z.tap=0}else Z.tap=t}};
   on('pointerup',up);on('pointercancel',up);
   on('wheel',e=>{if(!Z)return;e.preventDefault();const p=at(e);zoomAt(Math.exp(-e.deltaY*.0015),p[0],p[1])});
   b.addEventListener('click',e=>{const i=e.target.id;if(!Z||!/^z(In|Out|Fit)$/.test(i))return;if(i==='zFit'&&Z.max){Z.k=1;Z.x=Z.y=0;zoomDraw()}else if(i==='zFit')zoomSetup();else zoomAt(i==='zIn'?1.5:1/1.5,Z.W/2,Z.H/2)});
-  addEventListener('resize',()=>{if(full.open&&/fig/.test(fullKind))zoomSetup();if(full.open&&fullKind==='scan')scanView()});
+  addEventListener('resize',()=>{if(full.open&&/fig/.test(fullKind))zoomSetup();if(full.open&&fullKind==='scan')scanView();if(full.open&&fullKind==='plan')planView()});
 }
 
 
@@ -1736,9 +1947,9 @@ $('scFile').onchange=async()=>{
     const cs=await scRun('suggest');if(k!==scKey)return;SC.colors=cs.map((rgb,i)=>({rgb,spec:scSpec(i)}));scBusy='';scShow();scSave();
   }catch(e){console.error(e);if(k!==scKey)return;scBusy='';scShow();toast(e.user||'도면을 열지 못했습니다. PDF나 JPG·PNG 파일인지 확인하세요.')}
 };
-async function scLoad(file){
+async function scLoad(file,max=SCMAX){
   const pdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name),c=document.createElement('canvas'),x=c.getContext('2d');let long;
-  const size=(w,h)=>{const s=SCMAX/Math.max(w,h);c.width=Math.round(w*Math.min(1,s));c.height=Math.round(h*Math.min(1,s));x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)};
+  const size=(w,h)=>{const s=max/Math.max(w,h);c.width=Math.round(w*Math.min(1,s));c.height=Math.round(h*Math.min(1,s));x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)};
   if(pdf){
     let L;try{L=await import('./pdf/pdf.js')}catch(e){throw Object.assign(e,{user:'이 기기에서는 PDF를 열 수 없습니다. JPG로 스캔해서 넣어 주세요.'})}
     const base=new URL('pdf/',document.baseURI).href;L.GlobalWorkerOptions.workerSrc=base+'pdf.worker.js';
@@ -1747,12 +1958,272 @@ async function scLoad(file){
     try{
       const d=await task.promise.catch(e=>{throw Object.assign(e,{user:/password|destroyed/i.test(e.name+e.message)?'암호가 걸린 PDF는 열 수 없습니다.':'PDF가 손상되어 열 수 없습니다.'})});let n=1;
       if(d.numPages>1){const a=await ask({title:'몇 쪽을 읽을까요?',fields:[{label:`쪽 번호 (1~${d.numPages})`,value:'1'}],ok:'열기',check:v=>{const p=+v[0];return Number.isInteger(p)&&p>=1&&p<=d.numPages?'':`1부터 ${d.numPages} 사이로 넣으세요.`}});if(!a)return null;n=+a[0]}
-      const p=await d.getPage(n),v=p.getViewport({scale:1}),s=SCMAX/Math.max(v.width,v.height),vp=p.getViewport({scale:s});
-      c.width=Math.round(vp.width);c.height=Math.round(vp.height);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvas:c,canvasContext:x,viewport:vp}).promise;long=SCMAX;
+      const p=await d.getPage(n),v=p.getViewport({scale:1}),s=max/Math.max(v.width,v.height),vp=p.getViewport({scale:s});
+      c.width=Math.round(vp.width);c.height=Math.round(vp.height);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvas:c,canvasContext:x,viewport:vp}).promise;long=max;
     }finally{task.destroy()}
   }else{const b=await createImageBitmap(file);long=Math.max(b.width,b.height);size(b.width,b.height);x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close()}
   const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92)),o={blob,w:c.width,h:c.height,low:long<2000?long:0};c.width=c.height=0;return o;
 }
+
+/* ---- 구획을 벽체·천장 목록에 넣기 (도면 따기 · DXF 공용) ---- */
+const zLen=z=>polyInfo({poly:z.poly}).P;
+// list=[{kind,name,poly,cl,old(다시 넣을 행의 id),done(id)}]
+async function addZones(list,from){
+  const nw=list.filter(z=>!z.old),W=nw.filter(z=>z.kind==='wall'),C=nw.filter(z=>z.kind==='ceil'),up=list.length-nw.length,l=!S.sample&&S.rows[S.rows.length-1]||newRow(),lc=S.ceilings[S.ceilings.length-1]||newCeil();
+  const F=[];if(W.length)F.push({k:'H',label:'벽 높이 (m)',value:String(l.H)},{k:'t',label:'스터드 규격',value:l.t,options:TYPES.map(t=>[t,t])},{k:'s',label:'스터드 간격',value:String(l.s),options:SP.map(x=>[String(x),'@'+x])});
+  if(C.length)F.push({k:'ph',label:'천장 속 높이 (m)',value:String(lc.ph)});
+  const drop=W.length&&S.sample,key=CUR;
+  const v=await ask({title:`${[W.length&&`벽체 ${W.length}개`,C.length&&`천장 ${C.length}개`,up&&`수정한 구획 ${up}개`].filter(Boolean).join(', ')}를 목록에 넣을까요?`.replace(/개를/,'개를'),
+    text:`현장: ${SITES.get(CUR).name}${drop?' · 샘플 벽체는 지웁니다.':''}${up?' · 이미 넣은 구획은 이름과 외곽선만 바꿉니다.':''} 나머지 규격은 목록의 마지막 항목을 따르며 넣은 뒤 고칠 수 있습니다. 넣기 전 상태는 수정 이력에 남습니다.`,fields:F,ok:'넣기',
+    check:x=>{const i=F.findIndex((q,i)=>!q.options&&!num(x[i]));return i<0?'':F[i].label+'를 숫자로 넣으세요.'}});
+  if(!v||key!==CUR)return false;const g={};F.forEach((q,i)=>g[q.k]=v[i]);
+  await checkpoint(from+' 넣기 전');if(key!==CUR)return false;
+  if(drop){S.rows=[];S.sample=false}
+  const spec=['sd','ly','th','b','ins'],cspec=['sys','th','b','ly','mold'],pick=(o,ks)=>Object.fromEntries(ks.map(k=>[k,o[k]]));
+  list.forEach(z=>{const wall=z.kind==='wall',arr=wall?S.rows:S.ceilings,old=z.old&&arr.find(r=>r.id===z.old),poly=clone(z.poly);
+    if(old){if(old.shape!=='P')toShape(old,'P',!wall);old.name=z.name;old.poly=poly;if(wall)old.cl=!!z.cl;z.done(old.id);return}
+    const r=wall?newRow({...pick(l,spec),name:z.name,H:g.H,t:g.t,s:+g.s,shape:'P',poly,cl:!!z.cl}):newCeil({...pick(lc,cspec),name:z.name,ph:g.ph,shape:'P',poly,dir:'H'});arr.push(r);z.done(r.id)});
+  if(list.some(z=>z.kind==='wall'))S.sample=false;
+  S.sel=Math.min(S.sel,Math.max(0,S.rows.length-1));renderCards();renderTotals();
+  const wall=list.some(z=>z.kind==='wall');await nav(wall?'walls':'ceils');toast(`${list.length}개 구획을 넣었습니다.${wall&&list.some(z=>z.kind==='ceil')?' 천장은 천장 탭에 있습니다.':''} 추정 길이는 도면 치수와 대조하세요.`);return true;
+}
+
+/* ---- 도면에서 따기: 사진·PDF 위에 꼭짓점을 찍어 구획을 만든다. 현장마다 kv의 plan:<현장키>, 이미지는 img:<도면id> ---- */
+const PLMAX=2000,PLC=['#1546ff','#e0230f','#0a8a4a','#b8009c','#c06a00','#00808a'];
+let PL=null,PC=null,plKey='',plStep=0,plBusy='',plUrl='',plT=null,plSel=-1,plM={s:1,x:0,y:0},plAim=null;
+const plSite=()=>'plan:'+SITES.get(CUR).key;
+const plWrite=()=>{clearTimeout(plT);plT=null;return PL&&plKey?DB.put('kv',{key:plKey,v:PL}).catch(storeFail):Promise.resolve()};
+function plSave(){clearTimeout(plT);plT=setTimeout(plWrite,300)}
+const plTo=p=>[p[0]*plM.s+plM.x,p[1]*plM.s+plM.y],plFrom=p=>[(p[0]-plM.x)/plM.s,(p[1]-plM.y)/plM.s];
+const plMm=()=>PC&&PC.cal.length===2&&num(PC.mm)?num(PC.mm)/dist(...PC.cal):0;
+const plNew=(kind,i)=>({kind,name:(kind==='wall'?'벽체 ':'천장 ')+i,color:PLC[(i-1)%PLC.length],pts:[]});
+const plNext=kind=>plNew(kind,PC.zones.filter(z=>z.kind===kind).length+1);
+async function planOpen(){
+  const k=plSite();plSel=-1;
+  if(k!==plKey){if(plT)await plWrite();plKey=k;PL=null;PC=null;plStep=0;plBusy='';const v=await DB.get('kv',k).catch(()=>null);if(k!==plKey||fullKind!=='plan')return;PL=v&&v.v&&Array.isArray(v.v.list)?v.v:{list:[]}}
+  plShow();
+}
+function plShow(){
+  if(fullKind!=='plan')return;document.querySelector('.sc').classList.toggle('nofile',!PC);if(PC)planView();plPanel();
+}
+async function plPick(id){
+  const p=PL.list.find(x=>x.id===id);if(!p)return;const v=await DB.get('kv','img:'+id).catch(()=>null);if(!v||!v.v){toast('도면 이미지를 찾지 못했습니다.');return}
+  if(plUrl)URL.revokeObjectURL(plUrl);plUrl=URL.createObjectURL(v.v);PC=p;PC.cur=PC.cur||plNext('ceil');plSel=-1;plStep=plMm()?(p.zones.length&&!p.cur.pts.length?3:2):1;plShow();
+}
+function planView(){
+  const box=$('zoom');if(!PC||!box)return;const W=box.clientWidth,H=box.clientHeight,s=box.querySelector('svg');if(!W||!H)return;
+  const q=Math.min(W/PC.w,H/PC.h);plM={s:q,x:(W-PC.w*q)/2,y:(H-PC.h*q)/2};
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('width',W);s.setAttribute('height',H);
+  const im=box.querySelector('image');im.setAttribute('href',plUrl);[['x',plM.x],['y',plM.y],['width',PC.w*q],['height',PC.h*q]].forEach(([a,v])=>im.setAttribute(a,v));
+  Z={W,H,h:H,k:1,x:0,y:0,p:new Map(),tap:0,max:30,onTap:plTap,aim:plAiming};plAimEnd();zoomDraw();plOver();
+}
+// 구획의 변. 손으로 고친 치수(fix)는 그대로 두고 나머지 추정 변을 조금씩 늘이고 줄여 폐합을 맞춘다
+function zoneEdges(z){
+  const mm=plMm(),n=z.pts.length,m=z.closed?n:n-1,es=[];
+  for(let i=0;i<m;i++){const a=z.pts[i],b=z.pts[(i+1)%n],fx=num((z.fix||{})[i]);es.push({mm:fx||dist(a,b)*mm,a:angTo(a,b),e:!fx})}
+  if(z.closed)polyFit(es);
+  const poly=es.map(e=>Object.assign({l:r4(e.mm/1000),a:e.a},e.e?{e:true}:{}));return {es,poly};
+}
+function polyFit(es){
+  const free=es.filter(e=>e.e);if(!free.length||free.length===es.length)return;
+  let gx=0,gy=0,a=0,b=0,d=0;es.forEach(e=>{const u=unitOf(e.a);gx+=u[0]*e.mm;gy+=u[1]*e.mm});free.forEach(e=>{const u=unitOf(e.a);a+=e.mm*u[0]*u[0];b+=e.mm*u[0]*u[1];d+=e.mm*u[1]*u[1]});
+  const det=a*d-b*b,t=a+d;let x,y;
+  if(det>1e-7*t*t){x=(-gx*d+gy*b)/det;y=(gx*b-gy*a)/det}
+  else{const v=a>=d?[a,b]:[b,d],l=Math.hypot(...v)||1;v[0]/=l;v[1]/=l;const s=-(gx*v[0]+gy*v[1])/t;x=v[0]*s;y=v[1]*s}
+  const nl=free.map(e=>{const u=unitOf(e.a);return e.mm*(1+u[0]*x+u[1]*y)});if(nl.some((l,i)=>l<free[i].mm*.3))return; // 한 변이 지나치게 줄면 맞추지 않고 폐합 오차로 알린다
+  free.forEach((e,i)=>e.mm=nl[i]);
+}
+const zoneSig=z=>canon([z.kind,z.name,z.closed,zoneEdges(z).poly]);
+const zoneRow=z=>z.rid&&(z.kind==='wall'?S.rows:S.ceilings).find(r=>r.id===z.rid);
+const zoneState=z=>!z.rid?'추가 전':!zoneRow(z)?'목록에서 삭제됨':z.sig===zoneSig(z)?'추가됨':'수정됨';
+function plOver(){
+  const o=$('plOv');if(!o||!PC)return;const n1=x=>+x.toFixed(2),at=(p,h)=>{const [x,y]=plTo(p);return `<g transform="translate(${n1(x)} ${n1(y)})"><g class="lb">${h}</g></g>`},path=(p,z)=>'M'+p.map(q=>plTo(q).map(n1).join(' ')).join('L')+(z?'Z':''),mm=plMm();
+  const len=(a,b,t,on)=>{const k=plM.s*(Z?Z.k:1);return on||dist(a,b)*k>34?at([(a[0]+b[0])/2,(a[1]+b[1])/2],`<text class="ln">${t}</text>`):''};let h='';
+  if(plStep===1){if(PC.cal.length===2)h+=`<path class="cal" d="${path(PC.cal)}"/>`;PC.cal.forEach(p=>h+=at(p,'<g class="pt"><path d="M-14 0H14M0 -14V14"/><circle r="4"/></g>'))}
+  else{
+    PC.zones.forEach((z,i)=>{const on=plStep===3&&i===plSel;h+=`<path class="zn${on?' on':''}" d="${path(z.pts,z.closed)}" stroke="${z.color}" fill="${z.closed?z.color:'none'}"/>`;
+      if(plStep===3){const q=zoneEdges(z);q.es.forEach((e,j)=>h+=len(z.pts[j],z.pts[(j+1)%z.pts.length],`${segL(j)} ${f(e.mm)}`,on&&q.es.length<9))}
+      const c=z.closed?[z.pts.reduce((a,p)=>a+p[0],0)/z.pts.length,z.pts.reduce((a,p)=>a+p[1],0)/z.pts.length]:z.pts[0];h+=at(c,`<text class="nm" fill="${z.color}">${esc(z.name)}</text>`)});
+    if(plStep===2){const c=PC.cur,p=c.pts;if(p.length>1){h+=`<path class="zn" d="${path(p)}" stroke="${c.color}" fill="none"/>`;for(let i=1;i<p.length;i++)h+=len(p[i-1],p[i],f(dist(p[i-1],p[i])*mm),i===p.length-1)}
+      p.forEach((q,i)=>h+=at(q,`<circle class="${i?'vx':'v0'}${!i&&p.length>2?' go':''}" r="${i?4.5:7}" stroke="${c.color}"/>`));h+='<path id="plRub" class="rub"/>'}
+  }
+  o.innerHTML=h;
+}
+// 직교 모드에서는 앞 점에서 가로·세로 중 가까운 쪽으로 맞춘다
+function plSnap(p){const l=PC.cur.pts[PC.cur.pts.length-1];if(!PC.ortho||!l)return p;return Math.abs(p[0]-l[0])>=Math.abs(p[1]-l[1])?[p[0],l[1]]:[l[0],p[1]]}
+const plAtStart=p=>PC.cur.pts.length>2&&dist(plTo(p),plTo(PC.cur.pts[0]))*Z.k<24;
+function plTap(q){
+  if(plBusy||!PC)return;const p=plFrom(q);if(p[0]<0||p[1]<0||p[0]>PC.w||p[1]>PC.h)return;
+  if(plStep===1){if(PC.cal.length===2)return;PC.cal=[...PC.cal,p];plDraw();if(PC.cal.length===2&&!PC.mm)$('plMm')?.focus();return}
+  if(plStep===2){if(plAtStart(p)){plEnd(true);return}const s=plSnap(p),l=PC.cur.pts[PC.cur.pts.length-1];if(l&&dist(l,s)*plM.s*Z.k<3)return;PC.cur.pts.push(s);plDraw();return}
+  // 확인 단계: 누른 구획을 고른다
+  let b=-1,d=22;PC.zones.forEach((z,i)=>{const n=z.pts.length;for(let j=0;j<(z.closed?n:n-1);j++){const a=plTo(z.pts[j]),c=plTo(z.pts[(j+1)%n]),L=dist(a,c)||1,t=Math.max(0,Math.min(1,((q[0]-a[0])*(c[0]-a[0])+(q[1]-a[1])*(c[1]-a[1]))/L/L)),e=Math.hypot(q[0]-a[0]-(c[0]-a[0])*t,q[1]-a[1]-(c[1]-a[1])*t)*Z.k;if(e<d){d=e;b=i}}});
+  plSel=b;plOver();document.querySelectorAll('#plPanel [data-z]').forEach(e=>e.classList.toggle('on',+e.dataset.z===b));if(b>=0)document.querySelector(`#plPanel [data-z="${b}"]`)?.scrollIntoView({block:'nearest'});
+}
+function plEnd(closed){
+  const c=PC.cur,p=c.pts;if(p.length<(closed?3:2))return;
+  if(closed&&PC.ortho){const l=p[p.length-1],q=p[p.length-2],s=p[0];if(l[1]===q[1]&&l[1]!==s[1])p[p.length-1]=[s[0],l[1]];else if(l[0]===q[0]&&l[0]!==s[0])p[p.length-1]=[l[0],s[1]]}
+  if(closed&&dist(p[p.length-1],p[0])<1)p.pop();if(p.length<(closed?3:2))return;
+  PC.zones.push({id:rid(),kind:c.kind,name:oneLine(c.name)||(c.kind==='wall'?'벽체':'천장'),color:c.color,pts:p,closed,fix:{}});PC.cur=plNext(c.kind);PC.cur.color=PLC[PC.zones.length%PLC.length];plDraw();toast(`"${PC.zones[PC.zones.length-1].name}"을 땄습니다. 이어서 다음 구획을 찍거나 치수 확인으로 넘어가세요.`);
+}
+// 돋보기: 손가락 아래를 크게 보여 준다. 누르고 있으면 조준 상태가 되어 움직여도 도면이 밀리지 않는다
+const LP=132;
+function plAiming(ev,p){
+  if(ev==='end'){plAimEnd();return}if(!PC||plStep===3||plStep===1&&PC.cal.length===2)return;
+  const l=$('loupe'),x=(p[0]-Z.x)/Z.k,y=(p[1]-Z.y)/Z.k,m=2.5;let tx=Math.max(4,Math.min(Z.W-LP-4,p[0]-LP/2)),ty=p[1]-LP-44;if(ty<4){ty=4;tx=p[0]<Z.W/2?Z.W-LP-4:4}
+  l.hidden=false;l.style.transform=`translate(${tx}px,${ty}px)`;$('lpG').setAttribute('transform',`translate(${LP/2} ${LP/2}) scale(${m}) translate(${-p[0]} ${-p[1]})`);
+  let t='';if(plStep===2&&PC.cur.pts.length){const q=plFrom([x,y]),a=PC.cur.pts[PC.cur.pts.length-1],go=plAtStart(q),b=go?PC.cur.pts[0]:plSnap(q),r=$('plRub');t=(go?'닫기 ':'')+f(dist(a,b)*plMm());if(r)r.setAttribute('d','M'+plTo(a).join(' ')+'L'+plTo(b).join(' '))}
+  $('lpT').textContent=t;
+}
+function plAimEnd(){const l=$('loupe');if(l)l.hidden=true;$('plRub')?.removeAttribute('d')}
+const plDraw=()=>{plOver();plPanel();plSave()};
+function plPanel(){
+  const e=$('plPanel');if(!e)return;const top=e.scrollTop;let h='';
+  if(plBusy)h=`<p class="warn" role="status">${esc(plBusy)}</p>`;
+  else if(!PL)h='';
+  else if(!PC){const nat=window.LGS&&window.LGS.photo,cam=nat||matchMedia('(pointer:coarse)').matches;
+    h=`<h3>도면을 불러와 구획을 땁니다</h3><p class="muted">도면 사진이나 PDF 위에 꼭짓점을 차례로 찍으면 벽체와 천장이 됩니다. 사진은 <b>도면과 나란하게, 정면에서</b> 찍으세요. 비스듬하면 길이가 틀어집니다.</p>
+    <div class="scTools">${cam?'<button class="pri" data-pla="cam">카메라로 찍기</button>':''}${nat?'<button data-pla="gal">갤러리에서 선택</button>':''}<button${cam?'':' class="pri"'} data-pla="file">파일 선택 (PDF·JPG·PNG)</button></div>
+    ${PL.list.map(p=>`<div class="scCard"><div class="scHd"><b>${esc(p.name)}</b><button data-pla="open" data-n="${p.id}">열기</button><button data-pla="del" data-n="${p.id}">삭제</button></div><p>구획 ${p.zones.length}개${p.zones.some(z=>zoneState(z)!=='추가됨')?` · 목록에 넣지 않은 구획 ${p.zones.filter(z=>zoneState(z)!=='추가됨').length}개`:''} · ${when(p.t)}</p></div>`).join('')}
+    <p class="muted">도면과 딴 구획은 이 현장에 저장되고 백업에도 들어갑니다. 폰·PC 동기화에는 목록에 넣은 벽체·천장만 올라갑니다.</p>`}
+  else{const mm=plMm();h=`<div class="steps">${['축척','구획 따기','치수 확인'].map((t,i)=>`<button data-pla="step" data-n="${i+1}"${plStep===i+1?' aria-current="step"':''}${i&&!mm||i===2&&!PC.zones.length?' disabled':''}>${i+1} ${t}</button>`).join('')}</div>`+[plS1,plS2,plS3][plStep-1](mm)}
+  e.innerHTML=`<div class="scIn">${h}</div>`;e.scrollTop=top;
+}
+function plS1(mm){
+  const n=PC.cal.length;let h=`<h3>치수를 아는 두 점 찍기</h3><p class="muted">치수가 적힌 두 지점을 누르고 실제 길이를 넣으세요. <b>긴 치수일수록 정확합니다.</b> 누르고 있으면 돋보기로 위치를 맞출 수 있습니다.</p>`;
+  h+=n<2?`<p><b>${n?'두 번째':'첫 번째'} 점을 누르세요.</b></p>`:`<div class="scRow"><div><label for="plMm">두 점 사이 실제 길이 (mm)</label><input id="plMm" data-plmm type="number" inputmode="numeric" min="1" value="${esc(PC.mm)}"></div><button data-pla="recal">다시 찍기</button></div>`;
+  if(n===2&&dist(...PC.cal)<Math.max(PC.w,PC.h)*.12)h+='<p class="warn">두 점이 가깝습니다. 더 긴 치수로 찍으면 정확해집니다.</p>';
+  if(mm)h+=`<p class="${mm>15?'warn':'muted'}">이미지 1픽셀 = 실제 약 ${f(mm,mm<10?1:0)}mm${mm>15?'. 한 점을 조금만 빗나가도 수 cm가 달라집니다. 필요한 부분만 가까이 찍은 도면을 쓰거나 치수 확인 단계에서 꼭 고치세요.':''}</p><button class="pri" data-pla="step" data-n="2">다음: 구획 따기</button>`;
+  return h+' <button data-pla="home">다른 도면</button>';
+}
+function plS2(){
+  const c=PC.cur,n=c.pts.length,B=(a,v,t,x)=>`<button data-pla="${a}" data-n="${v}" aria-pressed="${x}">${t}</button>`;
+  return `<div class="scTools">${B('kind','ceil','천장',c.kind==='ceil')}${B('kind','wall','벽체',c.kind==='wall')}${B('ortho','',`직교 ${PC.ortho?'켜짐':'꺼짐'}`,PC.ortho)}<button data-pla="undo"${n?'':' disabled'}>마지막 점 취소</button></div>
+    <div class="scRow"><div><label for="plName">구획 이름</label><input id="plName" data-pln value="${esc(c.name)}" maxlength="60"></div></div>
+    <div class="scTools" role="group" aria-label="색">${PLC.map((k,i)=>`<button class="cs" data-pla="color" data-n="${k}" aria-label="색 ${i+1}" aria-pressed="${k===c.color}"><span class="sw" style="background:${k}"></span></button>`).join('')}</div>
+    <p>${n?`점 ${n}개${n>1?` · 지금까지 <b>${f(c.pts.slice(1).reduce((a,p,i)=>a+dist(c.pts[i],p),0)*plMm()/1000,2)}m</b>`:''}. ${n>2?'<b>시작점을 누르면 닫힙니다.</b>':'다음 꼭짓점을 누르세요.'}`:`<b>${c.kind==='ceil'?'천장 외곽선':'벽'}의 첫 꼭짓점을 누르세요.</b> 한 손가락으로 밀면 이동, 누르고 있으면 돋보기로 조준합니다.`}</p>
+    ${PC.ortho?'':'<p class="muted">직교가 꺼져 있어 찍은 그대로 이어집니다.</p>'}
+    <div class="scGo two"><button data-pla="end" data-n="${c.kind==='ceil'?1:''}"${n<(c.kind==='ceil'?3:2)?' disabled':''}>${c.kind==='ceil'?'구획 닫기':'여기서 끝내기'}</button><button class="pri" data-pla="step" data-n="3"${PC.zones.length?'':' disabled'}>치수 확인 (${PC.zones.length})</button></div>`;
+}
+const zoneNote=z=>{const q=zoneEdges(z),i=polyInfo({poly:q.poly}),est=q.es.filter(e=>e.e).length;return `<p>${z.closed?`면적 <b>${f(i.A,2)}m²</b> · 둘레 <b>${f(i.P,2)}m</b> · 꼭짓점 ${i.n}개`:`총 길이 <b>${f(i.P,2)}m</b>`} · ${est?`추정 ${est}개`:'모든 치수 확인됨'}</p>${z.closed&&i.gap>CLOSE?`<p class="warn">폐합 오차 ${f(i.gap*1000)}mm. 넣은 치수끼리 맞지 않습니다. 잘못 읽은 치수가 있는지 확인하세요.</p>`:''}${z.kind==='ceil'&&!z.closed?'<p class="warn">닫히지 않은 외곽선입니다.</p>':''}`};
+function zoneMini(z){const q=zoneEdges(z),r={poly:q.poly,cl:z.closed},p=polyPts(r).p,m=polyMap(z.closed?p.slice(0,-1):p,300,150);return `<svg viewBox="0 0 300 ${Math.round(m.H)}" role="img" aria-label="${esc(z.name)} 모양"><path d="${mapPath(m,z.closed?p.slice(0,-1):p,z.closed)}" fill="${z.closed?z.color+'22':'none'}" stroke="${z.color}" stroke-width="2.5"/>${polyLabels(m,r,true)}</svg>`}
+function plS3(){
+  const P=PC.zones.filter(z=>zoneState(z)!=='추가됨');
+  return `<h3>치수 확인</h3><p class="muted">길이를 도면에 적힌 숫자(mm)로 고치세요. 고치면 나머지 추정 변이 폐합에 맞게 조정됩니다. 칸을 비우면 추정값으로 돌아갑니다.</p>
+  ${PC.zones.map((z,i)=>{const q=zoneEdges(z);return `<div class="scCard${i===plSel?' on':''}" data-z="${i}"><div class="scHd"><span class="sw" style="background:${z.color}"></span><input data-zn="${i}" aria-label="구획 이름" value="${esc(z.name)}" maxlength="60"><button data-pla="delZone" data-n="${i}">삭제</button></div>
+    <p><b>${z.kind==='wall'?(z.closed?'벽체 (폐합)':'벽체'):'천장'}</b> · <span data-zs>${zoneState(z)}</span></p><div data-zm>${zoneMini(z)}</div>
+    <div class="g">${q.es.map((e,j)=>`<div><label for="ze${i}_${j}">${segL(j)} (mm)${e.e?' <i class="est">추정</i>':''}</label><input id="ze${i}_${j}" data-ze="${i}" data-zj="${j}" type="number" inputmode="numeric" step="any" min="0" value="${Math.round(e.mm)}"></div>`).join('')}</div><div data-zi>${zoneNote(z)}</div></div>`}).join('')}
+  <div class="scGo two"><button data-pla="step" data-n="2">구획 더 따기</button><button class="pri" data-pla="add"${P.length?'':' disabled'}>${P.length?`구획 ${P.length}개 목록에 넣기`:'모두 넣었습니다'}</button></div>`;
+}
+// 입력 중에는 패널을 다시 만들지 않고 값만 갈아 끼운다(커서가 튀지 않게)
+function zonePatch(i){
+  const z=PC.zones[i],c=document.querySelector(`#plPanel [data-z="${i}"]`);if(!c)return;const q=zoneEdges(z);
+  q.es.forEach((e,j)=>{const t=$(`ze${i}_${j}`);if(!t)return;if(t!==document.activeElement)t.value=Math.round(e.mm);const l=t.previousElementSibling,x=l.querySelector('.est');if(e.e&&!x)l.insertAdjacentHTML('beforeend',' <i class="est">추정</i>');else if(!e.e&&x)x.remove()});
+  c.querySelector('[data-zi]').innerHTML=zoneNote(z);c.querySelector('[data-zs]').textContent=zoneState(z);c.querySelector('[data-zm]').innerHTML=zoneMini(z);
+  const n=PC.zones.filter(z=>zoneState(z)!=='추가됨').length,b=document.querySelector('#plPanel [data-pla=add]');b.disabled=!n;b.textContent=n?`구획 ${n}개 목록에 넣기`:'모두 넣었습니다';plOver();plSave();
+}
+async function plLoad(file){
+  if(!file)return;const k=plKey;plBusy='도면을 여는 중입니다…';plPanel();
+  try{
+    const o=await scLoad(file,PLMAX);if(k!==plKey)return;plBusy='';if(!o){plPanel();return}
+    const id=rid(),nm=/^(image|photo|capacitor)|^\d+\.|^JPEG_/i.test(file.name||'')||!file.name?'사진 '+when(Date.now()):file.name;
+    await DB.put('kv',{key:'img:'+id,v:o.blob});if(k!==plKey)return;
+    PL.list.unshift({id,name:oneLine(nm).slice(0,80),w:o.w,h:o.h,t:Date.now(),cal:[],mm:'',ortho:true,zones:[]});await plWrite();await plPick(id);
+  }catch(e){console.error(e);if(k!==plKey)return;plBusy='';plPanel();toast(e.user||'도면을 열지 못했습니다. PDF나 JPG·PNG 파일인지 확인하세요.')}
+}
+async function plPhoto(src){try{const b=await window.LGS.photo(src);if(b)await plLoad(b)}catch(e){console.error(e);toast('사진을 가져오지 못했습니다. 카메라·사진 권한을 확인하세요.')}}
+const PLA={
+  cam(){if(window.LGS&&window.LGS.photo)return plPhoto('camera');$('plCam').click()},gal:()=>plPhoto('gallery'),file:()=>$('plFile').click(),
+  open:b=>plPick(b.dataset.n),home(){PC=null;Z=null;plShow()},
+  async del(b){const p=PL.list.find(x=>x.id===b.dataset.n);if(!p||!await ask({title:'도면을 삭제할까요?',text:`"${p.name}"과 따던 구획이 지워집니다. 목록에 넣은 벽체·천장은 그대로 남습니다.`,ok:'삭제',danger:true}))return;PL.list=PL.list.filter(x=>x!==p);await plWrite();await DB.del('kv',['img:'+p.id]).catch(()=>{});plPanel()},
+  step(b){plStep=+b.dataset.n;plSel=-1;plDraw();$('plPanel').scrollTop=0},recal(){PC.cal=[];plDraw()},
+  kind(b){const c=PC.cur;if(c.kind!==b.dataset.n){const auto=c.name===plNext(c.kind).name;c.kind=b.dataset.n;if(auto)c.name=plNext(c.kind).name}plDraw()},ortho(){PC.ortho=!PC.ortho;plDraw()},
+  color(b){PC.cur.color=b.dataset.n;plDraw()},undo(){PC.cur.pts.pop();plDraw()},end:b=>plEnd(!!b.dataset.n),
+  async delZone(b){const z=PC.zones[+b.dataset.n];if(!await ask({title:'구획을 삭제할까요?',text:`"${z.name}"을 도면에서 지웁니다.${zoneRow(z)?' 이미 목록에 넣은 것은 그대로 남습니다.':''}`,ok:'삭제',danger:true}))return;PC.zones=PC.zones.filter(x=>x!==z);plSel=-1;if(!PC.zones.length)plStep=2;plDraw()},
+  async add(){
+    const l=PC.zones.filter(z=>zoneState(z)!=='추가됨');if(!l.length)return;const bad=l.find(z=>z.kind==='ceil'&&!z.closed);if(bad){toast(`"${bad.name}"은 닫히지 않아 천장으로 넣을 수 없습니다.`);return}
+    if(plSite()!==plKey)return;const pc=PC;
+    await addZones(l.map(z=>({kind:z.kind,name:oneLine(z.name)||'구획',poly:zoneEdges(z).poly,cl:z.closed,old:zoneRow(z)?z.rid:'',done(id){z.rid=id;z.sig=zoneSig(z)}})),'도면 따기');if(pc)await plWrite()}
+};
+full.addEventListener('click',e=>{const b=e.target.closest('[data-pla]');if(b&&!b.disabled)Promise.resolve(PLA[b.dataset.pla](b)).catch(storeFail)});
+full.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(fullKind!=='plan'||!PC)return;
+  if('plmm' in d){const had=plMm()>0;PC.mm=t.value;plSave();if((plMm()>0)!==had||had){const v=t.value;plPanel();const m=$('plMm');m.focus();m.type='text';m.setSelectionRange(v.length,v.length);m.type='number'}}
+  else if('pln' in d){PC.cur.name=t.value;plSave()}
+  else if(d.zn!=null){PC.zones[+d.zn].name=t.value;zonePatch(+d.zn)}
+  else if(d.ze!=null){const z=PC.zones[+d.ze];z.fix=z.fix||{};if(num(t.value))z.fix[d.zj]=num(t.value);else delete z.fix[d.zj];zonePatch(+d.ze)}});
+full.addEventListener('focusin',e=>{const d=e.target.dataset;if(d.ze!=null&&+d.ze!==plSel){plSel=+d.ze;plOver();document.querySelectorAll('#plPanel [data-z]').forEach(x=>x.classList.toggle('on',+x.dataset.z===plSel))}});
+full.addEventListener('change',e=>{const d=e.target.dataset;if(d.ze!=null&&!num(e.target.value))e.target.value=Math.round(zoneEdges(PC.zones[+d.ze]).es[+d.zj].mm)});
+for(const i of ['plFile','plCam'])$(i).onchange=()=>{const x=$(i).files[0];$(i).value='';plLoad(x)};
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openFull(b.dataset.open));
+// 백업용: 이미지까지 글자로 바꿔 담고 되돌린다
+const blobText=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+async function plansOut(key){
+  const v=await DB.get('kv','plan:'+key),o=[];for(const p of v&&v.v&&v.v.list||[]){const i=await DB.get('kv','img:'+p.id);if(i&&i.v)o.push(Object.assign({},p,{img:await blobText(i.v)}))}return o;
+}
+function cleanPlans(a){
+  const pt=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite),pts=x=>(Array.isArray(x)?x:[]).filter(pt).slice(0,5000),col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:PLC[0],kd=k=>k==='wall'?'wall':'ceil';
+  return (Array.isArray(a)?a:[]).map(obj).filter(p=>typeof p.img==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(p.img)&&num(p.w)&&num(p.h)).map(p=>({name:oneLine(p.name)||'도면',w:num(p.w),h:num(p.h),t:num(p.t)||Date.now(),cal:pts(p.cal).slice(0,2),mm:prim(p.mm,''),ortho:p.ortho!==false,img:p.img,
+    zones:(Array.isArray(p.zones)?p.zones:[]).map(obj).map(z=>({id:rid(),kind:kd(z.kind),name:oneLine(z.name)||'구획',color:col(z.color),pts:pts(z.pts),closed:!!z.closed,fix:Object.fromEntries(Object.entries(obj(z.fix)).filter(([k,v])=>/^\d+$/.test(k)&&num(v))),rid:goodId(z.rid)?z.rid:'',sig:String(z.sig||'')})).filter(z=>z.pts.length>1)}));
+}
+// map: 벽체·천장 id가 새로 매겨졌으면 구획의 연결도 따라 바꾼다
+async function plansIn(key,plans,map={}){
+  const old=await DB.get('kv','plan:'+key),list=[];
+  for(const {img,...p} of plans){const id=rid();await DB.put('kv',{key:'img:'+id,v:await (await fetch(img)).blob()});list.push(Object.assign(p,{id,zones:p.zones.map(z=>Object.assign({},z,{rid:map[z.rid]||z.rid}))}))}
+  if(list.length||old)await DB.put('kv',{key:'plan:'+key,v:{list}});
+  await DB.del('kv',(old&&old.v&&old.v.list||[]).map(p=>'img:'+p.id));if(plKey==='plan:'+key){clearTimeout(plT);plT=null;plKey='';PL=PC=null}
+}
+async function plansDel(key){const v=await DB.get('kv','plan:'+key);await DB.del('kv',['scan:'+key,'plan:'+key,...(v&&v.v&&v.v.list||[]).map(p=>'img:'+p.id)]);if(plKey==='plan:'+key){clearTimeout(plT);plT=null;plKey='';PL=PC=null}}
+
+/* ---- DXF 가져오기. 읽기는 dxf-core.js ---- */
+let DX=null,dxBusy='';
+const dxScale=()=>DX&&num(DX.scale);
+function dxOpen(){DX=null;dxBusy='';dxPanel()}
+function dxItems(){
+  const s=dxScale();if(!s)return [];const o=[];
+  DX.d.layers.forEach((l,li)=>{const use=DX.use[li];if(!use)return;l.items.forEach((x,i)=>{const id=li+'_'+i,kind=x.closed?DX.kind[id]||use:use,p=x.pts,n=p.length,poly=[];
+    for(let j=0;j<(x.closed?n:n-1);j++){const a=p[j],b=p[(j+1)%n],e={l:r4(Math.hypot(b[0]-a[0],b[1]-a[1])*s),a:angOf((Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI).toFixed(4))};if(a[2])e.k=true;poly.push(e)}
+    const q=polyInfo({poly}),bad=kind==='ceil'&&!x.closed;o.push({id,kind,x,poly,q,bad,arc:x.arc,on:!bad&&!DX.off.has(id),layer:l.name,name:DX.name[id]??`${l.name} ${i+1}`})})});
+  return o;
+}
+function dxPanel(){
+  const e=$('dxBody');if(!e)return;let h='';
+  if(!DX)h=`<h3>DXF 도면에서 가져오기</h3><p class="muted">폴리라인(LWPOLYLINE, POLYLINE)과 선(LINE)을 읽습니다. 열린 선은 자유형 벽체, 닫힌 선은 다각형 천장이나 폐합 벽체가 됩니다. DWG는 CAD에서 DXF로 저장해 넣으세요.</p>${dxBusy?`<p class="warn" role="status">${esc(dxBusy)}</p>`:'<button class="pri" data-dxa="file">DXF 파일 선택</button>'}`;
+  else{
+    const d=DX.d,s=dxScale(),sk=d.skipped,ins=sk.INSERT||0,rest=Object.values(sk).reduce((a,b)=>a+b,0)-ins,U=[[.001,'mm'],[.01,'cm'],[1,'m'],[.0254,'인치'],[.3048,'피트'],[.1,'dm']].filter(u=>u[0]!==.1||d.units===14);
+    h=`<div class="scHd"><h3 style="flex:1;margin:0">${esc(DX.name0)}</h3><button data-dxa="file">다른 파일</button></div>
+    <div class="fld"><label for="dxU">도면 단위</label><select id="dxU" data-dxu><option value="">선택하세요</option>${U.map(([v,t])=>`<option value="${v}"${s===v?' selected':''}>${t}</option>`).join('')}</select></div>
+    <p class="${d.unit?'muted':'warn'}">${d.unit?`파일에 적힌 단위는 ${d.unit[0]}입니다.`:'파일에 단위가 적혀 있지 않습니다. 아래 전체 크기를 보고 고르세요.'} 전체 크기: ${s?`${f(d.size[0]*s,2)} × ${f(d.size[1]*s,2)} m`:`mm이면 ${f(d.size[0]/1000,2)} × ${f(d.size[1]/1000,2)} m, m이면 ${f(d.size[0],2)} × ${f(d.size[1],2)} m`}</p>
+    ${ins||rest?`<p class="muted">읽지 않은 것: ${[ins&&`블록 ${f(ins)}개`,rest&&`글자·호·해치 등 ${f(rest)}개`].filter(Boolean).join(', ')}.${ins?' 벽이 블록 안에 있으면 CAD에서 분해(EXPLODE)한 뒤 저장하세요.':''}</p>`:''}
+    <h3>레이어</h3>${d.layers.map((l,i)=>{const c=l.items.filter(x=>x.closed).length;return `<div class="dxl"><div><b>${esc(l.name)}</b><small>열린 선 ${l.items.length-c} · 닫힌 선 ${c}</small></div><select data-dxl="${i}" aria-label="${esc(l.name)} 용도">${[['','쓰지 않음'],['wall','벽체로'],['ceil','천장으로']].map(([v,t])=>`<option value="${v}"${(DX.use[i]||'')===v?' selected':''}>${t}</option>`).join('')}</select></div>`}).join('')||'<p class="warn">읽을 수 있는 선이 없습니다.</p>'}`;
+    const L=dxItems(),on=L.filter(x=>x.on),many=L.length>300;
+    if(Object.values(DX.use).some(Boolean)&&!s)h+='<p class="warn">단위를 고르면 미리보기가 나옵니다.</p>';
+    if(L.length){const W=on.filter(x=>x.kind==='wall'),C=on.filter(x=>x.kind==='ceil');
+      if(DX.d.layers.some((l,i)=>DX.use[i]==='wall'&&window.LGSDxf.doubled(l.items,s)))h+='<p class="warn"><b>벽이 두 줄로 그려진 도면 같습니다.</b> 그대로 넣으면 벽 길이가 약 2배로 잡힙니다. 벽 중심선 레이어를 쓰거나 한쪽 선만 고르세요.</p>';
+      h+=`<h3>미리보기</h3><div class="dxv">${dxSvg(L)}</div><p class="muted"><span style="color:${PLC[0]}">━ 벽체</span> · <span style="color:${PLC[2]}">━ 천장</span> · 회색은 빼는 것</p>
+      <p><b>벽체 ${W.length}개</b> ${f(W.reduce((a,x)=>a+x.q.P,0),2)}m · <b>천장 ${C.length}개</b> ${f(C.reduce((a,x)=>a+x.q.A,0),2)}m²</p>
+      ${L.slice(0,300).map(x=>`<div class="dxi${x.on?'':' off'}"><input type="checkbox" data-dxo="${x.id}" aria-label="${esc(x.name)} 넣기"${x.on?' checked':''}${x.bad?' disabled':''}><div><input data-dxn="${x.id}" aria-label="이름" value="${esc(x.name)}" maxlength="60"><small>${x.kind==='wall'?`${x.x.closed?'폐합 벽체':'벽체'} · ${f(x.q.P,2)}m · 코너 ${cornersOf({poly:x.poly,cl:x.x.closed})}`:x.bad?'열린 선이라 천장으로 쓸 수 없습니다':`천장 · ${f(x.q.A,2)}m² · 둘레 ${f(x.q.P,2)}m · 꼭짓점 ${x.q.n}`}${x.arc?' · 곡선은 짧은 직선으로 나눔':''}${x.q.cross?' · 선이 서로 교차함':''}</small></div>${x.x.closed?`<select data-dxk="${x.id}" aria-label="종류"><option value="ceil"${x.kind==='ceil'?' selected':''}>천장</option><option value="wall"${x.kind==='wall'?' selected':''}>벽체</option></select>`:''}</div>`).join('')}
+      ${many?`<p class="warn">구획이 ${f(L.length)}개라 300개까지만 보여 줍니다. 한 번에 300개까지 넣을 수 있으니 레이어를 줄이세요.</p>`:''}
+      <div class="scGo"><button class="pri" data-dxa="add"${on.length&&!many?'':' disabled'}>벽체 ${W.length}개 · 천장 ${C.length}개 넣기</button></div>`}
+  }
+  e.innerHTML=`<div class="scIn">${h}</div>`;
+}
+function dxSvg(L){
+  let b=[Infinity,Infinity,-Infinity,-Infinity];L.forEach(x=>x.x.pts.forEach(p=>{b=[Math.min(b[0],p[0]),Math.min(b[1],p[1]),Math.max(b[2],p[0]),Math.max(b[3],p[1])]}));
+  const w=b[2]-b[0]||1,h=b[3]-b[1]||1,k=600/Math.max(w,h),P=p=>`${((p[0]-b[0])*k).toFixed(1)} ${((b[3]-p[1])*k).toFixed(1)}`;
+  return `<svg viewBox="-12 -12 ${w*k+24} ${h*k+24}" role="img" aria-label="가져올 도면 미리보기">${L.map(x=>`<path d="M${x.x.pts.map(P).join('L')}${x.x.closed?'Z':''}" fill="${x.on&&x.kind==='ceil'?PLC[2]+'22':'none'}" stroke="${x.on?PLC[x.kind==='wall'?0:2]:'#9a9a94'}" stroke-width="${x.on?3:1.5}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
+}
+const DXA={file:()=>$('dxFile').click(),
+  async add(){const l=dxItems().filter(x=>x.on);if(l.length)await addZones(l.map(x=>({kind:x.kind,name:oneLine(x.name)||x.layer,poly:x.poly,cl:x.x.closed,done(){}})),'DXF')}};
+full.addEventListener('click',e=>{const b=e.target.closest('[data-dxa]');if(b&&!b.disabled)Promise.resolve(DXA[b.dataset.dxa](b)).catch(storeFail)});
+full.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(fullKind!=='dxf'||!DX)return;const top=$('fBody').scrollTop;
+  if('dxu' in d)DX.scale=t.value;else if(d.dxl!=null)DX.use[d.dxl]=t.value;else if(d.dxk)DX.kind[d.dxk]=t.value;else if(d.dxo)t.checked?DX.off.delete(d.dxo):DX.off.add(d.dxo);else return;
+  dxPanel();$('fBody').scrollTop=top});
+full.addEventListener('input',e=>{const d=e.target.dataset;if(DX&&d.dxn)DX.name[d.dxn]=e.target.value});
+$('dxFile').onchange=async()=>{
+  const x=$('dxFile').files[0];$('dxFile').value='';if(!x)return;DX=null;dxBusy='도면을 읽는 중입니다…';dxPanel();await new Promise(r=>setTimeout(r,30));
+  try{const d=window.LGSDxf.parse(await x.arrayBuffer());dxBusy='';DX={d,name0:x.name,scale:d.unit?d.unit[1]:'',use:{},kind:{},off:new Set(),name:{}};dxPanel()}
+  catch(e){console.error(e);dxBusy='';dxPanel();toast(e.user||'DXF 파일을 읽지 못했습니다.')}
+};
 
 start().catch(e=>{console.error(e);toast('시작하지 못했습니다: '+e.message)});
 }

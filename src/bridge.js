@@ -7,6 +7,7 @@ import { Toast } from '@capacitor/toast';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { Share } from '@capacitor/share';
+import { Camera } from '@capacitor/camera';
 import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { initializeApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithCredential, signOut } from 'firebase/auth';
@@ -34,7 +35,20 @@ async function exportFile(name, text) {
 // 화면은 세로 고정. 산출표 전체 화면에서만 회전을 허용한다 ('free' | 'landscape' | 'portrait')
 const orient = m => native ? (m === 'free' ? ScreenOrientation.unlock() : ScreenOrientation.lock({ orientation: m })).catch(() => {}) : Promise.resolve();
 
-const LGS = { native, fb: null, onBack: null, orient, exportFile, copy: text => Clipboard.write({ string: text }) };
+// 카메라 촬영 또는 갤러리 선택(앱 전용). 취소하면 null
+async function photo(src) {
+  try {
+    const r = src === 'camera' ? await Camera.takePhoto({ quality: 92, saveToGallery: false }) : (await Camera.chooseFromGallery({ quality: 92, limit: 1 })).results[0];
+    if (!r) return null;
+    const url = r.webPath || (r.uri && Capacitor.convertFileSrc(r.uri));
+    return await (await fetch(url)).blob();
+  } catch (e) {
+    if (/cancel|no image|not select/i.test(e.message || '')) return null;
+    throw e;
+  }
+}
+
+const LGS = { native, photo: native ? photo : null, fb: null, onBack: null, orient, exportFile, copy: text => Clipboard.write({ string: text }) };
 
 if (native) {
   let last = 0;
@@ -58,8 +72,8 @@ if (cfg && (!native || Capacitor.isPluginAvailable('FirebaseAuthentication'))) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
   }
-  // 천장 문서(c…, q…)는 별도 컬렉션. v1.4 이하 앱은 v2에서 모르는 문서를 지운다
-  const ref = (uid, k) => doc(db, 'users', uid, /^[cq]/.test(k) ? 'ceil' : 'v2', k);
+  // 천장(c…, q…)과 자유형·다각형(x…, y…)은 별도 컬렉션. 이전 버전 앱은 모르는 문서를 지우거나 되돌려 쓴다
+  const ref = (uid, k) => doc(db, 'users', uid, /^[xy]/.test(k) ? 'poly' : /^[cq]/.test(k) ? 'ceil' : 'v2', k);
   const loginWithIdToken = t => signInWithCredential(auth, GoogleAuthProvider.credential(t));
   LGS.fb = {
     onUser: cb => onAuthStateChanged(auth, u => cb(u && { uid: u.uid, email: u.email || '' })),
@@ -77,12 +91,13 @@ if (cfg && (!native || Capacitor.isPluginAvailable('FirebaseAuthentication'))) {
     set: (uid, k, data) => setDoc(ref(uid, k), data),
     del: (uid, k) => deleteDoc(ref(uid, k)),
     legacy: async uid => Object.fromEntries((await getDocs(collection(db, 'users', uid, 'data'))).docs.map(d => [d.id, d.data()])),
-    // 두 컬렉션을 합쳐서 알린다. 둘 다 한 번씩 받은 뒤에 시작한다
+    // 세 컬렉션을 합쳐서 알린다. 모두 한 번씩 받은 뒤에 시작한다
     watch(uid, cb, err) {
       const got = {};
-      const stop = ['v2', 'ceil'].map(col => onSnapshot(collection(db, 'users', uid, col), s => {
+      const stop = ['v2', 'ceil', 'poly'].map(col => onSnapshot(collection(db, 'users', uid, col), s => {
         got[col] = { docs: Object.fromEntries(s.docs.map(d => [d.id, d.data()])), cache: s.metadata.fromCache };
-        if (got.v2 && got.ceil) cb({ ...got.v2.docs, ...got.ceil.docs }, got.v2.cache || got.ceil.cache);
+        const all = [got.v2, got.ceil, got.poly];
+        if (all.every(Boolean)) cb(Object.assign({}, ...all.map(x => x.docs)), all.some(x => x.cache));
       }, err));
       return () => stop.forEach(f => f());
     },
